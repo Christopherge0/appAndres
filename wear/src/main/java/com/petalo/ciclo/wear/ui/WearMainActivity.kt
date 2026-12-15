@@ -4,10 +4,6 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -73,6 +69,9 @@ private fun WatchApp(repository: WatchRepository) {
 
     LaunchedEffect(Unit) { repository.pull() }
 
+    // Al cambiar de pantalla la lista vuelve arriba.
+    LaunchedEffect(screen) { listState.scrollToItem(0) }
+
     fun send(type: ActionType, value: String? = null) {
         scope.launch {
             val ok = repository.send(WatchAction(type, LocalDate.now().toString(), value))
@@ -87,7 +86,8 @@ private fun WatchApp(repository: WatchRepository) {
         positionIndicator = { PositionIndicator(scalingLazyListState = listState) },
     ) {
         val prediction = snapshot?.let { repository.predict() }
-        AnimatedContent(targetState = screen, transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "reloj") { current ->
+        val current = screen
+        run {
             ScalingLazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),

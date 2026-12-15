@@ -60,6 +60,30 @@ El reloj no tiene tienda para archivos sueltos, así que se instala con `adb` de
 
 Las dos apps deben venir de la misma compilación (el mismo .zip), porque comparten la firma.
 
+## Actualizar sin perder datos
+
+Cada compilación de GitHub firma las apps con una llave temporal nueva. Android solo acepta una actualización firmada con la misma llave, así que hay dos caminos:
+
+**Camino rápido (sin configurar nada):** antes de instalar una versión nueva, en Pétalo ve a **Ajustes > Guardar respaldo**. Desinstala Pétalo, instala el APK nuevo y usa **Restaurar respaldo**.
+
+**Camino cómodo (una sola vez):** crea una llave fija y guárdala como secreto del repositorio. Desde una computadora con Java:
+
+```
+keytool -genkeypair -v -keystore petalo.jks -alias petalo -keyalg RSA -keysize 2048 -validity 10000
+base64 -w0 petalo.jks > petalo.b64
+```
+
+En GitHub: **Settings > Secrets and variables > Actions > New repository secret** y crea estos cuatro:
+
+| Nombre | Valor |
+|---|---|
+| `PETALO_KEYSTORE` | el contenido de `petalo.b64` |
+| `PETALO_KEYSTORE_PASSWORD` | la contraseña de la llave |
+| `PETALO_KEY_ALIAS` | `petalo` |
+| `PETALO_KEY_PASSWORD` | la contraseña de la llave |
+
+Desde ahí todas las compilaciones usan la misma firma y se puede actualizar encima. Guarda `petalo.jks` en un lugar seguro y no lo subas al repositorio. La primera vez con la llave fija hay que hacer el camino rápido una última vez.
+
 ## Cómo está hecho
 
 ```

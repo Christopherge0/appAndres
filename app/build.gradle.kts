@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Firma estable (opcional): si existe el secreto PETALO_KEYSTORE en GitHub, todas las
+// compilaciones usan la misma llave y se puede actualizar sin desinstalar.
+val petaloKeystore: String? = System.getenv("PETALO_KEYSTORE_FILE")
+
 android {
     namespace = "com.petalo.ciclo"
     compileSdk = 35
@@ -17,13 +21,27 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (petaloKeystore != null) {
+            create("petalo") {
+                storeFile = file(petaloKeystore!!)
+                storePassword = System.getenv("PETALO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PETALO_KEY_ALIAS")
+                keyPassword = System.getenv("PETALO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (petaloKeystore != null) signingConfig = signingConfigs.getByName("petalo")
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Para instalarla en casa sin tienda se firma con la llave de depuración.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (petaloKeystore != null) "petalo" else "debug")
         }
     }
 

@@ -26,14 +26,19 @@ class ReminderScheduler(context: Context) {
 
     /** Vuelve a programar un recordatorio para su próxima hora (lo llama el worker). */
     fun scheduleNext(type: ReminderType, settings: Settings) = when (type) {
-        ReminderType.PERIOD -> toggle(type, settings.remindPeriod, LocalTime.of(PERIOD_HOUR, 0))
-        ReminderType.PILL -> toggle(type, settings.remindPill, LocalTime.of(settings.pillHour, settings.pillMinute))
-        ReminderType.LOG -> toggle(type, settings.remindLog, LocalTime.of(settings.logHour, settings.logMinute))
+        ReminderType.PERIOD -> toggle(type, settings.remindPeriod, LocalTime.of(PERIOD_HOUR, 0), ExistingWorkPolicy.APPEND_OR_REPLACE)
+        ReminderType.PILL -> toggle(type, settings.remindPill, LocalTime.of(settings.pillHour, settings.pillMinute), ExistingWorkPolicy.APPEND_OR_REPLACE)
+        ReminderType.LOG -> toggle(type, settings.remindLog, LocalTime.of(settings.logHour, settings.logMinute), ExistingWorkPolicy.APPEND_OR_REPLACE)
     }
 
     fun cancelAll() = ReminderType.entries.forEach { work.cancelUniqueWork(nameOf(it)) }
 
-    private fun toggle(type: ReminderType, enabled: Boolean, at: LocalTime) {
+    private fun toggle(
+        type: ReminderType,
+        enabled: Boolean,
+        at: LocalTime,
+        policy: ExistingWorkPolicy = ExistingWorkPolicy.REPLACE,
+    ) {
         if (!enabled) {
             work.cancelUniqueWork(nameOf(type))
             return
@@ -43,7 +48,7 @@ class ReminderScheduler(context: Context) {
             .setInputData(workDataOf(ReminderWorker.KEY_TYPE to type.name))
             .addTag(TAG)
             .build()
-        work.enqueueUniqueWork(nameOf(type), ExistingWorkPolicy.REPLACE, request)
+        work.enqueueUniqueWork(nameOf(type), policy, request)
     }
 
     private fun delayUntil(at: LocalTime): Duration {

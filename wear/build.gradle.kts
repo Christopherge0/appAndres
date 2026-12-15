@@ -4,6 +4,10 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// Firma estable (opcional): si existe el secreto PETALO_KEYSTORE en GitHub, todas las
+// compilaciones usan la misma llave y se puede actualizar sin desinstalar.
+val petaloKeystore: String? = System.getenv("PETALO_KEYSTORE_FILE")
+
 // App para Galaxy Watch 4 en adelante (Wear OS 3+).
 // Usa el mismo applicationId que la app del teléfono: así Wear OS las empareja.
 android {
@@ -18,11 +22,25 @@ android {
         versionName = "1.0"
     }
 
+    signingConfigs {
+        if (petaloKeystore != null) {
+            create("petalo") {
+                storeFile = file(petaloKeystore!!)
+                storePassword = System.getenv("PETALO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("PETALO_KEY_ALIAS")
+                keyPassword = System.getenv("PETALO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
+        debug {
+            if (petaloKeystore != null) signingConfig = signingConfigs.getByName("petalo")
+        }
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (petaloKeystore != null) "petalo" else "debug")
         }
     }
 

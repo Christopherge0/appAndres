@@ -26,7 +26,23 @@ jobs:
       - name: Pruebas del núcleo
         run: ./gradlew :core:test --stacktrace
 
+      - name: Preparar la llave de firma (opcional)
+        env:
+          KEYSTORE_B64: ${{ secrets.PETALO_KEYSTORE }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/petalo.jks"
+            echo "PETALO_KEYSTORE_FILE=$RUNNER_TEMP/petalo.jks" >> "$GITHUB_ENV"
+            echo "Se usará la llave fija del repositorio."
+          else
+            echo "Sin llave fija: se usa una llave temporal de esta compilación."
+          fi
+
       - name: Compilar APK del teléfono y del reloj
+        env:
+          PETALO_KEYSTORE_PASSWORD: ${{ secrets.PETALO_KEYSTORE_PASSWORD }}
+          PETALO_KEY_ALIAS: ${{ secrets.PETALO_KEY_ALIAS }}
+          PETALO_KEY_PASSWORD: ${{ secrets.PETALO_KEY_PASSWORD }}
         run: |
           set -o pipefail
           ./gradlew assembleDebug --continue 2>&1 | tee build.log
