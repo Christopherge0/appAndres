@@ -1,5 +1,6 @@
 package com.petalo.ciclo.ui
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.compose.setContent
@@ -39,6 +40,7 @@ class MainActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        handleIntent(intent)
         enableEdgeToEdge()
         setContent {
             val state by mainViewModel.state.collectAsStateWithLifecycle()
@@ -85,6 +87,23 @@ class MainActivity : FragmentActivity() {
         }
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handleIntent(intent)
+    }
+
+    /** Un aviso tipo «¿Cómo te sientes?» abre directo el Diario (después del PIN si hay). */
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_OPEN_LOG, false) == true) {
+            DeepLink.openLog.value = true
+            intent.removeExtra(EXTRA_OPEN_LOG)
+        }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_LOG = "abrir_diario"
+    }
+
     private fun setSecure(secure: Boolean) {
         if (secure) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -95,6 +114,11 @@ class MainActivity : FragmentActivity() {
         if (LockGuard.consumeSkip()) return
         if (!isChangingConfigurations) mainViewModel.lock()
     }
+}
+
+/** Pedidos de navegación que llegan desde una notificación. */
+object DeepLink {
+    val openLog = kotlinx.coroutines.flow.MutableStateFlow(false)
 }
 
 /** Evita bloquear la app cuando se abre el selector de archivos o el menú Compartir. */

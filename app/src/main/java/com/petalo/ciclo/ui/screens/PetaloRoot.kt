@@ -27,6 +27,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -68,6 +70,34 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
     }
 
     BackHandler(enabled = tab != Tab.HOME) { tab = Tab.HOME }
+
+    // Desde una notificación de ánimo: abre el Diario de hoy.
+    val openLogRequest by com.petalo.ciclo.ui.DeepLink.openLog.collectAsState()
+    LaunchedEffect(openLogRequest) {
+        if (openLogRequest) {
+            openLog(LocalDate.now())
+            com.petalo.ciclo.ui.DeepLink.openLog.value = false
+        }
+    }
+
+    // Los avisos lindos vienen activados: pide el permiso de notificaciones una sola vez.
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val notifLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) { }
+    LaunchedEffect(Unit) {
+        val memory = com.petalo.ciclo.reminders.NotificationMemory(context)
+        val s = data.settings
+        val wantsAny = s.cheerDaily || s.phaseTips || s.remindPeriod || s.remindLog || s.remindPill || s.moodSupport
+        if (android.os.Build.VERSION.SDK_INT >= 33 && wantsAny && !memory.askedPermission &&
+            androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.POST_NOTIFICATIONS) !=
+            android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            memory.askedPermission = true
+            com.petalo.ciclo.ui.LockGuard.skipNextLock()
+            notifLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         FallingHearts(Modifier.fillMaxSize(), color = Petalo.cycle.sparkle)

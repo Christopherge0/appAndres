@@ -14,8 +14,18 @@ import androidx.core.content.ContextCompat
 import com.petalo.ciclo.R
 import com.petalo.ciclo.ui.MainActivity
 
-/** Tipos de recordatorio que puede crear la fábrica. */
-enum class ReminderType(val id: Int) { PERIOD(1), PILL(2), LOG(3) }
+/**
+ * Tipos de recordatorio que puede crear la fábrica.
+ * [personal]: habla del ciclo o del ánimo; con PIN no se ve en la pantalla bloqueada.
+ */
+enum class ReminderType(val id: Int, val personal: Boolean) {
+    PERIOD(1, true),
+    PILL(2, true),
+    LOG(3, true),
+    CHEER(4, false),
+    PHASE(5, true),
+    SUPPORT(6, true),
+}
 
 /**
  * Patrón Factory: crea las notificaciones. Los textos son discretos y en la
@@ -44,10 +54,15 @@ class NotificationFactory(private val context: Context) {
         return granted && NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    fun show(type: ReminderType, text: String) {
+    /**
+     * Muestra un aviso. [openLog] abre directo el Diario. Si ella tiene PIN, los avisos
+     * personales no aparecen en la pantalla bloqueada (solo al desbloquear).
+     */
+    fun show(type: ReminderType, text: String, hasPin: Boolean = false, openLog: Boolean = false) {
         if (!canNotify()) return
         val intent = Intent(context, MainActivity::class.java)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            .putExtra(MainActivity.EXTRA_OPEN_LOG, openLog)
         val pending = PendingIntent.getActivity(
             context, type.id, intent,
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -65,7 +80,10 @@ class NotificationFactory(private val context: Context) {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(pending)
             .setAutoCancel(true)
-            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setVisibility(
+                if (hasPin && type.personal) NotificationCompat.VISIBILITY_SECRET
+                else NotificationCompat.VISIBILITY_PRIVATE,
+            )
             .setPublicVersion(publicVersion)
             .build()
         try {

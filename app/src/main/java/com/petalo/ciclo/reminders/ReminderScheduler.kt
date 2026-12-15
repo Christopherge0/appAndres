@@ -18,17 +18,30 @@ import java.util.concurrent.TimeUnit
 class ReminderScheduler(context: Context) {
     private val work = WorkManager.getInstance(context)
 
+    /** Los tipos que tienen su propio trabajo diario (el apoyo viaja con la frase de ánimo). */
+    private val scheduled = listOf(ReminderType.PERIOD, ReminderType.PILL, ReminderType.LOG, ReminderType.CHEER, ReminderType.PHASE)
+
     fun sync(settings: Settings) {
-        toggle(ReminderType.PERIOD, settings.remindPeriod, LocalTime.of(PERIOD_HOUR, 0))
-        toggle(ReminderType.PILL, settings.remindPill, LocalTime.of(settings.pillHour, settings.pillMinute))
-        toggle(ReminderType.LOG, settings.remindLog, LocalTime.of(settings.logHour, settings.logMinute))
+        scheduled.forEach { toggle(it, enabled(it, settings), timeOf(it, settings)) }
     }
 
     /** Vuelve a programar un recordatorio para su próxima hora (lo llama el worker). */
-    fun scheduleNext(type: ReminderType, settings: Settings) = when (type) {
-        ReminderType.PERIOD -> toggle(type, settings.remindPeriod, LocalTime.of(PERIOD_HOUR, 0), ExistingWorkPolicy.APPEND_OR_REPLACE)
-        ReminderType.PILL -> toggle(type, settings.remindPill, LocalTime.of(settings.pillHour, settings.pillMinute), ExistingWorkPolicy.APPEND_OR_REPLACE)
-        ReminderType.LOG -> toggle(type, settings.remindLog, LocalTime.of(settings.logHour, settings.logMinute), ExistingWorkPolicy.APPEND_OR_REPLACE)
+    fun scheduleNext(type: ReminderType, settings: Settings) =
+        toggle(type, enabled(type, settings), timeOf(type, settings), ExistingWorkPolicy.APPEND_OR_REPLACE)
+
+    private fun enabled(type: ReminderType, s: Settings) = when (type) {
+        ReminderType.PERIOD -> s.remindPeriod
+        ReminderType.PILL -> s.remindPill
+        ReminderType.LOG -> s.remindLog
+        ReminderType.CHEER, ReminderType.SUPPORT -> s.cheerDaily || s.moodSupport
+        ReminderType.PHASE -> s.phaseTips
+    }
+
+    private fun timeOf(type: ReminderType, s: Settings): LocalTime = when (type) {
+        ReminderType.PERIOD, ReminderType.PHASE -> LocalTime.of(PERIOD_HOUR, 0)
+        ReminderType.PILL -> LocalTime.of(s.pillHour, s.pillMinute)
+        ReminderType.LOG -> LocalTime.of(s.logHour, s.logMinute)
+        ReminderType.CHEER, ReminderType.SUPPORT -> LocalTime.of(s.cheerHour, 0)
     }
 
     fun cancelAll() = ReminderType.entries.forEach { work.cancelUniqueWork(nameOf(it)) }

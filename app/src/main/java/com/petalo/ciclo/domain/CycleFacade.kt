@@ -76,7 +76,8 @@ class CycleFacade(
 
     private fun reminderKey(s: Settings) = listOf(
         s.remindPeriod, s.remindPeriodDaysBefore, s.remindPill, s.pillHour, s.pillMinute,
-        s.remindLog, s.logHour, s.logMinute,
+        s.remindLog, s.logHour, s.logMinute, s.logEveryDays,
+        s.cheerDaily, s.cheerHour, s.cheerEveryDays, s.phaseTips, s.phaseTipsDaily, s.moodSupport,
     )
 
     suspend fun current(): AppData = data.filterNotNull().first()

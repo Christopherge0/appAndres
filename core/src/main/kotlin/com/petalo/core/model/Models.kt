@@ -53,7 +53,7 @@ data class Settings(
     val showFertility: Boolean = true,
     val partnerMode: Boolean = true,
     val theme: ThemeMode = ThemeMode.SYSTEM,
-    val remindPeriod: Boolean = false,
+    val remindPeriod: Boolean = true,
     val remindPeriodDaysBefore: Int = 2,
     val remindPill: Boolean = false,
     val pillHour: Int = 20,
@@ -61,6 +61,17 @@ data class Settings(
     val remindLog: Boolean = false,
     val logHour: Int = 21,
     val logMinute: Int = 0,
+    /** Cada cuántos días le pregunta cómo se siente (1 = diario). */
+    val logEveryDays: Int = 1,
+    /** Frase de ánimo: viene activada de fábrica. */
+    val cheerDaily: Boolean = true,
+    val cheerHour: Int = 10,
+    val cheerEveryDays: Int = 1,
+    /** Consejos de la fase del ciclo: activados; por defecto solo cuando cambia la fase. */
+    val phaseTips: Boolean = true,
+    val phaseTipsDaily: Boolean = false,
+    /** Mensajito de apoyo el día después de registrar ánimo bajo: ella lo enciende. */
+    val moodSupport: Boolean = false,
     val pinHash: String? = null,
     val pinSalt: String? = null,
     val useBiometric: Boolean = false,
@@ -83,6 +94,7 @@ data class AppData(
     fun logFor(date: LocalDate): DayLog = logs[date.toString()] ?: DayLog(date.toString())
 
     companion object {
-        const val CURRENT_VERSION = 1
+        /** 2: llegan los mensajitos de cariño y el aviso de la regla viene activado. */
+        const val CURRENT_VERSION = 2
     }
 }

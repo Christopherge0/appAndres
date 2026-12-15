@@ -22,6 +22,8 @@ data class LogState(
     val isFuture: Boolean,
     val periodStartsHere: Boolean,
     val periodEndsHere: Boolean,
+    /** Días seguidos que se ha sentido bajita (para el mensajito de apoyo). */
+    val lowStreak: Int = 0,
 )
 
 /** Diario de un día. Cada cambio se guarda al instante (sin botón Guardar). */
@@ -37,6 +39,7 @@ class LogViewModel(private val facade: CycleFacade) : ViewModel() {
             isFuture = day.isAfter(LocalDate.now()),
             periodStartsHere = period?.startDate == day,
             periodEndsHere = period?.endDate == day,
+            lowStreak = com.petalo.core.content.CareMessages.lowMoodStreak(data, LocalDate.now()),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

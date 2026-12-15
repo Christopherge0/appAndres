@@ -113,7 +113,7 @@
     <string name="settings_remind_period">Avisar antes de la regla</string>
     <string name="settings_remind_days">Avisar %1$d días antes</string>
     <string name="settings_remind_pill">Pastilla diaria</string>
-    <string name="settings_remind_log">Recordar registrar el día</string>
+    <string name="settings_remind_log">Preguntarme cómo me siento</string>
     <string name="settings_time">Hora: %1$s</string>
     <string name="settings_notifications_off">Las notificaciones están desactivadas para Pétalo.</string>
     <string name="settings_security">Privacidad y seguridad</string>
@@ -171,7 +171,7 @@
 
     <!-- Notificaciones -->
     <string name="channel_name">Recordatorios</string>
-    <string name="channel_description">Avisos de la regla, la pastilla y el diario</string>
+    <string name="channel_description">Avisos de la regla, consejos de tu ciclo y frases de ánimo</string>
     <string name="notif_title">Pétalo</string>
     <string name="notif_period_days">Tu regla podría llegar en %1$d días. Ten tus cositas listas 🌸</string>
     <string name="notif_period_today">Tu regla podría llegar hoy. Cuídate mucho 💗</string>
@@ -206,4 +206,16 @@
     <string name="body_ms">%1$d ms</string>
     <string name="body_per_min">%1$d por min</string>
     <string name="body_hours">%1$.1f h</string>
+    <!-- Mensajitos de cariño -->
+    <string name="settings_care">Mensajitos para ti</string>
+    <string name="settings_cheer">Frase de ánimo</string>
+    <string name="settings_phase_tips">Consejos de mi ciclo</string>
+    <string name="settings_phase_daily">Uno cada día (si no, solo al cambiar de fase)</string>
+    <string name="settings_mood_support">Apoyo cuando me siento bajita</string>
+    <string name="settings_care_private">Todo se queda en tu teléfono. Si pones PIN, lo personal no se ve con la pantalla bloqueada 🔒</string>
+    <string name="settings_care_private_pin">Con tu PIN, los mensajes del ciclo y del ánimo no se ven con la pantalla bloqueada 🔒</string>
+    <string name="freq_daily">Diario</string>
+    <string name="freq_two_days">Cada 2 días</string>
+    <string name="freq_weekly">Semanal</string>
+    <string name="support_title">Un abrazo para ti</string>
 </resources>

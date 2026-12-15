@@ -62,7 +62,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.util.Locale
 
-private enum class TimeTarget { PILL, LOG }
+private enum class TimeTarget { PILL, LOG, CHEER }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -193,7 +193,9 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
             PetaloCard {
                 SectionTitle(stringResource(R.string.settings_reminders), emoji = "⏰")
                 val container = (context.applicationContext as com.petalo.ciclo.PetaloApp).container
-                if ((s.remindPeriod || s.remindPill || s.remindLog) && !container.notifications.canNotify()) {
+                if ((s.remindPeriod || s.remindPill || s.remindLog || s.cheerDaily || s.phaseTips || s.moodSupport) &&
+                    !container.notifications.canNotify()
+                ) {
                     Text(
                         stringResource(R.string.settings_notifications_off),
                         color = MaterialTheme.colorScheme.error,
@@ -230,7 +232,41 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
                     TextButton(onClick = { timeTarget = TimeTarget.LOG }) {
                         Text(stringResource(R.string.settings_time, hhmm(s.logHour, s.logMinute)))
                     }
+                    FrequencyRow(s.logEveryDays) { v -> viewModel.update { it.copy(logEveryDays = v) } }
                 }
+            }
+
+            // Mensajitos de cariño: ella elige cuáles y cada cuánto.
+            PetaloCard {
+                SectionTitle(stringResource(R.string.settings_care), emoji = "💌")
+                SwitchRow(stringResource(R.string.settings_cheer), s.cheerDaily) { v ->
+                    if (v) askNotifications()
+                    viewModel.update { it.copy(cheerDaily = v) }
+                }
+                if (s.cheerDaily) {
+                    TextButton(onClick = { timeTarget = TimeTarget.CHEER }) {
+                        Text(stringResource(R.string.settings_time, hhmm(s.cheerHour, 0)))
+                    }
+                    FrequencyRow(s.cheerEveryDays) { v -> viewModel.update { it.copy(cheerEveryDays = v) } }
+                }
+                SwitchRow(stringResource(R.string.settings_phase_tips), s.phaseTips) { v ->
+                    if (v) askNotifications()
+                    viewModel.update { it.copy(phaseTips = v) }
+                }
+                if (s.phaseTips) {
+                    SwitchRow(stringResource(R.string.settings_phase_daily), s.phaseTipsDaily) { v ->
+                        viewModel.update { it.copy(phaseTipsDaily = v) }
+                    }
+                }
+                SwitchRow(stringResource(R.string.settings_mood_support), s.moodSupport) { v ->
+                    if (v) askNotifications()
+                    viewModel.update { it.copy(moodSupport = v) }
+                }
+                Text(
+                    stringResource(if (s.hasPin) R.string.settings_care_private_pin else R.string.settings_care_private),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             // Seguridad
@@ -335,14 +371,21 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
         )
     }
     timeTarget?.let { target ->
-        val (h, m) = if (target == TimeTarget.PILL) s.pillHour to s.pillMinute else s.logHour to s.logMinute
+        val (h, m) = when (target) {
+            TimeTarget.PILL -> s.pillHour to s.pillMinute
+            TimeTarget.LOG -> s.logHour to s.logMinute
+            TimeTarget.CHEER -> s.cheerHour to 0
+        }
         TimeDialog(
             hour = h,
             minute = m,
             onDone = { hour, minute ->
                 viewModel.update {
-                    if (target == TimeTarget.PILL) it.copy(pillHour = hour, pillMinute = minute)
-                    else it.copy(logHour = hour, logMinute = minute)
+                    when (target) {
+                        TimeTarget.PILL -> it.copy(pillHour = hour, pillMinute = minute)
+                        TimeTarget.LOG -> it.copy(logHour = hour, logMinute = minute)
+                        TimeTarget.CHEER -> it.copy(cheerHour = hour)
+                    }
                 }
                 timeTarget = null
             },
@@ -352,6 +395,26 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
 }
 
 private fun hhmm(h: Int, m: Int) = String.format(Locale.ROOT, "%02d:%02d", h, m)
+
+/** Cada cuánto: diario, cada 2 días o una vez por semana. */
+@Composable
+private fun FrequencyRow(everyDays: Int, onChange: (Int) -> Unit) {
+    val options = listOf(
+        1 to stringResource(R.string.freq_daily),
+        2 to stringResource(R.string.freq_two_days),
+        7 to stringResource(R.string.freq_weekly),
+    )
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(bottom = 6.dp)) {
+        options.forEachIndexed { i, (days, label) ->
+            SegmentedButton(
+                selected = everyDays == days,
+                onClick = { onChange(days) },
+                shape = SegmentedButtonDefaults.itemShape(i, options.size),
+                icon = {},
+            ) { Text(label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium) }
+        }
+    }
+}
 
 @Composable
 private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {

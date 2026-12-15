@@ -97,6 +97,7 @@ private fun LogBody(s: LogState, viewModel: LogViewModel) {
                 }
             }
         }
+        SupportCard(s)
         PetaloCard {
             SectionTitle(stringResource(R.string.section_symptoms), emoji = "🌷")
             ChipFlow {
@@ -225,5 +226,31 @@ private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
     ) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Switch(checked = checked, onCheckedChange = onChange)
+    }
+}
+
+/**
+ * Si hoy marcó que se siente triste o ansiosa, un mensajito cálido.
+ * Si ya van varios días, le sugiere con cariño hablar con alguien.
+ */
+@Composable
+private fun SupportCard(s: LogState) {
+    val isToday = s.date == LocalDate.now()
+    if (!isToday || !com.petalo.core.content.CareMessages.isLow(s.log.mood)) return
+    val reachOut = com.petalo.core.content.CareMessages.shouldReachOut(s.lowStreak)
+    PetaloCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+        SectionTitle(stringResource(R.string.support_title), emoji = "🤍")
+        Text(
+            if (reachOut) com.petalo.core.content.CareMessages.REACH_OUT
+            else com.petalo.core.content.CareMessages.support(s.date.dayOfYear),
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        if (reachOut) {
+            Spacer(Modifier.height(8.dp))
+            Text(
+                com.petalo.core.content.CareMessages.SAFETY,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
     }
 }
