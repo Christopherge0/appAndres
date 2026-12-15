@@ -13,5 +13,6 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "Petalo"
-include(":core")
-// include(":app")
+include(":core")   // Lógica pura en Kotlin, compartida
+include(":app")    // App del teléfono
+include(":wear")   // App del Galaxy Watch (Wear OS 3+)

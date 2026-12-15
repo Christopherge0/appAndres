@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pétalo</string>
+    <string name="tile_label">Pétalo: ciclo</string>
+    <string name="complication_label">Día del ciclo</string>
+    <string name="no_data">Abre Pétalo en el teléfono y activa «Sincronizar con el reloj» en Ajustes.</string>
+    <string name="day">Día %1$d</string>
+    <string name="period_day">Día %1$d de regla</string>
+    <string name="next_in">Regla en %1$d días</string>
+    <string name="next_tomorrow">Regla mañana</string>
+    <string name="next_today">Regla hoy</string>
+    <string name="late">%1$d días de atraso</string>
+    <string name="started">Empezó la regla</string>
+    <string name="ended">Terminó la regla</string>
+    <string name="pill">Tomé la pastilla</string>
+    <string name="pill_done">Pastilla de hoy lista</string>
+    <string name="mood">¿Cómo me siento?</string>
+    <string name="pain">Dolor</string>
+    <string name="flow">Flujo</string>
+    <string name="back">Volver</string>
+    <string name="saved">Guardado en el teléfono</string>
+    <string name="no_phone">No encontré el teléfono cerca</string>
+</resources>

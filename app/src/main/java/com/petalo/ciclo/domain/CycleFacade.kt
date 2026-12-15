@@ -1,0 +1,187 @@
+package com.petalo.ciclo.domain
+
+import android.net.Uri
+import com.petalo.ciclo.data.CycleRepository
+import com.petalo.ciclo.data.backup.BackupManager
+import com.petalo.ciclo.data.health.HealthConnectManager
+import com.petalo.ciclo.data.wear.WearSyncManager
+import com.petalo.ciclo.reminders.ReminderScheduler
+import com.petalo.core.editing.CycleCommand
+import com.petalo.core.model.AppData
+import com.petalo.core.model.DayLog
+import com.petalo.core.model.Period
+import com.petalo.core.model.Settings
+import com.petalo.core.prediction.CyclePredictor
+import com.petalo.core.prediction.Prediction
+import com.petalo.core.report.DoctorReportBuilder
+import com.petalo.core.security.PinHasher
+import com.petalo.core.sync.WearProtocol
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import java.time.LocalDate
+
+/** Resultado de sincronizar con Health Connect. */
+sealed interface HealthSyncResult {
+    data class Done(val sleepDays: Int, val periods: Int) : HealthSyncResult
+    data object Unavailable : HealthSyncResult
+    data object NoPermission : HealthSyncResult
+    data object Failed : HealthSyncResult
+}
+
+/**
+ * Patrón Facade: una sola entrada sencilla para las pantallas.
+ * Por dentro coordina el repositorio, las predicciones, los recordatorios,
+ * los respaldos, Health Connect y el reloj.
+ */
+class CycleFacade(
+    private val repository: CycleRepository,
+    private val predictor: CyclePredictor,
+    private val reminders: ReminderScheduler,
+    private val backup: BackupManager,
+    private val health: HealthConnectManager,
+    private val wear: WearSyncManager,
+    private val scope: CoroutineScope,
+) {
+    val data: StateFlow<AppData?> = repository.data
+
+    /** Observadores: cuando cambian los datos se actualizan recordatorios y reloj. */
+    fun start() {
+        scope.launch {
+            data.filterNotNull()
+                .map { reminderKey(it.settings) }
+                .distinctUntilChanged()
+                .collect { reminders.sync(data.value?.settings ?: Settings()) }
+        }
+        scope.launch {
+            data.filterNotNull()
+                .map { if (it.settings.watchSync) WearProtocol.snapshotOf(it, LocalDate.now()) else null }
+                .distinctUntilChanged()
+                .collect { snapshot -> if (snapshot != null) wear.publish(snapshot) else wear.clear() }
+        }
+    }
+
+    private fun reminderKey(s: Settings) = listOf(
+        s.remindPeriod, s.remindPeriodDaysBefore, s.remindPill, s.pillHour, s.pillMinute,
+        s.remindLog, s.logHour, s.logMinute,
+    )
+
+    suspend fun current(): AppData = data.filterNotNull().first()
+
+    fun predict(appData: AppData, today: LocalDate = LocalDate.now()): Prediction? =
+        predictor.predict(appData, today)
+
+    fun cycles(appData: AppData) = predictor.cycles(appData)
+    fun stats(appData: AppData) = predictor.stats(appData)
+
+    // --- Ciclo -------------------------------------------------------------
+
+    suspend fun startPeriod(date: LocalDate) = repository.execute(CycleCommand.StartPeriod(date))
+    suspend fun endPeriod(date: LocalDate) = repository.execute(CycleCommand.EndPeriod(date))
+    suspend fun removePeriod(period: Period) = repository.execute(CycleCommand.RemovePeriod(period.start))
+    suspend fun toggleExcluded(start: String) = repository.execute(CycleCommand.ToggleExcluded(start))
+    suspend fun saveLog(log: DayLog) = repository.execute(CycleCommand.SaveLog(log))
+    suspend fun editLog(date: LocalDate, edit: (DayLog) -> DayLog) =
+        repository.execute(CycleCommand.EditLog(date, edit))
+
+    suspend fun handleWatchAction(action: WearProtocol.WatchAction) = repository.execute(action.toCommand())
+
+    // --- Ajustes -----------------------------------------------------------
+
+    suspend fun updateSettings(change: (Settings) -> Settings) = repository.updateSettings(change)
+
+    suspend fun completeOnboarding(
+        name: String,
+        lastStart: LocalDate?,
+        cycle: Int,
+        period: Int,
+        showFertility: Boolean,
+    ) {
+        if (lastStart != null) {
+            repository.execute(CycleCommand.StartPeriod(lastStart))
+            val end = lastStart.plusDays((period - 1).toLong())
+            if (end.isBefore(LocalDate.now())) repository.execute(CycleCommand.EndPeriod(end))
+        }
+        repository.updateSettings {
+            it.copy(
+                onboarded = true,
+                name = name.trim().take(30),
+                defaultCycle = cycle,
+                defaultPeriod = period,
+                showFertility = showFertility,
+            )
+        }
+    }
+
+    // --- Seguridad ---------------------------------------------------------
+
+    suspend fun setPin(pin: String) {
+        val salt = PinHasher.newSalt()
+        val hash = PinHasher.hash(pin, salt)
+        repository.updateSettings { it.copy(pinHash = hash, pinSalt = salt) }
+    }
+
+    suspend fun removePin() =
+        repository.updateSettings { it.copy(pinHash = null, pinSalt = null, useBiometric = false) }
+
+    fun verifyPin(settings: Settings, pin: String): Boolean {
+        val salt = settings.pinSalt ?: return true
+        val hash = settings.pinHash ?: return true
+        return PinHasher.matches(pin, salt, hash)
+    }
+
+    // --- Datos -------------------------------------------------------------
+
+    suspend fun export(uri: Uri): Boolean = backup.export(current(), uri)
+
+    /** Restaura un respaldo. Conserva el PIN actual para no dejar a nadie afuera. */
+    suspend fun import(uri: Uri): Boolean {
+        val restored = backup.read(uri) ?: return false
+        val pin = current().settings
+        repository.replaceAll(
+            restored.copy(
+                settings = restored.settings.copy(
+                    onboarded = true,
+                    pinHash = pin.pinHash,
+                    pinSalt = pin.pinSalt,
+                    useBiometric = pin.useBiometric && pin.hasPin,
+                ),
+            ),
+        )
+        return true
+    }
+
+    suspend fun wipe() {
+        reminders.cancelAll()
+        wear.clear()
+        repository.wipe()
+    }
+
+    fun doctorReport(appData: AppData): String =
+        DoctorReportBuilder(appData, LocalDate.now(), predictor).months(6).build()
+
+    // --- Health Connect ----------------------------------------------------
+
+    fun healthAvailable() = health.isAvailable()
+    fun healthPermissions() = health.permissions
+    fun healthContract() = health.permissionContract()
+
+    suspend fun syncHealth(): HealthSyncResult {
+        if (!health.isAvailable()) return HealthSyncResult.Unavailable
+        if (!health.hasPermissions()) return HealthSyncResult.NoPermission
+        return runCatching {
+            val sleep = health.readSleep()
+            sleep.forEach { (date, hours) ->
+                repository.execute(CycleCommand.EditLog(date) { log -> log.copy(sleepHours = hours) })
+            }
+            val written = health.writePeriods(current().periods)
+            HealthSyncResult.Done(sleep.size, written)
+        }.getOrDefault(HealthSyncResult.Failed)
+    }
+
+    suspend fun connectedWatches() = wear.connectedWatches()
+}

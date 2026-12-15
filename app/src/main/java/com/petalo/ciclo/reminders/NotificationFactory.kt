@@ -1,0 +1,81 @@
+package com.petalo.ciclo.reminders
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
+import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.MainActivity
+
+/** Tipos de recordatorio que puede crear la fábrica. */
+enum class ReminderType(val id: Int) { PERIOD(1), PILL(2), LOG(3) }
+
+/**
+ * Patrón Factory: crea las notificaciones. Los textos son discretos y en la
+ * pantalla de bloqueo solo se ve "Pétalo".
+ */
+class NotificationFactory(private val context: Context) {
+
+    fun ensureChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.channel_name),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                description = context.getString(R.string.channel_description)
+                lockscreenVisibility = NotificationCompat.VISIBILITY_PRIVATE
+            }
+            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+        }
+    }
+
+    fun canNotify(): Boolean {
+        val granted = Build.VERSION.SDK_INT < 33 ||
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED
+        return granted && NotificationManagerCompat.from(context).areNotificationsEnabled()
+    }
+
+    fun show(type: ReminderType, text: String) {
+        if (!canNotify()) return
+        val intent = Intent(context, MainActivity::class.java)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        val pending = PendingIntent.getActivity(
+            context, type.id, intent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val title = context.getString(R.string.notif_title)
+        val publicVersion = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_heart)
+            .setContentTitle(title)
+            .build()
+        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_heart)
+            .setColor(ContextCompat.getColor(context, R.color.petalo_pink))
+            .setContentTitle(title)
+            .setContentText(text)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+            .setContentIntent(pending)
+            .setAutoCancel(true)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(publicVersion)
+            .build()
+        try {
+            NotificationManagerCompat.from(context).notify(type.id, notification)
+        } catch (_: SecurityException) {
+            // Sin permiso de notificaciones: no se muestra nada.
+        }
+    }
+
+    companion object {
+        const val CHANNEL_ID = "recordatorios"
+    }
+}

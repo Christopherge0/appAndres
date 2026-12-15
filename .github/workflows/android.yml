@@ -27,11 +27,22 @@ jobs:
         run: ./gradlew :core:test --stacktrace
 
       - name: Compilar APK del teléfono y del reloj
-        if: hashFiles('app/build.gradle.kts') != ''
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          set -o pipefail
+          ./gradlew assembleDebug --continue 2>&1 | tee build.log
+
+      - name: Mostrar errores de compilación
+        if: failure()
+        run: |
+          # Junta los errores en pocas anotaciones para poder leerlos sin abrir el registro.
+          { grep -E '^e: |error:|What went wrong|Could not|> ' build.log || true; } | head -120 > errors.txt
+          split -l 12 errors.txt part_
+          for f in part_*; do
+            msg=$(sed -e 's/%/%25/g' "$f" | awk '{printf "%s%%0A", $0}')
+            echo "::error title=Compilación::${msg}"
+          done
 
       - name: Guardar APKs
-        if: hashFiles('app/build.gradle.kts') != ''
         uses: actions/upload-artifact@v4
         with:
           name: petalo-apks

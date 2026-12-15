@@ -1,0 +1,112 @@
+package com.petalo.ciclo.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.components.FallingHearts
+import com.petalo.ciclo.ui.theme.Petalo
+import com.petalo.ciclo.ui.viewmodel.LogViewModel
+import com.petalo.ciclo.ui.viewmodel.PetaloViewModelFactory
+import com.petalo.core.model.AppData
+import java.time.LocalDate
+
+enum class Tab(val label: Int, val icon: ImageVector) {
+    HOME(R.string.tab_home, Icons.Filled.Favorite),
+    CALENDAR(R.string.tab_calendar, Icons.Filled.DateRange),
+    LOG(R.string.tab_log, Icons.Filled.Edit),
+    STATS(R.string.tab_stats, Icons.Filled.Star),
+    SETTINGS(R.string.tab_settings, Icons.Filled.Settings),
+}
+
+/** Contenedor con la barra inferior y las transiciones entre pestañas. */
+@Composable
+fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
+    var tab by rememberSaveable { mutableStateOf(Tab.HOME) }
+    val factory = PetaloViewModelFactory()
+    val logViewModel: LogViewModel = viewModel(factory = factory)
+
+    fun openLog(date: LocalDate) {
+        logViewModel.open(date)
+        tab = Tab.LOG
+    }
+
+    BackHandler(enabled = tab != Tab.HOME) { tab = Tab.HOME }
+
+    Box(Modifier.fillMaxSize()) {
+        FallingHearts(Modifier.fillMaxSize(), color = Petalo.cycle.sparkle)
+        Scaffold(
+            containerColor = Color.Transparent,
+            bottomBar = {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
+                    Tab.entries.forEach { item ->
+                        NavigationBarItem(
+                            selected = tab == item,
+                            onClick = {
+                                if (item == Tab.LOG && tab != Tab.LOG) logViewModel.open(LocalDate.now())
+                                tab = item
+                            },
+                            icon = { Icon(item.icon, contentDescription = null) },
+                            label = { Text(stringResource(item.label)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                                indicatorColor = MaterialTheme.colorScheme.primary,
+                                selectedTextColor = MaterialTheme.colorScheme.primary,
+                            ),
+                        )
+                    }
+                }
+            },
+        ) { padding ->
+            AnimatedContent(
+                targetState = tab,
+                transitionSpec = {
+                    val forward = targetState.ordinal > initialState.ordinal
+                    (slideInHorizontally(tween(320)) { if (forward) it / 4 else -it / 4 } + fadeIn(tween(320))) togetherWith
+                        (slideOutHorizontally(tween(320)) { if (forward) -it / 4 else it / 4 } + fadeOut(tween(200)))
+                },
+                modifier = Modifier.padding(padding),
+                label = "pestanas",
+            ) { current ->
+                when (current) {
+                    Tab.HOME -> HomeScreen(factory = factory, onOpenLog = ::openLog, onOpenCalendar = { tab = Tab.CALENDAR })
+                    Tab.CALENDAR -> CalendarScreen(factory = factory, onOpenDay = ::openLog)
+                    Tab.LOG -> LogScreen(viewModel = logViewModel)
+                    Tab.STATS -> StatsScreen(factory = factory)
+                    Tab.SETTINGS -> SettingsScreen(factory = factory, data = data, onPinSet = onPinSet)
+                }
+            }
+        }
+    }
+}
