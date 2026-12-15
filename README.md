@@ -18,6 +18,7 @@ Diario del ciclo menstrual para Android y Galaxy Watch. Es gratis, rosa, animado
 - Informe en texto para el médico (sin las notas personales).
 - Consejos para cada fase: para ella y para su pareja (modo pareja).
 - Recordatorios discretos: antes de la regla, pastilla diaria y diario.
+- Widget rosa para la pantalla de inicio: día del ciclo y cuánto falta. Si hay PIN, no muestra detalles.
 - Tema claro, oscuro o automático. Respeta "quitar animaciones" del teléfono.
 - Health Connect (opcional): trae las horas de sueño que mide el Galaxy Watch en Samsung Health y guarda las reglas.
 
