@@ -38,6 +38,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.contentColorFor
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,10 +69,14 @@ fun PetaloCard(
     container: Color = MaterialTheme.colorScheme.surface,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    // El color del texto se calcula con el color opaco: con transparencia Material
+    // no lo reconoce y el texto salía casi negro en el tema oscuro.
+    val content = MaterialTheme.colorScheme.contentColorFor(container)
+        .takeOrElse { MaterialTheme.colorScheme.onSurface }
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().popIn(),
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = container.copy(alpha = 0.92f)),
+        colors = CardDefaults.cardColors(containerColor = container.copy(alpha = 0.92f), contentColor = content),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
@@ -79,14 +87,22 @@ fun PetaloCard(
 /** Título de sección; se marca como encabezado para lectores de pantalla. */
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier, emoji: String? = null) {
-    Text(
-        text = if (emoji != null) "$emoji  $text" else text,
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.primary,
+    Row(
         modifier = modifier
             .padding(bottom = 8.dp)
-            .semantics { heading() },
-    )
+            .semantics(mergeDescendants = true) { heading() },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (emoji != null) {
+            WiggleEmoji(emoji, style = MaterialTheme.typography.titleMedium)
+            Spacer(Modifier.width(8.dp))
+        }
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
 }
 
 /** Botón principal con degradado rosa y un pequeño rebote al aparecer. */
@@ -99,10 +115,15 @@ fun GradientButton(
     enabled: Boolean = true,
 ) {
     val brush = Brush.horizontalGradient(listOf(HotPink, Strawberry, Bubblegum))
+    val interaction = remember { MutableInteractionSource() }
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.heightIn(min = 52.dp),
+        interactionSource = interaction,
+        modifier = modifier
+            .then(if (enabled) Modifier.breathing(0.025f, 1600) else Modifier)
+            .bouncyPress(interaction)
+            .heightIn(min = 52.dp),
         shape = CircleShape,
         contentPadding = PaddingValues(0.dp),
         colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, disabledContainerColor = Color.Transparent),
@@ -127,9 +148,11 @@ fun GradientButton(
 
 @Composable
 fun SoftButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    val interaction = remember { MutableInteractionSource() }
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp),
+        interactionSource = interaction,
+        modifier = modifier.bouncyPress(interaction).heightIn(min = 48.dp),
         shape = CircleShape,
         border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.primary),
     ) {
@@ -172,6 +195,7 @@ fun EmojiChip(
             .clip(CircleShape)
             .then(interaction),
         color = bg,
+        contentColor = fg,
         shape = CircleShape,
     ) {
         Row(
@@ -214,6 +238,7 @@ fun LevelSelector(
             )
             Surface(
                 color = bg,
+                contentColor = if (active) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
                 shape = RoundedCornerShape(16.dp),
                 modifier = Modifier
                     .weight(1f)

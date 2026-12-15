@@ -21,65 +21,67 @@
     <string name="disclaimer_short">Es una estimación. No sirve como anticonceptivo ni como diagnóstico.</string>
 
     <!-- Inicio -->
-    <string name="greeting">Hola, %1$s</string>
-    <string name="greeting_anon">Hola, preciosa</string>
+    <string name="greeting">Hola, %1$s ✨</string>
+    <string name="greeting_anon">Hola, preciosa ✨</string>
     <string name="cycle_day">Día %1$d</string>
     <string name="ring_description">Día %1$d de un ciclo de unos %2$d días. %3$s.</string>
-    <string name="next_in_days">La regla llega en %1$d días</string>
-    <string name="next_tomorrow">La regla podría llegar mañana</string>
-    <string name="next_today">La regla podría llegar hoy</string>
-    <string name="late_days">Lleva %1$d días de atraso</string>
-    <string name="period_day">Día %1$d de la regla</string>
+    <string name="next_in_days">Tu regla llega en %1$d días 💗</string>
+    <string name="next_tomorrow">Tu regla podría llegar mañana 🌷</string>
+    <string name="next_today">Tu regla podría llegar hoy 🌸</string>
+    <string name="late_days">Lleva %1$d días de atraso 💕</string>
+    <string name="period_day">Día %1$d de tu regla 🌸</string>
+    <string name="next_around">Tu próxima regla: cerca del %1$s 💗</string>
+    <string name="next_window">Puede adelantarse o atrasarse un poquito: %1$s.</string>
     <string name="next_range">Próxima regla: %1$s</string>
-    <string name="estimate_defaults">Con dos ciclos registrados las fechas se vuelven más precisas.</string>
-    <string name="btn_period_started">Empezó la regla</string>
-    <string name="btn_period_ended">Terminó la regla</string>
-    <string name="btn_log_today">Registrar hoy</string>
+    <string name="estimate_defaults">Cuando anotes dos ciclos, las fechas serán todavía más exactas ✨</string>
+    <string name="btn_period_started">¡Llegó mi regla!</string>
+    <string name="btn_period_ended">Ya terminó</string>
+    <string name="btn_log_today">Anotar hoy</string>
     <string name="btn_other_day">Otro día</string>
-    <string name="for_her">Para ella</string>
-    <string name="for_partner">Para acompañarla</string>
-    <string name="empty_title">Empecemos</string>
-    <string name="empty_text">Registra el primer día de la última regla para ver el ciclo y las fechas estimadas.</string>
-    <string name="empty_button">Registrar una regla</string>
+    <string name="for_her">Para ti, bonita</string>
+    <string name="for_partner">Para tu persona especial</string>
+    <string name="empty_title">¡Empecemos, bonita! ✨</string>
+    <string name="empty_text">Anota el primer día de tu última regla y te muestro tu ciclo y tus fechas 💗</string>
+    <string name="empty_button">Anotar mi regla</string>
 
     <!-- Calendario -->
-    <string name="legend_period">Regla</string>
+    <string name="legend_period">Tu regla</string>
     <string name="legend_predicted">Regla estimada</string>
     <string name="legend_fertile">Días fértiles</string>
     <string name="legend_ovulation">Ovulación</string>
     <string name="legend_pms">Antes de la regla</string>
-    <string name="calendar_hint">Toca un día para ver o editar su registro.</string>
-    <string name="upcoming_title">Próximas reglas estimadas</string>
+    <string name="calendar_hint">Toca un día para ver o anotar cómo te fue 💕</string>
+    <string name="upcoming_title">Tus próximas reglas</string>
 
     <!-- Diario -->
-    <string name="log_title">¿Cómo va el día?</string>
-    <string name="log_future">Ese día todavía no llega.</string>
+    <string name="log_title">¿Cómo te sientes hoy, linda? 💭</string>
+    <string name="log_future">Ese día todavía no llega, paciencia 💫</string>
     <string name="section_period">Regla</string>
     <string name="period_started_here">Empezó este día</string>
     <string name="period_ended_here">Terminó este día</string>
     <string name="period_remove">Quitar esta regla</string>
-    <string name="period_in_progress">Este día es parte de una regla.</string>
+    <string name="period_in_progress">Este día es parte de tu regla 🌸</string>
     <string name="section_flow">Flujo</string>
     <string name="section_pain">Dolor</string>
     <string name="section_mood">Ánimo</string>
     <string name="section_energy">Energía</string>
     <string name="section_symptoms">Síntomas</string>
     <string name="section_more">Más</string>
-    <string name="pill_taken">Tomó la pastilla</string>
+    <string name="pill_taken">Me tomé la pastilla</string>
     <string name="intimacy">Relaciones</string>
     <string name="sleep_hours">Horas de sueño</string>
     <string name="temperature">Temperatura (°C)</string>
     <string name="note">Notas</string>
-    <string name="saved_auto">Se guarda solo.</string>
+    <string name="saved_auto">Se guarda solito ✨</string>
 
     <!-- Resumen -->
     <string name="stats_avg_cycle">Ciclo promedio</string>
     <string name="stats_avg_period">Regla promedio</string>
     <string name="stats_regularity">Regularidad</string>
     <string name="stats_cycles">Ciclos contados</string>
-    <string name="regularity_regular">Regular</string>
+    <string name="regularity_regular">Regular 💖</string>
     <string name="regularity_irregular">Irregular</string>
-    <string name="regularity_unknown">Faltan datos</string>
+    <string name="regularity_unknown">Faltan datitos</string>
     <string name="stats_chart">Duración de los últimos ciclos</string>
     <string name="stats_history">Historial</string>
     <string name="stats_exclude">Atípico</string>
@@ -88,7 +90,7 @@
     <string name="stats_moods">Ánimo más frecuente (6 meses)</string>
     <string name="stats_temperature">Temperatura registrada</string>
     <string name="stats_sleep">Sueño promedio: %1$.1f horas</string>
-    <string name="stats_empty">Cuando haya al menos dos reglas registradas aparecerán aquí las estadísticas.</string>
+    <string name="stats_empty">Cuando anotes al menos dos reglas, aquí aparecen tus estadísticas bonitas 💗</string>
     <string name="report_button">Informe para el médico</string>
     <string name="report_share_title">Compartir informe</string>
     <string name="report_subject">Informe del ciclo</string>
@@ -96,18 +98,18 @@
     <string name="cycle_row_period">%1$s · ciclo de %2$d días · regla de %3$d</string>
 
     <!-- Ajustes -->
-    <string name="settings_profile">Perfil</string>
-    <string name="settings_name">Nombre (opcional)</string>
+    <string name="settings_profile">Tu perfil</string>
+    <string name="settings_name">Tu nombre (opcional)</string>
     <string name="settings_default_cycle">Ciclo habitual: %1$d días</string>
     <string name="settings_default_period">Regla habitual: %1$d días</string>
-    <string name="settings_display">Pantalla</string>
+    <string name="settings_display">Cómo se ve</string>
     <string name="settings_show_fertility">Mostrar días fértiles</string>
-    <string name="settings_partner_mode">Modo pareja (ideas para acompañarla)</string>
+    <string name="settings_partner_mode">Modo pareja (ideas para consentirte)</string>
     <string name="settings_theme">Tema</string>
     <string name="theme_system">Automático</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
-    <string name="settings_reminders">Recordatorios</string>
+    <string name="settings_reminders">Recordatorios lindos</string>
     <string name="settings_remind_period">Avisar antes de la regla</string>
     <string name="settings_remind_days">Avisar %1$d días antes</string>
     <string name="settings_remind_pill">Pastilla diaria</string>
@@ -121,64 +123,64 @@
     <string name="settings_biometric">Desbloquear con huella</string>
     <string name="settings_devices">Galaxy Watch y Samsung Health</string>
     <string name="settings_watch">Sincronizar con el reloj</string>
-    <string name="settings_watch_help">El reloj muestra el día del ciclo y permite registrar rápido. Los datos viajan entre tus dispositivos por Google Play services.</string>
+    <string name="settings_watch_help">Tu reloj muestra el día del ciclo y te deja anotar rapidito. Los datos viajan entre tus dispositivos por Google Play services.</string>
     <string name="settings_health">Usar Health Connect</string>
-    <string name="settings_health_help">Trae las horas de sueño que mide el reloj en Samsung Health y guarda las reglas en Health Connect.</string>
+    <string name="settings_health_help">Trae las horas de sueño que mide tu reloj en Samsung Health y guarda tus reglas en Health Connect.</string>
     <string name="settings_health_sync">Sincronizar ahora</string>
     <string name="settings_health_missing">Health Connect no está disponible en este teléfono.</string>
-    <string name="settings_health_result">Listo: %1$d días de sueño y %2$d reglas.</string>
+    <string name="settings_health_result">¡Listo! %1$d días de sueño y %2$d reglas ✨</string>
     <string name="settings_health_denied">Health Connect no dio permiso.</string>
     <string name="settings_data">Tus datos</string>
     <string name="settings_export">Guardar respaldo</string>
     <string name="settings_import">Restaurar respaldo</string>
     <string name="settings_wipe">Borrar todo</string>
-    <string name="settings_export_done">Respaldo guardado.</string>
-    <string name="settings_import_done">Respaldo restaurado.</string>
+    <string name="settings_export_done">¡Respaldo guardado! ✨</string>
+    <string name="settings_import_done">¡Respaldo restaurado! 💖</string>
     <string name="settings_import_error">Ese archivo no es un respaldo de Pétalo.</string>
     <string name="settings_import_confirm">Se reemplazarán los datos actuales por los del respaldo. ¿Seguir?</string>
     <string name="settings_wipe_confirm">Se borrarán todos los registros de este teléfono. No se puede deshacer.</string>
-    <string name="settings_about">Acerca de</string>
-    <string name="settings_privacy_text">Pétalo no tiene permiso de internet, no usa cuentas, no muestra anuncios y no tiene analíticas. Todo se guarda en este teléfono.</string>
+    <string name="settings_about">Acerca de Pétalo</string>
+    <string name="settings_privacy_text">Pétalo es solo tuyo 💗 No tiene internet, cuentas, anuncios ni analíticas. Todo se queda en este teléfono.</string>
     <string name="settings_version">Versión %1$s</string>
 
     <!-- PIN y bloqueo -->
-    <string name="pin_title">Elige un PIN de 4 a 8 números</string>
+    <string name="pin_title">Elige un PIN secreto de 4 a 8 números</string>
     <string name="pin_repeat">Repite el PIN</string>
-    <string name="pin_mismatch">Los PIN no coinciden.</string>
+    <string name="pin_mismatch">Ups, los PIN no coinciden.</string>
     <string name="pin_invalid">Usa de 4 a 8 números.</string>
-    <string name="lock_title">Pétalo está protegido</string>
-    <string name="lock_enter">Escribe tu PIN</string>
-    <string name="lock_wrong">PIN incorrecto</string>
+    <string name="lock_title">Pétalo está protegido 💗</string>
+    <string name="lock_enter">Escribe tu PIN, bonita</string>
+    <string name="lock_wrong">Ups, ese no es el PIN</string>
     <string name="lock_unlock">Desbloquear</string>
     <string name="lock_biometric">Usar huella</string>
     <string name="biometric_title">Desbloquear Pétalo</string>
     <string name="biometric_negative">Usar PIN</string>
 
     <!-- Bienvenida -->
-    <string name="onb_title">Bienvenida a Pétalo</string>
-    <string name="onb_subtitle">Un diario del ciclo bonito, gratis y privado.</string>
-    <string name="onb_privacy">Sin internet, sin cuentas y sin anuncios. Todo se queda en este teléfono.</string>
-    <string name="onb_name">¿Cómo te llamas? (opcional)</string>
+    <string name="onb_title">¡Bienvenida a Pétalo! 🌸</string>
+    <string name="onb_subtitle">Tu diario del ciclo: bonito, gratis y solo tuyo ✨</string>
+    <string name="onb_privacy">Sin internet, sin cuentas y sin anuncios. Todo se queda en tu teléfono 💗</string>
+    <string name="onb_name">¿Cómo te llamas, linda? (opcional)</string>
     <string name="onb_last_period">¿Cuándo empezó tu última regla?</string>
     <string name="onb_pick_date">Elegir fecha</string>
     <string name="onb_no_date">No lo recuerdo</string>
     <string name="onb_cycle">Tu ciclo suele durar %1$d días</string>
     <string name="onb_period">Tu regla suele durar %1$d días</string>
     <string name="onb_fertility">Mostrar días fértiles</string>
-    <string name="onb_start">Comenzar</string>
+    <string name="onb_start">¡Empezar! 💖</string>
 
     <!-- Notificaciones -->
     <string name="channel_name">Recordatorios</string>
     <string name="channel_description">Avisos de la regla, la pastilla y el diario</string>
     <string name="notif_title">Pétalo</string>
-    <string name="notif_period_days">La regla podría llegar en %1$d días. Ten todo a mano.</string>
-    <string name="notif_period_today">La regla podría llegar hoy.</string>
-    <string name="notif_pill">Hora de tu recordatorio diario.</string>
-    <string name="notif_log">¿Cómo te sentiste hoy? Tu diario te espera.</string>
+    <string name="notif_period_days">Tu regla podría llegar en %1$d días. Ten tus cositas listas 🌸</string>
+    <string name="notif_period_today">Tu regla podría llegar hoy. Cuídate mucho 💗</string>
+    <string name="notif_pill">Hora de tu recordatorio diario ✨</string>
+    <string name="notif_log">¿Cómo te sentiste hoy? Tu diario te espera 💕</string>
 
     <!-- Widget -->
     <string name="widget_description">El día del ciclo y cuánto falta para la regla</string>
-    <string name="widget_empty">Toca para empezar</string>
+    <string name="widget_empty">Toca para empezar ✨</string>
     <string name="widget_private">Toca para abrir</string>
 
     <!-- Health Connect -->

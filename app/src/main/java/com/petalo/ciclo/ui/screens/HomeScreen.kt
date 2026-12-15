@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,6 +33,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -47,6 +49,14 @@ import com.petalo.ciclo.ui.components.PetaloCard
 import com.petalo.ciclo.ui.components.RingCenterText
 import com.petalo.ciclo.ui.components.SectionTitle
 import com.petalo.ciclo.ui.components.SoftButton
+import com.petalo.ciclo.ui.components.popIn
+import com.petalo.ciclo.ui.components.HeartBurst
+import com.petalo.ciclo.ui.theme.HotPink
+import com.petalo.ciclo.ui.theme.Bubblegum
+import com.petalo.ciclo.ui.theme.Lilac
+import com.petalo.ciclo.ui.theme.CottonCandy
+import com.petalo.ciclo.ui.theme.Peach
+import com.petalo.ciclo.ui.components.rememberShimmerBrush
 import com.petalo.ciclo.ui.theme.Petalo
 import com.petalo.ciclo.ui.theme.ScriptStyle
 import com.petalo.ciclo.ui.viewmodel.HomeState
@@ -71,6 +81,8 @@ fun HomeScreen(
     var pickStart by rememberSaveable { mutableStateOf(false) }
 
     val s = state ?: return
+    var burst by rememberSaveable { mutableStateOf(0) }
+    Box(Modifier.fillMaxSize()) {
     Column(
         Modifier
             .fillMaxSize()
@@ -87,8 +99,8 @@ fun HomeScreen(
             NextPeriodCard(s)
             QuickActions(
                 s,
-                onStart = { viewModel.startPeriod() },
-                onEnd = { viewModel.endPeriod() },
+                onStart = { viewModel.startPeriod(); burst++ },
+                onEnd = { viewModel.endPeriod(); burst++ },
                 onOtherDay = { pickStart = true },
                 onLog = { onOpenLog(s.today) },
             )
@@ -97,6 +109,12 @@ fun HomeScreen(
         }
         Disclaimer()
         Spacer(Modifier.height(8.dp))
+    }
+    HeartBurst(
+        trigger = burst,
+        colors = listOf(HotPink, Bubblegum, Lilac, CottonCandy, Peach),
+        modifier = Modifier.fillMaxSize(),
+    )
     }
 
     if (pickStart) {
@@ -113,8 +131,11 @@ private fun Greeting(s: HomeState) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
             if (name.isBlank()) stringResource(R.string.greeting_anon) else stringResource(R.string.greeting, name),
-            style = ScriptStyle.copy(fontSize = MaterialTheme.typography.headlineLarge.fontSize),
-            color = MaterialTheme.colorScheme.primary,
+            style = ScriptStyle.copy(
+                fontSize = MaterialTheme.typography.headlineLarge.fontSize,
+                brush = rememberShimmerBrush(MaterialTheme.colorScheme.primary, Color.White),
+            ),
+            modifier = Modifier.popIn(),
         )
         Text(
             Dates.long(s.today),
@@ -163,10 +184,19 @@ private fun RingSection(s: HomeState) {
 private fun NextPeriodCard(s: HomeState) {
     val p = s.prediction ?: return
     PetaloCard {
+        // Misma fecha que el calendario: el día estimado y, aparte, cuánto puede moverse.
         Text(
-            stringResource(R.string.next_range, Dates.range(p.nextRangeStart, p.nextRangeEnd)),
+            stringResource(R.string.next_around, Dates.dayMonth(p.nextStart)),
             style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
         )
+        if (p.nextRangeStart != p.nextRangeEnd) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                stringResource(R.string.next_window, Dates.range(p.nextRangeStart, p.nextRangeEnd)),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
         if (p.stats.usingDefaults) {
             Spacer(Modifier.height(6.dp))
             Text(

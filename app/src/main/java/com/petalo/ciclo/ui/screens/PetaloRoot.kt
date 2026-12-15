@@ -30,6 +30,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -68,8 +73,12 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
         FallingHearts(Modifier.fillMaxSize(), color = Petalo.cycle.sparkle)
         Scaffold(
             containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
             bottomBar = {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)) {
+                NavigationBar(
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                ) {
                     Tab.entries.forEach { item ->
                         NavigationBarItem(
                             selected = tab == item,
@@ -77,8 +86,25 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
                                 if (item == Tab.LOG && tab != Tab.LOG) logViewModel.open(LocalDate.now())
                                 tab = item
                             },
-                            icon = { Icon(item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.label)) },
+                            icon = {
+                                // El ícono elegido da un saltito rosa.
+                                val selected = tab == item
+                                val bump by animateFloatAsState(
+                                    if (selected) 1.18f else 1f,
+                                    spring(dampingRatio = Spring.DampingRatioHighBouncy, stiffness = Spring.StiffnessLow),
+                                    label = "saltito",
+                                )
+                                Icon(item.icon, contentDescription = null, modifier = Modifier.graphicsLayer { scaleX = bump; scaleY = bump })
+                            },
+                            label = {
+                                Text(
+                                    stringResource(item.label),
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Visible,
+                                    style = MaterialTheme.typography.labelSmall,
+                                )
+                            },
                             colors = NavigationBarItemDefaults.colors(
                                 selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                                 indicatorColor = MaterialTheme.colorScheme.primary,

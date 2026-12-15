@@ -51,6 +51,7 @@ import com.petalo.ciclo.ui.components.ChipFlow
 import com.petalo.ciclo.ui.components.LegendDot
 import com.petalo.ciclo.ui.components.PetaloCard
 import com.petalo.ciclo.ui.components.SectionTitle
+import com.petalo.ciclo.ui.components.popIn
 import com.petalo.ciclo.ui.theme.Petalo
 import com.petalo.ciclo.ui.viewmodel.CalendarState
 import com.petalo.ciclo.ui.viewmodel.CalendarViewModel
@@ -115,7 +116,7 @@ fun CalendarScreen(factory: PetaloViewModelFactory, onOpenDay: (LocalDate) -> Un
                 SectionTitle(stringResource(R.string.upcoming_title), emoji = "🗓️")
                 s.upcoming.forEach {
                     Text(
-                        "🌸  ${Dates.range(it.periodStart, it.periodEnd)}",
+                        "🌸  ${Dates.span(it.periodStart, it.periodEnd)}",
                         style = MaterialTheme.typography.bodyLarge,
                         modifier = Modifier.padding(vertical = 4.dp),
                     )
@@ -150,7 +151,7 @@ private fun MonthGrid(days: List<CalendarDay>, onOpenDay: (LocalDate) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         days.chunked(7).forEach { week ->
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                week.forEach { day -> DayCell(day, Modifier.weight(1f), onOpenDay) }
+                week.forEachIndexed { i, day -> DayCell(day, Modifier.weight(1f).popIn(order = i), onOpenDay) }
             }
         }
     }

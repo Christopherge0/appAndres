@@ -182,7 +182,9 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
                             selected = s.theme == mode,
                             onClick = { viewModel.update { it.copy(theme = mode) } },
                             shape = SegmentedButtonDefaults.itemShape(i, modes.size),
-                        ) { Text(label) }
+                            // Sin la palomita para que "Automático" quepa entero.
+                            icon = {},
+                        ) { Text(label, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelMedium) }
                     }
                 }
             }

@@ -10,14 +10,14 @@
     <string name="next_tomorrow">Regla mañana</string>
     <string name="next_today">Regla hoy</string>
     <string name="late">%1$d días de atraso</string>
-    <string name="started">Empezó la regla</string>
-    <string name="ended">Terminó la regla</string>
+    <string name="started">¡Llegó mi regla!</string>
+    <string name="ended">Ya terminó</string>
     <string name="pill">Tomé la pastilla</string>
-    <string name="pill_done">Pastilla de hoy lista</string>
-    <string name="mood">¿Cómo me siento?</string>
+    <string name="pill_done">Pastilla de hoy lista ✨</string>
+    <string name="mood">¿Cómo me siento? 💭</string>
     <string name="pain">Dolor</string>
     <string name="flow">Flujo</string>
     <string name="back">Volver</string>
-    <string name="saved">Guardado en el teléfono</string>
-    <string name="no_phone">No encontré el teléfono cerca</string>
+    <string name="saved">¡Guardado! 💖</string>
+    <string name="no_phone">Ups, no encontré el teléfono cerca</string>
 </resources>

@@ -5,6 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -133,7 +134,8 @@ private val PetaloType = Typography(
     titleLarge = base.titleLarge.copy(fontWeight = FontWeight.Bold),
     titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
     labelLarge = base.labelLarge.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.3.sp),
-    bodyLarge = base.bodyLarge.copy(lineHeight = 24.sp),
+    bodyLarge = base.bodyLarge.copy(lineHeight = 24.sp, fontWeight = FontWeight.Medium),
+    bodyMedium = base.bodyMedium.copy(fontWeight = FontWeight.Medium),
 )
 
 val ScriptStyle = TextStyle(fontFamily = FontFamily.Cursive, fontWeight = FontWeight.Bold)
@@ -150,8 +152,10 @@ fun PetaloTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> U
             colorScheme = if (dark) DarkScheme else LightScheme,
             typography = PetaloType,
             shapes = PetaloShapes,
-            content = content,
-        )
+        ) {
+            // Color de texto por defecto legible en los dos temas.
+            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onBackground, content = content)
+        }
     }
 }
 

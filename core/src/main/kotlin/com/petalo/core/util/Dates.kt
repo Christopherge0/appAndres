@@ -25,6 +25,13 @@ object Dates {
     fun month(date: LocalDate): String = date.format(month).replaceFirstChar { it.uppercase(SPANISH) }
     fun weekday(date: LocalDate): String = date.format(weekday).replaceFirstChar { it.uppercase(SPANISH) }
 
+    /** Días que dura algo: "del 24 al 28 de diciembre" o "del 30 de dic al 3 de ene". */
+    fun span(start: LocalDate, end: LocalDate): String = when {
+        start == end -> "el ${dayMonth(start)}"
+        start.month == end.month -> "del ${start.dayOfMonth} al ${dayMonth(end)}"
+        else -> "del ${short(start)} al ${short(end)}"
+    }
+
     /** "entre el 3 y el 6 de enero" o "entre el 30 de dic y el 2 de ene". */
     fun range(start: LocalDate, end: LocalDate): String = when {
         start == end -> "el ${dayMonth(start)}"
