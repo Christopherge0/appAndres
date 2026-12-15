@@ -22,6 +22,7 @@ Diario del ciclo menstrual para Android y Galaxy Watch. Es gratis, rosa, animado
 - Tema claro, oscuro o automático. Respeta "quitar animaciones" del teléfono.
 - Health Connect (opcional): trae las horas de sueño que mide el Galaxy Watch en Samsung Health y guarda las reglas.
 - **Tu cuerpo 💓** (en Resumen, con Health Connect activo): pasos de hoy, último pulso, oxígeno, sueño y peso que Samsung Health pasa a Health Connect. Si llegan pulso en reposo, variabilidad, respiración o temperatura, también se muestran. Lo que no llega no aparece. Permisos aparte y solo de lectura.
+- **Mensajitos para ti 💌** (Ajustes): frase de ánimo y consejos de su fase vienen activados (uno al día como máximo y los consejos solo al cambiar de fase). Ella puede apagarlos, cambiar la hora y elegir diario, cada 2 días o semanal. También puede encender «Preguntarme cómo me siento» (abre el Diario) y «Apoyo cuando me siento bajita». Si marca triste o ansiosa varios días seguidos, el Diario le sugiere con cariño hablar con alguien de confianza o con un profesional. Con PIN, los avisos del ciclo y del ánimo no se ven con la pantalla bloqueada.
 
 **Galaxy Watch 4 en adelante (Wear OS 3+)**
 - App con el anillo del ciclo y botones rápidos: empezó o terminó la regla, pastilla, ánimo, dolor y flujo.
