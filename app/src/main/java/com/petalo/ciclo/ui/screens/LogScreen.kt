@@ -63,8 +63,15 @@ fun LogScreen(viewModel: LogViewModel) {
         DateHeader(s, onPrev = { viewModel.shift(-1) }, onNext = { viewModel.shift(1) })
         if (s.isFuture) {
             PetaloCard { Text(stringResource(R.string.log_future)) }
-            return@Column
+        } else {
+            LogBody(s, viewModel)
         }
+    }
+}
+
+@Composable
+private fun LogBody(s: LogState, viewModel: LogViewModel) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         PeriodSection(s, viewModel)
         PetaloCard {
             SectionTitle(stringResource(R.string.section_flow), emoji = "💧")
