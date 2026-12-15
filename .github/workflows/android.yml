@@ -1,0 +1,40 @@
+name: Compilar Pétalo
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Pruebas del núcleo
+        run: ./gradlew :core:test --stacktrace
+
+      - name: Compilar APK del teléfono y del reloj
+        if: hashFiles('app/build.gradle.kts') != ''
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Guardar APKs
+        if: hashFiles('app/build.gradle.kts') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: petalo-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            wear/build/outputs/apk/debug/*.apk
