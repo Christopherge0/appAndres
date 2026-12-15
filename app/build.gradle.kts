@@ -81,6 +81,7 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.work:work-runtime-ktx:2.10.0")
     implementation("androidx.biometric:biometric:1.1.0")
+    implementation("androidx.glance:glance-appwidget:1.1.1")
 
     // Galaxy Watch (Wear OS): sincronización por Bluetooth mediante Google Play services.
     implementation("com.google.android.gms:play-services-wearable:18.2.0")

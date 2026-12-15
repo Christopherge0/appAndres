@@ -14,6 +14,10 @@ import com.petalo.core.prediction.CyclePredictor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
+import com.petalo.ciclo.widget.PetaloWidget
 
 /**
  * Inyección de dependencias manual (Service Locator sencillo).
@@ -46,5 +50,9 @@ class AppContainer(context: Context) {
     fun start() {
         notifications.ensureChannel()
         facade.start()
+        // Observador: el widget se actualiza cada vez que cambian los datos.
+        appScope.launch {
+            repository.data.filterNotNull().distinctUntilChanged().collect { PetaloWidget.refresh(appContext) }
+        }
     }
 }

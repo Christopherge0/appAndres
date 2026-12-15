@@ -59,6 +59,19 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Widget de la pantalla de inicio. -->
+        <receiver
+            android:name=".widget.PetaloWidgetReceiver"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/petalo_widget_info" />
+        </receiver>
+
         <!-- Recibe las acciones rápidas del Galaxy Watch. -->
         <service
             android:name=".data.wear.PhoneWearListenerService"

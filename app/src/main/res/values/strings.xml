@@ -176,6 +176,11 @@
     <string name="notif_pill">Hora de tu recordatorio diario.</string>
     <string name="notif_log">¿Cómo te sentiste hoy? Tu diario te espera.</string>
 
+    <!-- Widget -->
+    <string name="widget_description">El día del ciclo y cuánto falta para la regla</string>
+    <string name="widget_empty">Toca para empezar</string>
+    <string name="widget_private">Toca para abrir</string>
+
     <!-- Health Connect -->
     <string name="rationale_title">Cómo usa Pétalo tus datos de salud</string>
     <string name="rationale_text">Pétalo lee las horas de sueño para mostrarlas en tu diario y escribe las fechas de tus reglas para que otras apps de salud que elijas las vean. Los datos se quedan en tu teléfono; Pétalo no tiene internet.</string>
