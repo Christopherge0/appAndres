@@ -4,15 +4,28 @@ import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.BodyTemperatureRecord
+import androidx.health.connect.client.records.HeartRateRecord
+import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
 import androidx.health.connect.client.records.MenstruationPeriodRecord
+import androidx.health.connect.client.records.OxygenSaturationRecord
+import androidx.health.connect.client.records.Record
+import androidx.health.connect.client.records.RespiratoryRateRecord
+import androidx.health.connect.client.records.RestingHeartRateRecord
+import androidx.health.connect.client.records.SkinTemperatureRecord
 import androidx.health.connect.client.records.SleepSessionRecord
+import androidx.health.connect.client.records.StepsRecord
+import androidx.health.connect.client.records.WeightRecord
+import androidx.health.connect.client.request.AggregateRequest
 import androidx.health.connect.client.records.metadata.Metadata
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
 import com.petalo.core.model.Period
 import java.time.Duration
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlin.reflect.KClass
 
 /**
  * Gestor de Health Connect. Samsung Health (y el Galaxy Watch) comparten ahí
@@ -24,6 +37,23 @@ class HealthConnectManager(private val context: Context) {
     val permissions: Set<String> = setOf(
         HealthPermission.getReadPermission(SleepSessionRecord::class),
         HealthPermission.getWritePermission(MenstruationPeriodRecord::class),
+    )
+
+    /**
+     * Datos del cuerpo que el Galaxy Watch mide y Samsung Health pasa a Health Connect.
+     * Son opcionales: se piden aparte y la app funciona igual sin ellos.
+     */
+    val bodyPermissions: Set<String> = setOf(
+        HealthPermission.getReadPermission(StepsRecord::class),
+        HealthPermission.getReadPermission(HeartRateRecord::class),
+        HealthPermission.getReadPermission(RestingHeartRateRecord::class),
+        HealthPermission.getReadPermission(HeartRateVariabilityRmssdRecord::class),
+        HealthPermission.getReadPermission(OxygenSaturationRecord::class),
+        HealthPermission.getReadPermission(RespiratoryRateRecord::class),
+        HealthPermission.getReadPermission(BodyTemperatureRecord::class),
+        HealthPermission.getReadPermission(SkinTemperatureRecord::class),
+        HealthPermission.getReadPermission(WeightRecord::class),
+        HealthPermission.getReadPermission(SleepSessionRecord::class),
     )
 
     fun isAvailable(): Boolean =
@@ -69,5 +99,92 @@ class HealthConnectManager(private val context: Context) {
         }
         if (records.isNotEmpty()) client().insertRecords(records)
         return records.size
+    }
+
+    /** Permisos del cuerpo que ya concedió (puede ser solo una parte). */
+    suspend fun grantedBodyPermissions(): Set<String> =
+        if (!isAvailable()) emptySet()
+        else runCatching { client().permissionController.getGrantedPermissions() intersect bodyPermissions }
+            .getOrDefault(emptySet())
+
+    /** Lee lo más reciente de cada dato. Cada lectura va por separado: si una falla, las demás siguen. */
+    suspend fun readBody(): BodySummary {
+        val granted = grantedBodyPermissions()
+        fun can(type: KClass<out Record>) = HealthPermission.getReadPermission(type) in granted
+
+        val zone = ZoneId.systemDefault()
+        val now = Instant.now()
+        val startOfDay = LocalDate.now().atStartOfDay(zone).toInstant()
+
+        val steps = if (can(StepsRecord::class)) runCatching {
+            client().aggregate(
+                AggregateRequest(setOf(StepsRecord.COUNT_TOTAL), TimeRangeFilter.between(startOfDay, now)),
+            )[StepsRecord.COUNT_TOTAL]
+        }.getOrNull() else null
+
+        val heart = if (can(HeartRateRecord::class)) runCatching {
+            recent(HeartRateRecord::class, days = 2)
+                .flatMap { it.samples }
+                .maxByOrNull { it.time }
+        }.getOrNull() else null
+
+        val resting = if (can(RestingHeartRateRecord::class)) runCatching {
+            recent(RestingHeartRateRecord::class).maxByOrNull { it.time }?.beatsPerMinute
+        }.getOrNull() else null
+
+        val hrv = if (can(HeartRateVariabilityRmssdRecord::class)) runCatching {
+            recent(HeartRateVariabilityRmssdRecord::class).maxByOrNull { it.time }?.heartRateVariabilityMillis
+        }.getOrNull() else null
+
+        val oxygen = if (can(OxygenSaturationRecord::class)) runCatching {
+            recent(OxygenSaturationRecord::class).maxByOrNull { it.time }?.percentage?.value
+        }.getOrNull() else null
+
+        val breathing = if (can(RespiratoryRateRecord::class)) runCatching {
+            recent(RespiratoryRateRecord::class).maxByOrNull { it.time }?.rate
+        }.getOrNull() else null
+
+        val bodyTemp = if (can(BodyTemperatureRecord::class)) runCatching {
+            recent(BodyTemperatureRecord::class).maxByOrNull { it.time }?.temperature?.inCelsius
+        }.getOrNull() else null
+
+        val skinDelta = if (can(SkinTemperatureRecord::class)) runCatching {
+            recent(SkinTemperatureRecord::class)
+                .flatMap { it.deltas }
+                .maxByOrNull { it.time }
+                ?.delta?.inCelsius
+        }.getOrNull() else null
+
+        val weight = if (can(WeightRecord::class)) runCatching {
+            recent(WeightRecord::class, days = 60).maxByOrNull { it.time }?.weight?.inKilograms
+        }.getOrNull() else null
+
+        val sleep = if (can(SleepSessionRecord::class)) runCatching {
+            recent(SleepSessionRecord::class, days = 2)
+                .maxByOrNull { it.endTime }
+                ?.let { (Duration.between(it.startTime, it.endTime).toMinutes() / 6L) / 10f }
+        }.getOrNull() else null
+
+        return BodySummary(
+            stepsToday = steps,
+            heartRate = heart?.beatsPerMinute,
+            heartRateAt = heart?.time,
+            restingHeartRate = resting,
+            hrvMillis = hrv,
+            oxygenPercent = oxygen,
+            respiratoryRate = breathing,
+            bodyTemperature = bodyTemp,
+            skinTemperatureDelta = skinDelta,
+            weightKg = weight,
+            sleepHours = sleep,
+        )
+    }
+
+    private suspend fun <T : Record> recent(type: KClass<T>, days: Long = 7): List<T> {
+        val end = Instant.now()
+        val start = end.minus(Duration.ofDays(days))
+        return client().readRecords(
+            ReadRecordsRequest(type, TimeRangeFilter.between(start, end), ascendingOrder = false, pageSize = 200),
+        ).records
     }
 }

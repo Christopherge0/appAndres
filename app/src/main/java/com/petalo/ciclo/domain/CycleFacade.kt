@@ -3,6 +3,7 @@ package com.petalo.ciclo.domain
 import android.net.Uri
 import com.petalo.ciclo.data.CycleRepository
 import com.petalo.ciclo.data.backup.BackupManager
+import com.petalo.ciclo.data.health.BodySummary
 import com.petalo.ciclo.data.health.HealthConnectManager
 import com.petalo.ciclo.data.wear.WearSyncManager
 import com.petalo.ciclo.reminders.ReminderScheduler
@@ -31,6 +32,14 @@ sealed interface HealthSyncResult {
     data object Unavailable : HealthSyncResult
     data object NoPermission : HealthSyncResult
     data object Failed : HealthSyncResult
+}
+
+/** Estado de la tarjeta «Tu cuerpo»: datos del Galaxy Watch vía Health Connect. */
+sealed interface BodyState {
+    /** Health Connect no está o ella no lo activó: la tarjeta no se muestra. */
+    data object Off : BodyState
+    data object NeedsPermission : BodyState
+    data class Ready(val summary: BodySummary) : BodyState
 }
 
 /**
@@ -181,6 +190,14 @@ class CycleFacade(
             val written = health.writePeriods(current().periods)
             HealthSyncResult.Done(sleep.size, written)
         }.getOrDefault(HealthSyncResult.Failed)
+    }
+
+    fun bodyPermissions() = health.bodyPermissions
+
+    suspend fun bodyState(): BodyState {
+        if (!health.isAvailable() || !current().settings.healthConnect) return BodyState.Off
+        if (health.grantedBodyPermissions().isEmpty()) return BodyState.NeedsPermission
+        return runCatching { BodyState.Ready(health.readBody()) }.getOrDefault(BodyState.Ready(BodySummary()))
     }
 
     suspend fun connectedWatches() = wear.connectedWatches()

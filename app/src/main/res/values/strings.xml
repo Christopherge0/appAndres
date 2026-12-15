@@ -125,7 +125,7 @@
     <string name="settings_watch">Sincronizar con el reloj</string>
     <string name="settings_watch_help">Tu reloj muestra el día del ciclo y te deja anotar rapidito. Los datos viajan entre tus dispositivos por Google Play services.</string>
     <string name="settings_health">Usar Health Connect</string>
-    <string name="settings_health_help">Trae las horas de sueño que mide tu reloj en Samsung Health y guarda tus reglas en Health Connect.</string>
+    <string name="settings_health_help">Trae las horas de sueño que mide tu reloj en Samsung Health y guarda tus reglas en Health Connect. Con esto también ves «Tu cuerpo» en Resumen 💓</string>
     <string name="settings_health_sync">Sincronizar ahora</string>
     <string name="settings_health_missing">Health Connect no está disponible en este teléfono.</string>
     <string name="settings_health_result">¡Listo! %1$d días de sueño y %2$d reglas ✨</string>
@@ -186,4 +186,24 @@
     <!-- Health Connect -->
     <string name="rationale_title">Cómo usa Pétalo tus datos de salud</string>
     <string name="rationale_text">Pétalo lee las horas de sueño para mostrarlas en tu diario y escribe las fechas de tus reglas para que otras apps de salud que elijas las vean. Los datos se quedan en tu teléfono; Pétalo no tiene internet.</string>
+    <!-- Tu cuerpo (Galaxy Watch vía Health Connect) -->
+    <string name="body_title">Tu cuerpo</string>
+    <string name="body_ask">Tu Galaxy Watch mide pasos, pulso, oxígeno y sueño. Si quieres, los vemos aquí junto a tu ciclo, linda 💗 Todo se queda en tu teléfono.</string>
+    <string name="body_allow">Ver mis datos del reloj</string>
+    <string name="body_empty">Aún no llegan datos. Abre Samsung Health en el teléfono un momentito para que se pasen ✨</string>
+    <string name="body_note">Lo que tu reloj no mide no aparece. Es solo para conocerte mejor, no es consejo médico.</string>
+    <string name="body_steps">Pasos hoy</string>
+    <string name="body_heart">Último pulso</string>
+    <string name="body_resting">Pulso en reposo</string>
+    <string name="body_hrv">Variabilidad</string>
+    <string name="body_oxygen">Oxígeno</string>
+    <string name="body_breathing">Respiración</string>
+    <string name="body_temp">Temperatura</string>
+    <string name="body_skin">Piel vs. lo normal</string>
+    <string name="body_sleep">Anoche dormiste</string>
+    <string name="body_weight">Peso</string>
+    <string name="body_bpm">%1$d lpm</string>
+    <string name="body_ms">%1$d ms</string>
+    <string name="body_per_min">%1$d por min</string>
+    <string name="body_hours">%1$.1f h</string>
 </resources>

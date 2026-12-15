@@ -2,6 +2,7 @@ package com.petalo.ciclo.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.petalo.ciclo.domain.BodyState
 import com.petalo.ciclo.domain.CycleFacade
 import com.petalo.core.model.AppData
 import com.petalo.core.prediction.CycleInfo
@@ -9,7 +10,9 @@ import com.petalo.core.prediction.CycleStats
 import com.petalo.core.report.Count
 import com.petalo.core.report.CycleInsights
 import com.petalo.core.report.TemperaturePoint
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
@@ -41,6 +44,14 @@ class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
             averageSleep = CycleInsights.averageSleep(data, from, today),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    private val _body = MutableStateFlow<BodyState>(BodyState.Off)
+    val body: StateFlow<BodyState> = _body.asStateFlow()
+
+    fun bodyPermissions() = facade.bodyPermissions()
+    fun healthContract() = facade.healthContract()
+
+    fun refreshBody() = viewModelScope.launch { _body.value = facade.bodyState() }
 
     fun toggleExcluded(start: String) = viewModelScope.launch { facade.toggleExcluded(start) }
 

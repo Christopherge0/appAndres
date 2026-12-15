@@ -72,6 +72,7 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
             }
             History(s, viewModel::toggleExcluded)
         }
+        BodyCard(viewModel, healthOn = s.data.settings.healthConnect)
         if (s.symptoms.isNotEmpty()) CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms)
         if (s.moods.isNotEmpty()) CountCard(stringResource(R.string.stats_moods), "💖", s.moods)
         if (s.temperatures.isNotEmpty() || s.averageSleep != null) {
