@@ -71,12 +71,12 @@ fun PetaloCard(
 ) {
     // El color del texto se calcula con el color opaco: con transparencia Material
     // no lo reconoce y el texto salía casi negro en el tema oscuro.
-    val content = MaterialTheme.colorScheme.contentColorFor(container)
+    val textColor = MaterialTheme.colorScheme.contentColorFor(container)
         .takeOrElse { MaterialTheme.colorScheme.onSurface }
     Card(
         modifier = modifier.fillMaxWidth().popIn(),
         shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = container.copy(alpha = 0.92f), contentColor = content),
+        colors = CardDefaults.cardColors(containerColor = container.copy(alpha = 0.92f), contentColor = textColor),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
