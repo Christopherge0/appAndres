@@ -32,9 +32,11 @@ Diario del ciclo y de la salud de la mujer para Android y relojes Wear OS. Es gr
 - Si ella marca algo que necesita atención el mismo día (por ejemplo, sangrado muy fuerte o dolor de cabeza con aura de golpe), el Diario lo dice arriba con calma.
 - El informe para el médico incluye las nuevas áreas y las señales con su fuente.
 - Recordatorios de salud aparte (anticonceptivo, chequeos y autoexploración). Nunca se ven con la pantalla bloqueada.
+- Recordatorios para cuidarse (opcionales): agua, comida, moverse, respirar, pausas y consejos para el estrés del trabajo, con fuente. Por defecto llegan a horas espontáneas dentro de su horario despierta; también hay horario fijo.
+- Artículo "Estrés del trabajo y de emprender" en Mi salud, con fuentes del NHS y la OMS.
 
 **Mensajes especiales de Christopher 💌**
-- Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, ánimo bajo, días buenos y cualquier día. Son 42.
+- Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, ánimo bajo, días buenos y cualquier día. Son 53.
 - Opcional: un aviso cada pocos días a la hora que ella elija. El aviso nunca se ve con la pantalla bloqueada.
 - Para editarlos, abre `app/src/main/assets/mensajes_para_ella.txt`. Cada línea es un mensaje y va dentro de su sección (`[regla]`, `[dolor]`, `[animo_bajo]`, `[dia_bueno]`, `[cualquier_dia]`). Las líneas que empiezan con `#` son notas y `de:` es la firma. Al subir el cambio, Actions compila la app nueva.
 

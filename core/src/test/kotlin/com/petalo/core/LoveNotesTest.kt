@@ -51,7 +51,8 @@ class LoveNotesTest {
     @Test fun momentFollowsTodaysLog() {
         fun moment(log: DayLog, periods: List<Period> = emptyList()) =
             LoveNotes.momentFor(AppData(periods = periods, logs = mapOf(log.date to log)), today)
-        assertEquals(NoteMoment.LOW, moment(DayLog(today.toString(), mood = "triste", pain = 3)))
+        assertEquals(NoteMoment.PAIN, moment(DayLog(today.toString(), mood = "triste", pain = 3)))
+        assertEquals(NoteMoment.LOW, moment(DayLog(today.toString(), mood = "triste", pain = 2)))
         assertEquals(NoteMoment.PAIN, moment(DayLog(today.toString(), headache = 2)))
         assertEquals(NoteMoment.PERIOD, moment(DayLog(today.toString()), listOf(Period("2026-12-15"))))
         assertEquals(NoteMoment.GOOD, moment(DayLog(today.toString(), mood = "feliz")))

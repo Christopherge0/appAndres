@@ -6,9 +6,13 @@ import androidx.work.WorkerParameters
 import com.petalo.ciclo.PetaloApp
 import com.petalo.ciclo.R
 import com.petalo.core.content.CareMessages
+import com.petalo.core.health.Wellness
+import com.petalo.core.health.WellnessKind
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import java.time.LocalDate
+import java.time.LocalTime
+import kotlin.random.Random
 import java.time.temporal.ChronoUnit
 
 /** Decide si hoy toca avisar y vuelve a programarse para mañana. */
@@ -81,6 +85,18 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     memory.mark(type, today)
                 }
             }
+            ReminderType.WELLNESS -> {
+                val hour = LocalTime.now().hour
+                val inWindow = hour in settings.wellnessStart..settings.wellnessEnd.coerceAtLeast(settings.wellnessStart)
+                if (inWindow && Wellness.enabledKinds(settings).isNotEmpty()) {
+                    val last = memory.lastWellness()
+                    val tip = Wellness.tipFor(settings, hour, Random.Default, last.first, last.second)
+                    if (tip != null) {
+                        notify.show(type, "${tip.text}\nFuente: ${tip.source}", pin)
+                        memory.rememberWellness(tip.kind, tip.text)
+                    }
+                }
+            }
         }
         container.reminders.scheduleNext(type, settings)
         return Result.success()
@@ -113,6 +129,13 @@ class NotificationMemory(context: Context) {
         return true
     }
     fun rememberPhase(phase: String) = prefs.edit().putString("fase", phase).apply()
+
+    /** Último recordatorio de bienestar, para no repetir el mismo tipo ni el mismo texto seguidos. */
+    fun lastWellness(): Pair<WellnessKind?, String?> =
+        WellnessKind.fromId(prefs.getString("bienestar_tipo", null).orEmpty()) to prefs.getString("bienestar_texto", null)
+
+    fun rememberWellness(kind: WellnessKind, text: String) =
+        prefs.edit().putString("bienestar_tipo", kind.id).putString("bienestar_texto", text).apply()
 
     /** Para pedir el permiso de notificaciones una sola vez. */
     var askedPermission: Boolean

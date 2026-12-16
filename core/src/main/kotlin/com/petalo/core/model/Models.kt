@@ -134,6 +134,13 @@ data class Settings(
     val loveNotesNotify: Boolean = true,
     val loveNotesHour: Int = 19,
     val loveNotesEveryDays: Int = 2,
+    /** Recordatorios de bienestar encendidos (ids de WellnessKind). Vacio: apagados. */
+    val wellness: List<String> = listOf("agua", "comer", "moverme", "respirar", "estres"),
+    val wellnessStart: Int = 8,
+    val wellnessEnd: Int = 20,
+    val wellnessEveryHours: Int = 3,
+    /** Espontaneo: horas, tipo y texto al azar dentro del horario. Si es false, horario fijo. */
+    val wellnessRandom: Boolean = true,
 ) {
     fun tracks(module: String): Boolean = module in modules
     val contraceptionNextDate: LocalDate? get() = contraceptionNext?.let(LocalDate::parse)

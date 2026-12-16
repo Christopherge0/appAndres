@@ -5,6 +5,7 @@ import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import com.petalo.core.health.Wellness
 import com.petalo.core.model.Settings
 import java.time.Duration
 import java.time.LocalDateTime
@@ -21,16 +22,16 @@ class ReminderScheduler(context: Context) {
     /** Los tipos que tienen su propio trabajo diario (el apoyo viaja con la frase de ánimo). */
     private val scheduled = listOf(
         ReminderType.PERIOD, ReminderType.PILL, ReminderType.LOG, ReminderType.CHEER, ReminderType.PHASE,
-        ReminderType.HEALTH, ReminderType.LOVE,
+        ReminderType.HEALTH, ReminderType.LOVE, ReminderType.WELLNESS,
     )
 
     fun sync(settings: Settings) {
-        scheduled.forEach { toggle(it, enabled(it, settings), timeOf(it, settings)) }
+        scheduled.forEach { toggle(it, enabled(it, settings), delayFor(it, settings)) }
     }
 
     /** Vuelve a programar un recordatorio para su próxima hora (lo llama el worker). */
     fun scheduleNext(type: ReminderType, settings: Settings) =
-        toggle(type, enabled(type, settings), timeOf(type, settings), ExistingWorkPolicy.APPEND_OR_REPLACE)
+        toggle(type, enabled(type, settings), delayFor(type, settings), ExistingWorkPolicy.APPEND_OR_REPLACE)
 
     private fun enabled(type: ReminderType, s: Settings) = when (type) {
         ReminderType.PERIOD -> s.remindPeriod
@@ -40,6 +41,17 @@ class ReminderScheduler(context: Context) {
         ReminderType.PHASE -> s.phaseTips
         ReminderType.HEALTH -> s.remindContraception || s.remindCheckups || s.remindBreastCheck
         ReminderType.LOVE -> s.loveNotes && s.loveNotesNotify
+        ReminderType.WELLNESS -> Wellness.enabledKinds(s).isNotEmpty()
+    }
+
+    /** Los recordatorios de bienestar llevan su propia hora (espontánea o fija); el resto es diario. */
+    private fun delayFor(type: ReminderType, s: Settings): Duration {
+        if (type == ReminderType.WELLNESS) {
+            val now = LocalDateTime.now()
+            val next = Wellness.nextRun(s, now) ?: now.plusDays(1)
+            return Duration.between(now, next).coerceAtLeast(Duration.ofMinutes(1))
+        }
+        return delayUntil(timeOf(type, s))
     }
 
     private fun timeOf(type: ReminderType, s: Settings): LocalTime = when (type) {
@@ -48,6 +60,7 @@ class ReminderScheduler(context: Context) {
         ReminderType.PILL -> LocalTime.of(s.pillHour, s.pillMinute)
         ReminderType.LOG -> LocalTime.of(s.logHour, s.logMinute)
         ReminderType.CHEER, ReminderType.SUPPORT -> LocalTime.of(s.cheerHour, 0)
+        ReminderType.WELLNESS -> LocalTime.of(s.wellnessStart.coerceIn(0, 23), 0)
     }
 
     fun cancelAll() = ReminderType.entries.forEach { work.cancelUniqueWork(nameOf(it)) }
@@ -55,7 +68,7 @@ class ReminderScheduler(context: Context) {
     private fun toggle(
         type: ReminderType,
         enabled: Boolean,
-        at: LocalTime,
+        delay: Duration,
         policy: ExistingWorkPolicy = ExistingWorkPolicy.REPLACE,
     ) {
         if (!enabled) {
@@ -63,7 +76,7 @@ class ReminderScheduler(context: Context) {
             return
         }
         val request = OneTimeWorkRequestBuilder<ReminderWorker>()
-            .setInitialDelay(delayUntil(at).toMillis(), TimeUnit.MILLISECONDS)
+            .setInitialDelay(delay.toMillis(), TimeUnit.MILLISECONDS)
             .setInputData(workDataOf(ReminderWorker.KEY_TYPE to type.name))
             .addTag(TAG)
             .build()

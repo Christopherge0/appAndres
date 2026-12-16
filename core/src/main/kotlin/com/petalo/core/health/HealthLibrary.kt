@@ -126,6 +126,16 @@ object HealthLibrary {
             listOf(References.NHS_PMS, References.NHS_OEDEMA, References.NHS_PREG_URGENT),
         ),
         Article(
+            "estres", "👑", "Estrés del trabajo y de emprender",
+            "Liderar un equipo o sacar adelante tu propio negocio puede cargar mucho. " +
+                "Lo que más recomiendan las guías es sencillo: pausas cortas, moverte un poquito, respirar lento unos minutos, " +
+                "comer y tomar agua a sus horas, dormir y hablar con alguien de confianza. " +
+                "Delegar, decir que no a lo que no cabe y separar un ratito del día solo para ti también cuentan. " +
+                "Si el estrés no te deja dormir, te quita las ganas de todo por varias semanas o te sientes desbordada, " +
+                "habla con un profesional de salud.",
+            listOf(References.NHS_STRESS, References.WHO_STRESS, References.WHO_WORK),
+        ),
+        Article(
             "consulta", "🩺", "Cómo aprovechar tu cita",
             "Lleva el informe de Pétalo, anota tus preguntas antes (hay un espacio en Ajustes), y cuenta lo que más te molesta primero. " +
                 "Si sientes que no te escuchan, está bien pedir otra opinión.",

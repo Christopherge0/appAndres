@@ -98,6 +98,7 @@ class CycleFacade(
         s.cheerDaily, s.cheerHour, s.cheerEveryDays, s.phaseTips, s.phaseTipsDaily, s.moodSupport,
         s.remindContraception, s.remindCheckups, s.remindBreastCheck, s.modules,
         s.loveNotes, s.loveNotesNotify, s.loveNotesHour,
+        s.wellness, s.wellnessStart, s.wellnessEnd, s.wellnessEveryHours, s.wellnessRandom,
     )
 
     suspend fun current(): AppData = data.filterNotNull().first()

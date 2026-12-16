@@ -59,6 +59,13 @@ object References {
     val NHS_PREG_URGENT = Reference("nhs_preg_urgent", "NHS", "Pregnancy: when to get urgent help", CONSULTED)
     val NHS_POSTNATAL = Reference("nhs_postnatal", "NHS", "Postnatal depression", CONSULTED)
     val NHS_OEDEMA = Reference("nhs_oedema", "NHS", "Swollen ankles, feet and legs (oedema)", CONSULTED)
+    val NHS_WATER = Reference("nhs_water", "NHS", "Water, drinks and your health", CONSULTED)
+    val NHS_EATWELL = Reference("nhs_eatwell", "NHS", "Eating a balanced diet", CONSULTED)
+    val NHS_BREATHING = Reference("nhs_breathing", "NHS", "Breathing exercises for stress", CONSULTED)
+    val NHS_STRESS = Reference("nhs_stress", "NHS", "10 stress busters", CONSULTED)
+    val WHO_ACTIVITY = Reference("who_activity", "OMS", "Guidelines on physical activity and sedentary behaviour", 2020, accessed = false)
+    val WHO_STRESS = Reference("who_stress", "OMS", "Doing what matters in times of stress: an illustrated guide", 2020, accessed = false)
+    val WHO_WORK = Reference("who_work", "OMS", "Guidelines on mental health at work", 2022, accessed = false)
 
     val all: List<Reference> = listOf(
         ACOG_AUB, ACOG_INFERTILITY, CDC_HMB,
@@ -67,6 +74,7 @@ object References {
         NHS_MIGRAINE, NHS_HEAVY, NHS_STOPPED, NHS_BETWEEN, NHS_ENDO, NHS_PCOS, NHS_DISCHARGE, NHS_UTI,
         NHS_MENOPAUSE, NHS_BREAST, NHS_PMS, NHS_DEPRESSION, NHS_IRON, NHS_PELVIC_FLOOR, NHS_EC, NHS_TRYING,
         NHS_PREG_BLEEDING, NHS_PREG_URGENT, NHS_POSTNATAL, NHS_OEDEMA,
+        NHS_WATER, NHS_EATWELL, NHS_BREATHING, NHS_STRESS, WHO_ACTIVITY, WHO_STRESS, WHO_WORK,
     )
 
     fun short(refs: List<Reference>): String = refs.joinToString(" · ") { it.short }

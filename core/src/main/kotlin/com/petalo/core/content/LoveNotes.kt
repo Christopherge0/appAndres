@@ -70,6 +70,8 @@ object LoveNotes {
         val log = data.logFor(today)
         val inPeriod = predictor.predict(data, today)?.inPeriod == true
         return when {
+            // Con dolor fuerte va primero el mensaje de dolor; los chistes se quedan para otro dia.
+            log.pain >= 3 || log.headache >= 3 -> NoteMoment.PAIN
             CareMessages.isLow(log.mood) -> NoteMoment.LOW
             log.pain >= 2 || log.headache >= 2 -> NoteMoment.PAIN
             inPeriod -> NoteMoment.PERIOD

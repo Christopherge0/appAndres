@@ -35,6 +35,7 @@ import com.petalo.ciclo.ui.components.EmojiChip
 import com.petalo.ciclo.ui.components.PetaloCard
 import com.petalo.ciclo.ui.components.SectionTitle
 import com.petalo.ciclo.ui.components.SoftButton
+import com.petalo.core.health.WellnessKind
 import com.petalo.core.model.Catalog
 import com.petalo.core.model.Checkup
 import com.petalo.core.model.HealthModules
@@ -211,6 +212,64 @@ fun LoveNotesSettingsCard(s: Settings, update: SettingsUpdate, onAskNotification
             }
         }
         Text(stringResource(R.string.settings_love_private), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+fun WellnessSettingsCard(s: Settings, update: SettingsUpdate, onAskNotifications: () -> Unit) {
+    PetaloCard {
+        SectionTitle(stringResource(R.string.settings_wellness), emoji = "🌷")
+        Text(stringResource(R.string.settings_wellness_hint), style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(8.dp))
+        ChipFlow {
+            WellnessKind.entries.forEach { kind ->
+                val on = kind.id in s.wellness
+                EmojiChip(kind.label, kind.emoji, on, onClick = {
+                    if (!on) onAskNotifications()
+                    update { it.copy(wellness = if (on) it.wellness - kind.id else it.wellness + kind.id) }
+                })
+            }
+        }
+        if (s.wellness.isNotEmpty()) {
+            Spacer(Modifier.height(8.dp))
+            SwitchLine(stringResource(R.string.settings_wellness_random), s.wellnessRandom) { v ->
+                update { it.copy(wellnessRandom = v) }
+            }
+            Text(
+                stringResource(if (s.wellnessRandom) R.string.settings_wellness_random_on else R.string.settings_wellness_random_off),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(stringResource(R.string.settings_wellness_start, s.wellnessStart))
+            Slider(
+                value = s.wellnessStart.toFloat(),
+                onValueChange = { v ->
+                    val start = v.toInt()
+                    update { it.copy(wellnessStart = start, wellnessEnd = maxOf(it.wellnessEnd, start + 1)) }
+                },
+                valueRange = 5f..12f,
+                steps = 6,
+            )
+            Text(stringResource(R.string.settings_wellness_end, s.wellnessEnd))
+            Slider(
+                value = s.wellnessEnd.toFloat(),
+                onValueChange = { v ->
+                    val end = v.toInt()
+                    update { it.copy(wellnessEnd = end, wellnessStart = minOf(it.wellnessStart, end - 1)) }
+                },
+                valueRange = 15f..23f,
+                steps = 7,
+            )
+            Text(stringResource(R.string.settings_wellness_every, s.wellnessEveryHours))
+            Slider(
+                value = s.wellnessEveryHours.toFloat(),
+                onValueChange = { v -> update { it.copy(wellnessEveryHours = v.toInt()) } },
+                valueRange = 1f..6f,
+                steps = 4,
+            )
+        }
+        Text(stringResource(R.string.settings_wellness_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

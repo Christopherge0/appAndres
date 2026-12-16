@@ -30,6 +30,8 @@ enum class ReminderType(val id: Int, val personal: Boolean, val alwaysSecret: Bo
     HEALTH(7, true, alwaysSecret = true),
     /** Mensajes especiales de su pareja: nunca en la pantalla bloqueada. */
     LOVE(8, true, alwaysSecret = true),
+    /** Agua, comida, moverse, respirar y pausas: no dice nada sensible. */
+    WELLNESS(9, false),
 }
 
 /**

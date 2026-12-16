@@ -193,6 +193,7 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
             ModulesSettingsCard(s) { change -> viewModel.update(change) }
             MyHealthSettingsCard(s) { change -> viewModel.update(change) }
             LoveNotesSettingsCard(s, { change -> viewModel.update(change) }, ::askNotifications)
+            WellnessSettingsCard(s, { change -> viewModel.update(change) }, ::askNotifications)
 
             // Recordatorios
             PetaloCard {

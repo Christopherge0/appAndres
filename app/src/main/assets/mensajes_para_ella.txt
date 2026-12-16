@@ -6,7 +6,7 @@
 # - Los títulos entre corchetes dicen cuándo sale cada mensaje. No les cambies el nombre:
 #   [regla]          días de regla
 #   [dolor]          días en que anotó dolor o dolor de cabeza
-#   [animo_bajo]     días en que se siente triste o ansiosa
+#   [animo_bajo]     días en que se siente triste o ansiosa (si también anotó dolor fuerte, sale uno de [dolor])
 #   [dia_bueno]      días en que se siente feliz, tranquila o con energía
 #   [cualquier_dia]  todos los demás días
 # - "de:" es la firma que aparece debajo del mensaje.
@@ -21,7 +21,6 @@ Minium, si hoy no tienes ganas de nada, está perfecto. Yo te consiento igual. �
 Pitufa, si se te antoja algo rico o un tecito calientito, solo dime. 🍫
 Abi, eres valiente hasta en los días más pesados. Estoy muy orgulloso de ti.
 Pitufita, estos días también pasan. Mientras tanto, te mando un abrazo gigante. 🤗
-
 Pitufa, en estos días pienso en ti más de lo normal. Y eso ya es decir mucho. 💭
 
 [dolor]
@@ -40,6 +39,11 @@ Pitufa, hoy no tienes nada que demostrar. Respira y date chance.
 Abi, te quiero mucho con todo mi corazón, hoy y todos los días.
 Pitufita, mañana puede ser más bonito. Y si no, aquí sigo. 💗
 Minium, pase lo que pase, siempre voy a estar de tu lado.
+Pitufita, ya sé que hoy no estás para chistes, pero mides 1,48 y aun así eres la más grande que conozco. 💗
+Minium, si el día pesa mucho, súbete a mis hombros y lo vemos todo desde arriba. 🤗
+Pitufa, eres chiquitita, pero tus abrazos arreglan días enteros. Hoy me toca darte uno a ti.
+Abi, ser jefa y emprendedora cansa. Hoy está bien bajar el ritmo: el negocio puede esperar un ratito, tú primero.
+Pitufita, no tienes que cargar con todo sola. Delegar también es de jefas inteligentes. 💗
 
 [dia_bueno]
 ¡Qué rico verte bien, Pitufita! Esa sonrisa tuya me alegra el día. ✨
@@ -51,6 +55,8 @@ Minium, los mejores perfumes vienen en frasquitos pequeños, y tú eres el más 
 Pitufa, no importa que no alcances la repisa de arriba: para eso me tienes a mí. 😄
 Abi, eres chiquitita pero tu sonrisa ilumina más que cualquiera. ✨
 Pitufita, cuando te abrazo quedas justo a la altura de mi corazón. Qué casualidad tan bonita. 💞
+Abi, verte sacar adelante tu negocio me tiene orgullosísimo. Qué jefa tan bonita. 👑
+Minium, la jefa más chiquita y más poderosa del mundo. Hoy se nota. ✨
 
 [cualquier_dia]
 Pitufita, solo pasaba a recordarte lo especial que eres para mí. 💌
@@ -66,3 +72,7 @@ Minium, cuando algo bonito me pasa, tú eres la primera persona a la que quiero 
 Abi, mis días son mejores desde que estás en ellos. ☀️
 Pitufita, me importa muchísimo cómo estás, hoy y siempre. Cuéntame cuando quieras.
 Minium, guardé un abrazo solo para ti. Pásalo a recoger cuando quieras. 🤗
+Abi, admiro mucho cómo llevas tu negocio. Eres valiente por emprender y por liderar. 👑
+Pitufa, jefa también come, toma agua y descansa. Te lo dice tu fan número uno. 💧
+Pitufita, cada cosa que construyes con tu trabajo me inspira. Estoy muy orgulloso de ti. 🌷
+Minium, entre reuniones, pendientes y clientes, acuérdate de que tú eres lo más importante. 💗

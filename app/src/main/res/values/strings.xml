@@ -280,6 +280,15 @@
     <string name="settings_love_notify">Mandármelo también como aviso</string>
     <string name="settings_love_every">Cada %1$d días</string>
     <string name="settings_love_private">Estos mensajes nunca salen en la pantalla bloqueada.</string>
+    <string name="settings_wellness">Recordatorios para cuidarte</string>
+    <string name="settings_wellness_hint">Agüita, comida, moverte, respirar, pausas y tips para el estrés. Elige los que quieras.</string>
+    <string name="settings_wellness_random">Espontáneos (sorpresa)</string>
+    <string name="settings_wellness_random_on">Llegan a horas distintas cada día, dentro de tu horario y sin llenarte de avisos.</string>
+    <string name="settings_wellness_random_off">Llegan a horas fijas, desde que empieza tu día y cada tantas horas.</string>
+    <string name="settings_wellness_start">Mi día empieza a las %1$d:00</string>
+    <string name="settings_wellness_end">Mi día termina a las %1$d:00</string>
+    <string name="settings_wellness_every">Más o menos cada %1$d horas</string>
+    <string name="settings_wellness_note">Son consejos generales con fuente, no reemplazan a tu médica.</string>
 
     <string name="love_mailbox_open">Abrir mi buzón 💌</string>
     <string name="love_mailbox_title">Tu buzón de mensajes</string>
