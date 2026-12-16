@@ -3,11 +3,15 @@ package com.petalo.ciclo.domain
 import android.net.Uri
 import com.petalo.ciclo.data.CycleRepository
 import com.petalo.ciclo.data.backup.BackupManager
+import com.petalo.ciclo.data.content.LoveNoteSource
 import com.petalo.ciclo.data.health.BodySummary
 import com.petalo.ciclo.data.health.HealthConnectManager
 import com.petalo.ciclo.data.wear.WearSyncManager
 import com.petalo.ciclo.reminders.ReminderScheduler
 import com.petalo.core.editing.CycleCommand
+import com.petalo.core.content.LoveNotes
+import com.petalo.core.health.HealthSignal
+import com.petalo.core.health.HealthSignals
 import com.petalo.core.model.AppData
 import com.petalo.core.model.DayLog
 import com.petalo.core.model.Period
@@ -25,6 +29,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+
+/** Mensaje especial ya elegido para hoy. */
+data class LoveNote(val text: String, val from: String)
 
 /** Resultado de sincronizar con Health Connect. */
 sealed interface HealthSyncResult {
@@ -54,6 +61,7 @@ class CycleFacade(
     private val backup: BackupManager,
     private val health: HealthConnectManager,
     private val wear: WearSyncManager,
+    private val loveNotes: LoveNoteSource,
     private val scope: CoroutineScope,
 ) {
     val data: StateFlow<AppData?> = repository.data
@@ -78,6 +86,8 @@ class CycleFacade(
         s.remindPeriod, s.remindPeriodDaysBefore, s.remindPill, s.pillHour, s.pillMinute,
         s.remindLog, s.logHour, s.logMinute, s.logEveryDays,
         s.cheerDaily, s.cheerHour, s.cheerEveryDays, s.phaseTips, s.phaseTipsDaily, s.moodSupport,
+        s.remindContraception, s.remindCheckups, s.remindBreastCheck, s.modules,
+        s.loveNotes, s.loveNotesNotify, s.loveNotesHour,
     )
 
     suspend fun current(): AppData = data.filterNotNull().first()
@@ -99,6 +109,21 @@ class CycleFacade(
         repository.execute(CycleCommand.EditLog(date, edit))
 
     suspend fun handleWatchAction(action: WearProtocol.WatchAction) = repository.execute(action.toCommand())
+
+    // --- Salud y mensajes -----------------------------------------------------
+
+    fun healthSignals(appData: AppData, today: LocalDate = LocalDate.now()): List<HealthSignal> =
+        HealthSignals().evaluate(appData, today)
+
+    /** Mensaje especial del día según cómo está ella. null si están apagados o no hay mensajes. */
+    fun loveNote(appData: AppData, today: LocalDate = LocalDate.now()): LoveNote? {
+        if (!appData.settings.loveNotes) return null
+        val book = loveNotes.book
+        val text = book.pick(LoveNotes.momentFor(appData, today), LoveNotes.seedFor(today)) ?: return null
+        return LoveNote(text, book.from)
+    }
+
+    suspend fun acceptPrivacy() = repository.updateSettings { it.copy(privacyAccepted = LocalDate.now().toString()) }
 
     // --- Ajustes -----------------------------------------------------------
 

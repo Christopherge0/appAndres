@@ -6,7 +6,7 @@
     <string name="tab_home">Inicio</string>
     <string name="tab_calendar">Calendario</string>
     <string name="tab_log">Diario</string>
-    <string name="tab_stats">Resumen</string>
+    <string name="tab_stats">Mi salud</string>
     <string name="tab_settings">Ajustes</string>
 
     <!-- Comunes -->
@@ -18,7 +18,7 @@
     <string name="previous">Anterior</string>
     <string name="next">Siguiente</string>
     <string name="days_count">%1$d días</string>
-    <string name="disclaimer_short">Es una estimación. No sirve como anticonceptivo ni como diagnóstico.</string>
+    <string name="disclaimer_short">Información general con fuentes serias. Pétalo no diagnostica, no reemplaza a tu médico y no sirve como anticonceptivo.</string>
 
     <!-- Inicio -->
     <string name="greeting">Hola, %1$s ✨</string>
@@ -218,4 +218,88 @@
     <string name="freq_two_days">Cada 2 días</string>
     <string name="freq_weekly">Semanal</string>
     <string name="support_title">Un abrazo para ti</string>
+    <!-- Salud de la mujer -->
+    <string name="source_label">Fuente: %1$s</string>
+    <string name="module_headache">Dolor de cabeza</string>
+    <string name="module_headache_aura">Tuve aura (luces, zigzag, hormigueo)</string>
+    <string name="module_headache_triggers">¿Qué crees que lo provocó?</string>
+    <string name="module_bleeding">Cómo fue mi sangrado</string>
+    <string name="module_spotting">¿Sangrado fuera de la regla?</string>
+    <string name="module_pelvic">¿Dónde me dolió?</string>
+    <string name="module_discharge">Mi flujo hoy</string>
+    <string name="module_meds">Lo que tomé hoy</string>
+    <string name="module_ovulation_test">Prueba de ovulación</string>
+    <string name="module_test_positive">Positiva</string>
+    <string name="module_test_negative">Negativa</string>
+    <string name="module_breast">Conocer mis senos</string>
+    <string name="module_breast_done">Hoy me revisé</string>
+
+    <string name="health_signals">Lo que Pétalo notó</string>
+    <string name="health_signals_none">Nada que revisar por ahora. Sigue anotando y aquí te aviso si algo vale la pena hablarlo con tu médico 💗</string>
+    <string name="health_level_urgent">Busca atención hoy</string>
+    <string name="health_level_consult">Coméntalo con tu médico</string>
+    <string name="health_level_info">Para que lo sepas</string>
+    <string name="health_headache_title">Tus dolores de cabeza (3 meses)</string>
+    <string name="health_headache_days">%1$d días con dolor de cabeza, %2$d fuertes.</string>
+    <string name="health_headache_aura">%1$d días con aura.</string>
+    <string name="health_headache_near">El %1$d%% llegó cerca del inicio de tu regla.</string>
+    <string name="health_headache_triggers">Lo que más anotaste: %1$s.</string>
+    <string name="health_pregnancy_title">Tu embarazo</string>
+    <string name="health_pregnancy_weeks">%1$d semanas y %2$d días</string>
+    <string name="health_pregnancy_due">Fecha probable de parto: %1$s. Trimestre %2$d.</string>
+    <string name="health_pregnancy_call">Llama a tu médico o ve a emergencias si tienes:</string>
+    <string name="health_urgent_title">Cuándo buscar atención el mismo día</string>
+    <string name="health_library">Lecturas cortitas</string>
+    <string name="health_sources">Fuentes que usa Pétalo</string>
+    <string name="health_sources_help">Las guías tienen el año en que se publicaron. Las páginas web tienen el año en que se revisaron.</string>
+
+    <string name="settings_modules">Lo que quiero seguir</string>
+    <string name="settings_modules_help">Lo básico siempre está. Enciende solo lo que te sirva y el Diario se queda sencillo.</string>
+    <string name="settings_my_health">Mi salud</string>
+    <string name="settings_contraception">Mi método anticonceptivo</string>
+    <string name="settings_contraception_next">Próximo cambio: %1$s</string>
+    <string name="settings_contraception_pick">Anotar fecha de cambio</string>
+    <string name="settings_contraception_remind">Recordarme antes del cambio</string>
+    <string name="settings_meds">Mis medicinas</string>
+    <string name="settings_meds_hint">Solo el nombre, separadas por coma</string>
+    <string name="settings_checkups">Mis chequeos</string>
+    <string name="settings_checkups_help">Tu médico te dice cada cuánto te toca cada uno.</string>
+    <string name="settings_checkup_last">Última vez: %1$s (cada %2$d meses)</string>
+    <string name="settings_checkup_no_date">Sin fecha anotada</string>
+    <string name="settings_checkup_set_last">Anotar última vez</string>
+    <string name="settings_checkups_remind">Avisarme cuando me toque</string>
+    <string name="settings_breast_remind">Recordarme conocer mis senos cada mes</string>
+    <string name="settings_pregnancy">Embarazo</string>
+    <string name="settings_pregnancy_start">Primer día de la última regla: %1$s</string>
+    <string name="settings_pregnancy_pick">Anotar primer día de la última regla</string>
+    <string name="settings_pregnancy_clear">Quitar fecha de embarazo</string>
+    <string name="settings_doctor_questions">Preguntas para mi médico</string>
+    <string name="settings_doctor_questions_hint">Una por línea. Salen en tu informe.</string>
+    <string name="settings_love">Mensajes especiales</string>
+    <string name="settings_love_card">Ver el mensaje del día en Inicio</string>
+    <string name="settings_love_notify">Mandármelo también como aviso</string>
+    <string name="settings_love_every">Cada %1$d días</string>
+    <string name="settings_love_private">Estos mensajes nunca salen en la pantalla bloqueada.</string>
+
+    <string name="love_title">Un mensaje para ti</string>
+    <string name="love_from">%1$s</string>
+    <plurals name="home_review">
+        <item quantity="one">%1$d cosita para revisar en Mi salud</item>
+        <item quantity="other">%1$d cositas para revisar en Mi salud</item>
+    </plurals>
+
+    <string name="privacy_title">Tu privacidad</string>
+    <string name="privacy_what">Lo que guarda Pétalo</string>
+    <string name="privacy_body">Pétalo guarda tus reglas, síntomas, ánimo y otros datos de salud que tú anotes. Son datos sensibles, así que se quedan solo en este teléfono: la app no tiene internet, cuentas, anuncios ni analíticas, y nadie más los recibe. Solo salen si tú exportas un respaldo o compartes tu informe.</string>
+    <string name="privacy_rights">Puedes ver, corregir, exportar o borrar todos tus datos cuando quieras desde Ajustes. Esto sigue la Ley 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales de Costa Rica.</string>
+    <string name="privacy_not_medical">Pétalo da información general con fuentes serias (OMS, NHS, NICE, CDC, ACOG). No es un dispositivo médico, no diagnostica y no reemplaza a tu médico.</string>
+    <string name="privacy_accept">Acepto, quiero usar Pétalo</string>
+    <string name="privacy_decline">No acepto, borrar mis datos</string>
+    <string name="privacy_decline_confirm">Se borra todo lo que hay en Pétalo en este teléfono. No se puede deshacer.</string>
+    <string name="privacy_accepted_on">Aceptaste el aviso de privacidad el %1$s.</string>
+
+    <string name="notif_contraception_today">Hoy toca el cambio de tu método 💗</string>
+    <string name="notif_contraception_days">El cambio de tu método toca en %1$d días</string>
+    <string name="notif_checkup">Ya te toca: %1$s</string>
+    <string name="notif_breast">Un ratito para conocer tus senos este mes 🎀</string>
 </resources>

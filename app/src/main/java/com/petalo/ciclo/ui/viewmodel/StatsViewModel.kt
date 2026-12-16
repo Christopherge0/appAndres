@@ -4,7 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.petalo.ciclo.domain.BodyState
 import com.petalo.ciclo.domain.CycleFacade
+import com.petalo.core.health.HeadacheInsights
+import com.petalo.core.health.HeadacheSummary
+import com.petalo.core.health.HealthSignal
+import com.petalo.core.health.HealthSignals
+import com.petalo.core.health.Pregnancy
+import com.petalo.core.health.PregnancyInfo
 import com.petalo.core.model.AppData
+import com.petalo.core.model.HealthModules
 import com.petalo.core.prediction.CycleInfo
 import com.petalo.core.prediction.CycleStats
 import com.petalo.core.report.Count
@@ -28,6 +35,9 @@ data class StatsState(
     val moods: List<Count>,
     val temperatures: List<TemperaturePoint>,
     val averageSleep: Float?,
+    val signals: List<HealthSignal> = emptyList(),
+    val headache: HeadacheSummary? = null,
+    val pregnancy: PregnancyInfo? = null,
 )
 
 class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
@@ -42,6 +52,15 @@ class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
             moods = CycleInsights.topMoods(data, from, today),
             temperatures = CycleInsights.temperatures(data, from, today),
             averageSleep = CycleInsights.averageSleep(data, from, today),
+            signals = HealthSignals().evaluate(data, today),
+            headache = if (data.settings.tracks(HealthModules.HEADACHE)) {
+                HeadacheInsights.summary(data, today.minusMonths(3), today).takeIf { it.days > 0 }
+            } else {
+                null
+            },
+            pregnancy = data.settings.pregnancyStartDate
+                ?.takeIf { data.settings.isPregnant(today) }
+                ?.let { Pregnancy.info(it, today) },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

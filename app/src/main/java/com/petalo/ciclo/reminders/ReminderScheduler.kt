@@ -19,7 +19,10 @@ class ReminderScheduler(context: Context) {
     private val work = WorkManager.getInstance(context)
 
     /** Los tipos que tienen su propio trabajo diario (el apoyo viaja con la frase de ánimo). */
-    private val scheduled = listOf(ReminderType.PERIOD, ReminderType.PILL, ReminderType.LOG, ReminderType.CHEER, ReminderType.PHASE)
+    private val scheduled = listOf(
+        ReminderType.PERIOD, ReminderType.PILL, ReminderType.LOG, ReminderType.CHEER, ReminderType.PHASE,
+        ReminderType.HEALTH, ReminderType.LOVE,
+    )
 
     fun sync(settings: Settings) {
         scheduled.forEach { toggle(it, enabled(it, settings), timeOf(it, settings)) }
@@ -35,10 +38,13 @@ class ReminderScheduler(context: Context) {
         ReminderType.LOG -> s.remindLog
         ReminderType.CHEER, ReminderType.SUPPORT -> s.cheerDaily || s.moodSupport
         ReminderType.PHASE -> s.phaseTips
+        ReminderType.HEALTH -> s.remindContraception || s.remindCheckups || s.remindBreastCheck
+        ReminderType.LOVE -> s.loveNotes && s.loveNotesNotify
     }
 
     private fun timeOf(type: ReminderType, s: Settings): LocalTime = when (type) {
-        ReminderType.PERIOD, ReminderType.PHASE -> LocalTime.of(PERIOD_HOUR, 0)
+        ReminderType.PERIOD, ReminderType.PHASE, ReminderType.HEALTH -> LocalTime.of(PERIOD_HOUR, 0)
+        ReminderType.LOVE -> LocalTime.of(s.loveNotesHour.coerceIn(0, 23), 0)
         ReminderType.PILL -> LocalTime.of(s.pillHour, s.pillMinute)
         ReminderType.LOG -> LocalTime.of(s.logHour, s.logMinute)
         ReminderType.CHEER, ReminderType.SUPPORT -> LocalTime.of(s.cheerHour, 0)

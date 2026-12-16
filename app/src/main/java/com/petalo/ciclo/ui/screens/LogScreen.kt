@@ -72,6 +72,7 @@ fun LogScreen(viewModel: LogViewModel) {
 @Composable
 private fun LogBody(s: LogState, viewModel: LogViewModel) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        UrgentCard(s.urgent)
         PeriodSection(s, viewModel)
         PetaloCard {
             SectionTitle(stringResource(R.string.section_flow), emoji = "💧")
@@ -98,10 +99,11 @@ private fun LogBody(s: LogState, viewModel: LogViewModel) {
             }
         }
         SupportCard(s)
+        ModuleCards(s, viewModel)
         PetaloCard {
             SectionTitle(stringResource(R.string.section_symptoms), emoji = "🌷")
             ChipFlow {
-                Catalog.symptoms.forEach { symptom ->
+                Catalog.symptomsFor(s.settings.modules).forEach { symptom ->
                     val on = symptom.id in s.log.symptoms
                     EmojiChip(
                         label = symptom.label,

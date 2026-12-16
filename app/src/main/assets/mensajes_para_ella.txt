@@ -5,7 +5,9 @@
 # - Las líneas que empiezan con # no se muestran (son notas como esta).
 # - Los títulos entre corchetes dicen cuándo sale cada mensaje. No les cambies el nombre:
 #   [regla]          días de regla
-#   [dolor]          días en que anotó dolor o dolor de cabeza
+#   Pitufa, en estos días pienso en ti más de lo normal. Y eso ya es decir mucho. 💭
+
+[dolor]          días en que anotó dolor o dolor de cabeza
 #   [animo_bajo]     días en que se siente triste o ansiosa
 #   [dia_bueno]      días en que se siente feliz, tranquila o con energía
 #   [cualquier_dia]  todos los demás días
@@ -22,6 +24,8 @@ Pitufa, si se te antoja algo rico o un tecito calientito, solo dime. 🍫
 Abi, eres valiente hasta en los días más pesados. Estoy muy orgulloso de ti.
 Pitufita, estos días también pasan. Mientras tanto, te mando un abrazo gigante. 🤗
 
+Pitufa, en estos días pienso en ti más de lo normal. Y eso ya es decir mucho. 💭
+
 [dolor]
 Ay, Minium, siento mucho que te duela. Descansa, que yo te cuido. 💗
 Pitufa, ojalá pudiera quitarte ese dolor. Mientras tanto, te mando muchos besitos.
@@ -37,6 +41,7 @@ Minium, eres mucho más fuerte de lo que crees y mucho más querida de lo que im
 Pitufa, hoy no tienes nada que demostrar. Respira y date chance.
 Abi, te quiero mucho con todo mi corazón, hoy y todos los días.
 Pitufita, mañana puede ser más bonito. Y si no, aquí sigo. 💗
+Minium, pase lo que pase, siempre voy a estar de tu lado.
 
 [dia_bueno]
 ¡Qué rico verte bien, Pitufita! Esa sonrisa tuya me alegra el día. ✨
@@ -58,3 +63,8 @@ Abi, admiro todo lo que haces, aunque no te lo diga tan seguido.
 Pitufita, gracias por dejarme estar en tu vida. Eres súper súper especial para mí. 💗
 Minium, hoy puedes con todo lo que venga. Y si algo se pone difícil, aquí tienes a tu porrista número uno. 📣
 Abi, eres capaz, inteligente y bellísima. No se te olvide nunca. 🌷
+Pitufa, eres mi persona favorita en todo el mundo. 💗
+Minium, cuando algo bonito me pasa, tú eres la primera persona a la que quiero contárselo.
+Abi, mis días son mejores desde que estás en ellos. ☀️
+Pitufita, me importa muchísimo cómo estás, hoy y siempre. Cuéntame cuando quieras.
+Minium, guardé un abrazo solo para ti. Pásalo a recoger cuando quieras. 🤗

@@ -18,6 +18,8 @@ sealed interface AppUiState {
     data object Loading : AppUiState
     data object Onboarding : AppUiState
     data class Locked(val settings: Settings) : AppUiState
+    /** Aviso de privacidad pendiente de aceptar (Ley 8968 de Costa Rica). */
+    data object Privacy : AppUiState
     data class Ready(val data: AppData) : AppUiState
 }
 
@@ -29,6 +31,7 @@ class MainViewModel(private val facade: CycleFacade) : ViewModel() {
             data == null -> AppUiState.Loading
             !data.settings.onboarded -> AppUiState.Onboarding
             data.settings.hasPin && !open -> AppUiState.Locked(data.settings)
+            data.settings.privacyAccepted == null -> AppUiState.Privacy
             else -> AppUiState.Ready(data)
         }
     }.stateIn(viewModelScope, SharingStarted.Eagerly, AppUiState.Loading)
@@ -46,6 +49,11 @@ class MainViewModel(private val facade: CycleFacade) : ViewModel() {
 
     /** Después de poner un PIN nuevo no hace falta pedirlo en esta misma sesión. */
     fun keepUnlocked() { unlocked.value = true }
+
+    fun acceptPrivacy() = viewModelScope.launch { facade.acceptPrivacy() }
+
+    /** Si no acepta, se borra todo y la app vuelve al inicio sin datos. */
+    fun declinePrivacy() = viewModelScope.launch { facade.wipe() }
 
     fun completeOnboarding(name: String, lastStart: LocalDate?, cycle: Int, period: Int, fertility: Boolean) {
         viewModelScope.launch {

@@ -74,6 +74,7 @@ fun HomeScreen(
     factory: PetaloViewModelFactory,
     onOpenLog: (LocalDate) -> Unit,
     onOpenCalendar: () -> Unit,
+    onOpenHealth: () -> Unit = {},
 ) {
     val viewModel: HomeViewModel = viewModel(factory = factory)
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -92,6 +93,8 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Greeting(s)
+        s.loveNote?.let { LoveNoteCard(it) }
+        if (s.toReview > 0) ReviewChip(s.toReview, onOpenHealth)
         if (s.prediction == null) {
             EmptyHome(onAdd = { pickStart = true })
         } else {
@@ -286,3 +289,34 @@ fun PastDatePicker(onPicked: (LocalDate) -> Unit, onDismiss: () -> Unit, initial
     ) { DatePicker(state = state) }
 }
 
+
+/** Mensaje especial de su pareja. Solo se ve con la app abierta. */
+@Composable
+private fun LoveNoteCard(note: com.petalo.ciclo.domain.LoveNote) {
+    PetaloCard(container = MaterialTheme.colorScheme.secondaryContainer) {
+        SectionTitle(stringResource(R.string.love_title), emoji = "💌")
+        Text(note.text, style = MaterialTheme.typography.bodyLarge)
+        if (note.from.isNotBlank()) {
+            Spacer(Modifier.height(6.dp))
+            Text(
+                stringResource(R.string.love_from, note.from),
+                style = ScriptStyle.copy(fontSize = MaterialTheme.typography.titleMedium.fontSize),
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.End,
+            )
+        }
+    }
+}
+
+/** Aviso discreto cuando Mi salud tiene algo para revisar. */
+@Composable
+private fun ReviewChip(count: Int, onClick: () -> Unit) {
+    com.petalo.ciclo.ui.components.EmojiChip(
+        label = androidx.compose.ui.res.pluralStringResource(R.plurals.home_review, count, count),
+        emoji = "💗",
+        selected = false,
+        single = true,
+        onClick = onClick,
+    )
+}

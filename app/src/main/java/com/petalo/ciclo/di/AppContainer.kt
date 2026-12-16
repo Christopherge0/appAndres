@@ -4,6 +4,7 @@ import android.content.Context
 import com.petalo.ciclo.data.CycleRepository
 import com.petalo.ciclo.data.JsonCycleRepository
 import com.petalo.ciclo.data.backup.BackupManager
+import com.petalo.ciclo.data.content.LoveNoteSource
 import com.petalo.ciclo.data.health.HealthConnectManager
 import com.petalo.ciclo.data.local.JsonFileDataSource
 import com.petalo.ciclo.data.wear.WearSyncManager
@@ -36,6 +37,7 @@ class AppContainer(context: Context) {
     val backup = BackupManager(appContext)
     val health = HealthConnectManager(appContext)
     val wear = WearSyncManager(appContext)
+    val loveNotes = LoveNoteSource(appContext)
 
     val facade = CycleFacade(
         repository = repository,
@@ -44,6 +46,7 @@ class AppContainer(context: Context) {
         backup = backup,
         health = health,
         wear = wear,
+        loveNotes = loveNotes,
         scope = appScope,
     )
 

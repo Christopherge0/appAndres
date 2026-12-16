@@ -68,6 +68,19 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
                     memory.mark(ReminderType.CHEER, today)
                 }
             }
+            ReminderType.HEALTH -> {
+                val lines = HealthReminders.linesFor(ctx, data, today, memory)
+                if (lines.isNotEmpty()) notify.show(type, lines.joinToString("\n"), pin)
+            }
+            ReminderType.LOVE -> if (settings.loveNotes && settings.loveNotesNotify &&
+                memory.due(type, today, settings.loveNotesEveryDays)
+            ) {
+                container.facade.loveNote(data, today)?.let { note ->
+                    val text = if (note.from.isBlank()) note.text else "${note.text}\n— ${note.from}"
+                    notify.show(type, text, pin)
+                    memory.mark(type, today)
+                }
+            }
         }
         container.reminders.scheduleNext(type, settings)
         return Result.success()
@@ -91,6 +104,14 @@ class NotificationMemory(context: Context) {
         prefs.edit().putString("ultimo_${type.name}", today.toString()).apply()
 
     fun lastPhase(): String? = prefs.getString("fase", null)
+
+    /** Para avisos que se mandan una sola vez por fecha (por ejemplo, un chequeo). */
+    fun once(key: String, today: LocalDate, everyDays: Int): Boolean {
+        val last = prefs.getString("una_vez_$key", null)?.let(LocalDate::parse)
+        if (last != null && ChronoUnit.DAYS.between(last, today) < everyDays) return false
+        prefs.edit().putString("una_vez_$key", today.toString()).apply()
+        return true
+    }
     fun rememberPhase(phase: String) = prefs.edit().putString("fase", phase).apply()
 
     /** Para pedir el permiso de notificaciones una sola vez. */

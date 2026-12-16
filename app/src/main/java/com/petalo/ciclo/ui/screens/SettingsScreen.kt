@@ -59,6 +59,7 @@ import com.petalo.ciclo.ui.viewmodel.SettingsViewModel
 import com.petalo.core.model.AppData
 import com.petalo.core.model.ThemeMode
 import kotlinx.coroutines.launch
+import com.petalo.core.util.Dates
 import java.time.LocalDate
 import java.util.Locale
 
@@ -188,6 +189,10 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
                     }
                 }
             }
+
+            ModulesSettingsCard(s) { change -> viewModel.update(change) }
+            MyHealthSettingsCard(s) { change -> viewModel.update(change) }
+            LoveNotesSettingsCard(s, { change -> viewModel.update(change) }, ::askNotifications)
 
             // Recordatorios
             PetaloCard {
@@ -332,6 +337,15 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
             PetaloCard {
                 SectionTitle(stringResource(R.string.settings_about), emoji = "🌸")
                 Text(stringResource(R.string.settings_privacy_text), style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.privacy_rights), style = MaterialTheme.typography.bodySmall)
+                s.privacyAccepted?.let {
+                    Text(
+                        stringResource(R.string.privacy_accepted_on, Dates.long(LocalDate.parse(it))),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(6.dp))
                 val version = remember {
                     runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "1.0"

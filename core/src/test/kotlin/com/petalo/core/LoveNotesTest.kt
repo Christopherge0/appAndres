@@ -63,4 +63,10 @@ class LoveNotesTest {
         References.all.forEach { assertTrue(it.short.isNotBlank() && it.full.contains(it.year.toString())) }
         assertEquals(References.all.size, References.all.map { it.id }.toSet().size)
     }
+
+    @Test fun watchCanLogHeadache() {
+        val action = com.petalo.core.sync.WearProtocol.WatchAction(com.petalo.core.sync.WearProtocol.ActionType.HEADACHE, "2026-12-16", "2")
+        val data = action.toCommand().applyTo(AppData())
+        assertEquals(2, data.logFor(today).headache)
+    }
 }

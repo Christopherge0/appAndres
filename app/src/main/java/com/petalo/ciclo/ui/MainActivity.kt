@@ -24,6 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.petalo.ciclo.ui.screens.LockScreen
 import com.petalo.ciclo.ui.screens.OnboardingScreen
 import com.petalo.ciclo.ui.screens.PetaloRoot
+import com.petalo.ciclo.ui.screens.PrivacyScreen
 import com.petalo.ciclo.ui.theme.Petalo
 import com.petalo.ciclo.ui.theme.PetaloTheme
 import com.petalo.ciclo.ui.viewmodel.AppUiState
@@ -72,6 +73,10 @@ class MainActivity : FragmentActivity() {
                         CircularProgressIndicator()
                     }
                     AppUiState.Onboarding::class -> OnboardingScreen(onDone = mainViewModel::completeOnboarding)
+                    AppUiState.Privacy::class -> PrivacyScreen(
+                        onAccept = { mainViewModel.acceptPrivacy() },
+                        onDecline = { mainViewModel.declinePrivacy() },
+                    )
                     AppUiState.Locked::class -> (state as? AppUiState.Locked)?.let { locked ->
                         LockScreen(
                             settings = locked.settings,

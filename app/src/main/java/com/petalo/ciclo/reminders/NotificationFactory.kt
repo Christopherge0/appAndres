@@ -17,14 +17,19 @@ import com.petalo.ciclo.ui.MainActivity
 /**
  * Tipos de recordatorio que puede crear la fábrica.
  * [personal]: habla del ciclo o del ánimo; con PIN no se ve en la pantalla bloqueada.
+ * [alwaysSecret]: no se ve en la pantalla bloqueada aunque no haya PIN.
  */
-enum class ReminderType(val id: Int, val personal: Boolean) {
+enum class ReminderType(val id: Int, val personal: Boolean, val alwaysSecret: Boolean = false) {
     PERIOD(1, true),
     PILL(2, true),
     LOG(3, true),
     CHEER(4, false),
     PHASE(5, true),
     SUPPORT(6, true),
+    /** Método anticonceptivo, chequeos y autoexamen: nunca en la pantalla bloqueada. */
+    HEALTH(7, true, alwaysSecret = true),
+    /** Mensajes especiales de su pareja: nunca en la pantalla bloqueada. */
+    LOVE(8, true, alwaysSecret = true),
 }
 
 /**
@@ -81,7 +86,7 @@ class NotificationFactory(private val context: Context) {
             .setContentIntent(pending)
             .setAutoCancel(true)
             .setVisibility(
-                if (hasPin && type.personal) NotificationCompat.VISIBILITY_SECRET
+                if (type.alwaysSecret || (hasPin && type.personal)) NotificationCompat.VISIBILITY_SECRET
                 else NotificationCompat.VISIBILITY_PRIVATE,
             )
             .setPublicVersion(publicVersion)

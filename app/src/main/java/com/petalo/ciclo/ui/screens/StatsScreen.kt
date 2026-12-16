@@ -57,6 +57,9 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        s.pregnancy?.let { PregnancyCard(it) }
+        SignalsCard(s.signals)
+        UrgentSignsCard()
         Tiles(s)
         if (s.cycles.isEmpty()) {
             PetaloCard { Text(stringResource(R.string.stats_empty)) }
@@ -72,6 +75,7 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
             }
             History(s, viewModel::toggleExcluded)
         }
+        s.headache?.let { HeadacheCard(it) }
         BodyCard(viewModel, healthOn = s.data.settings.healthConnect)
         if (s.symptoms.isNotEmpty()) CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms)
         if (s.moods.isNotEmpty()) CountCard(stringResource(R.string.stats_moods), "💖", s.moods)
@@ -105,6 +109,8 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
             modifier = Modifier.fillMaxWidth(),
             icon = Icons.Filled.Share,
         )
+        LibraryCard()
+        SourcesCard()
         Disclaimer()
     }
 }

@@ -42,7 +42,7 @@ object WearProtocol {
         )
     }
 
-    enum class ActionType { START_PERIOD, END_PERIOD, PILL_TAKEN, MOOD, PAIN, FLOW }
+    enum class ActionType { START_PERIOD, END_PERIOD, PILL_TAKEN, MOOD, PAIN, FLOW, HEADACHE }
 
     @Serializable
     data class WatchAction(val type: ActionType, val date: String, val value: String? = null) {
@@ -56,6 +56,7 @@ object WearProtocol {
                 ActionType.MOOD -> CycleCommand.EditLog(day) { it.copy(mood = value) }
                 ActionType.PAIN -> CycleCommand.EditLog(day) { it.copy(pain = value?.toIntOrNull()?.coerceIn(0, 3) ?: 0) }
                 ActionType.FLOW -> CycleCommand.EditLog(day) { it.copy(flow = value?.toIntOrNull()?.coerceIn(0, 4) ?: 0) }
+                ActionType.HEADACHE -> CycleCommand.EditLog(day) { it.copy(headache = value?.toIntOrNull()?.coerceIn(0, 3) ?: 0) }
             }
         }
     }

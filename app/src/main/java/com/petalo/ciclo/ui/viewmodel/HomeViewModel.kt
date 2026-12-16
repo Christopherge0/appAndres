@@ -3,6 +3,8 @@ package com.petalo.ciclo.ui.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.petalo.ciclo.domain.CycleFacade
+import com.petalo.ciclo.domain.LoveNote
+import com.petalo.core.health.SignalLevel
 import com.petalo.core.calendar.DayKind
 import com.petalo.core.content.PhaseTip
 import com.petalo.core.content.TipFactory
@@ -25,6 +27,9 @@ data class HomeState(
     val tip: PhaseTip?,
     val ringKinds: List<DayKind>,
     val openPeriod: Boolean,
+    val loveNote: LoveNote? = null,
+    /** Señales que vale la pena revisar (no las informativas). */
+    val toReview: Int = 0,
 )
 
 class HomeViewModel(private val facade: CycleFacade) : ViewModel() {
@@ -40,6 +45,8 @@ class HomeViewModel(private val facade: CycleFacade) : ViewModel() {
             ringKinds = prediction?.let { ringKinds(data, it) }.orEmpty(),
             openPeriod = prediction?.inPeriod == true &&
                 data.sortedPeriods.lastOrNull()?.end == null,
+            loveNote = facade.loveNote(data, day),
+            toReview = facade.healthSignals(data, day).count { it.level != SignalLevel.INFO },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

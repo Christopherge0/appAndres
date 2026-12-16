@@ -16,7 +16,7 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -53,7 +53,7 @@ enum class Tab(val label: Int, val icon: ImageVector) {
     HOME(R.string.tab_home, Icons.Filled.Favorite),
     CALENDAR(R.string.tab_calendar, Icons.Filled.DateRange),
     LOG(R.string.tab_log, Icons.Filled.Edit),
-    STATS(R.string.tab_stats, Icons.Filled.Star),
+    STATS(R.string.tab_stats, Icons.Filled.Info),
     SETTINGS(R.string.tab_settings, Icons.Filled.Settings),
 }
 
@@ -156,7 +156,12 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
                 label = "pestanas",
             ) { current ->
                 when (current) {
-                    Tab.HOME -> HomeScreen(factory = factory, onOpenLog = ::openLog, onOpenCalendar = { tab = Tab.CALENDAR })
+                    Tab.HOME -> HomeScreen(
+                        factory = factory,
+                        onOpenLog = ::openLog,
+                        onOpenCalendar = { tab = Tab.CALENDAR },
+                        onOpenHealth = { tab = Tab.STATS },
+                    )
                     Tab.CALENDAR -> CalendarScreen(factory = factory, onOpenDay = ::openLog)
                     Tab.LOG -> LogScreen(viewModel = logViewModel)
                     Tab.STATS -> StatsScreen(factory = factory)
