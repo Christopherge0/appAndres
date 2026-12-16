@@ -1,6 +1,10 @@
 package com.petalo.core.report
 
+import com.petalo.core.health.HeadacheInsights
+import com.petalo.core.health.HealthSignals
+import com.petalo.core.health.SignalLevel
 import com.petalo.core.model.AppData
+import com.petalo.core.model.Catalog
 import com.petalo.core.prediction.CyclePredictor
 import com.petalo.core.prediction.Regularity
 import com.petalo.core.util.Dates
@@ -83,8 +87,90 @@ class DoctorReportBuilder(
                 sb.appendLine("Temperatura registrada: ${temps.size} días, de ${temps.minOf { it.value }} a ${temps.maxOf { it.value }} °C")
             }
         }
+        appendWomensHealth(sb, from)
         sb.appendLine()
         sb.appendLine("Es un registro personal. Las fechas estimadas no son un diagnóstico.")
         return sb.toString().trimEnd()
     }
+
+    /** Lo de salud de la mujer: solo las partes que tienen datos. */
+    private fun appendWomensHealth(sb: StringBuilder, from: LocalDate) {
+        val logs = data.logs.values.filter { Dates.inRange(it.localDate, from, today) }
+        val settings = data.settings
+
+        val method = Catalog.find(Catalog.contraceptives, settings.contraception)
+        if (method != null && method.id != "ninguno") {
+            sb.appendLine()
+            sb.appendLine("Método anticonceptivo: ${method.label}")
+            settings.contraceptionNextDate?.let { sb.appendLine("- Próximo cambio: ${Dates.long(it)}") }
+        }
+
+        val headache = HeadacheInsights.summary(data, from, today)
+        if (headache.days > 0) {
+            sb.appendLine()
+            sb.appendLine("Dolor de cabeza")
+            sb.appendLine("- Días con dolor: ${headache.days} (fuerte: ${headache.strongDays})")
+            if (headache.auraDays > 0) sb.appendLine("- Con aura: ${headache.auraDays} días")
+            sb.appendLine("- Entre 2 días antes y 3 después del inicio de la regla: ${headache.nearPeriodDays} días (${headache.nearPeriodPercent} %)")
+            if (headache.topTriggers.isNotEmpty()) sb.appendLine("- Posibles detonantes que anotó: ${headache.topTriggers.joinToString()}")
+        }
+
+        val places = countLabels(logs.flatMap { it.painPlaces }, Catalog.painPlaces)
+        if (places.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Dónde le dolió")
+            places.forEach { sb.appendLine("- $it") }
+        }
+
+        val bleeding = countLabels(logs.flatMap { it.bleeding }, Catalog.bleedingSigns)
+        if (bleeding.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Señales del sangrado")
+            bleeding.forEach { sb.appendLine("- $it") }
+        }
+
+        val discharge = countLabels(logs.mapNotNull { it.discharge }, Catalog.discharge)
+        if (discharge.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Flujo vaginal")
+            discharge.forEach { sb.appendLine("- $it") }
+        }
+
+        val meds = logs.flatMap { it.meds }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }
+        if (meds.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Medicinas que anotó (sin dosis)")
+            meds.forEach { sb.appendLine("- ${it.key}: ${it.value} días") }
+        }
+
+        if (settings.checkups.any { it.last != null }) {
+            sb.appendLine()
+            sb.appendLine("Chequeos")
+            settings.checkups.filter { it.last != null }.forEach { c ->
+                sb.appendLine("- ${c.label}: último el ${Dates.long(c.lastDate!!)}")
+            }
+        }
+
+        val signals = HealthSignals().evaluate(data, today).filter { it.level != SignalLevel.INFO || it.id == "migrana_menstrual" }
+        if (signals.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Lo que la app notó en sus registros")
+            signals.forEach { signal ->
+                val ref = if (signal.refs.isEmpty()) "" else " (según ${signal.source})"
+                sb.appendLine("- ${signal.title}$ref")
+            }
+        }
+
+        val questions = settings.doctorQuestions.trim()
+        if (questions.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Sus preguntas para la cita")
+            questions.lines().filter { it.isNotBlank() }.forEach { sb.appendLine("- ${it.trim().removePrefix("-").trim()}") }
+        }
+    }
+
+    private fun countLabels(ids: List<String>, options: List<com.petalo.core.model.Option>): List<String> =
+        ids.groupingBy { it }.eachCount().entries
+            .sortedByDescending { it.value }
+            .mapNotNull { (id, n) -> Catalog.find(options, id)?.let { "${it.label}: $n ${if (n == 1) "día" else "días"}" } }
 }

@@ -1,0 +1,82 @@
+package com.petalo.core.content
+
+import com.petalo.core.model.AppData
+import com.petalo.core.prediction.CyclePredictor
+import java.time.LocalDate
+
+/** Momento del dia para el que se escribio un mensaje especial. */
+enum class NoteMoment(val key: String) {
+    PERIOD("regla"),
+    PAIN("dolor"),
+    LOW("animo_bajo"),
+    GOOD("dia_bueno"),
+    ANY("cualquier_dia"),
+    ;
+
+    companion object {
+        fun fromKey(key: String): NoteMoment? = entries.firstOrNull { it.key == key.trim().lowercase() }
+    }
+}
+
+/** Mensajes especiales leidos del archivo editable, agrupados por momento. */
+data class LoveNoteBook(
+    val from: String = "",
+    val notes: Map<NoteMoment, List<String>> = emptyMap(),
+) {
+    val isEmpty: Boolean get() = notes.values.all { it.isEmpty() }
+
+    /**
+     * Elige un mensaje para el momento indicado. Si ese momento no tiene mensajes,
+     * usa los de cualquier dia. [seed] hace que el mensaje cambie de un dia a otro.
+     */
+    fun pick(moment: NoteMoment, seed: Int): String? {
+        val list = notes[moment].orEmpty().ifEmpty { notes[NoteMoment.ANY].orEmpty() }
+        if (list.isEmpty()) return null
+        return list[Math.floorMod(seed, list.size)]
+    }
+}
+
+/**
+ * Lee el archivo de mensajes especiales y decide cual corresponde a cada dia.
+ *
+ * Formato del archivo:
+ * - Las lineas que empiezan con # son comentarios.
+ * - "de: Nombre" define quien firma.
+ * - Un encabezado entre corchetes, por ejemplo [regla], abre una seccion.
+ * - Cada linea no vacia dentro de una seccion es un mensaje.
+ */
+object LoveNotes {
+    private val predictor = CyclePredictor()
+    private const val MAX_LENGTH = 400
+
+    fun parse(text: String): LoveNoteBook {
+        var from = ""
+        var current: NoteMoment? = null
+        val notes = mutableMapOf<NoteMoment, MutableList<String>>()
+        text.lineSequence().map { it.trim() }.forEach { line ->
+            when {
+                line.isEmpty() || line.startsWith("#") -> Unit
+                line.startsWith("[") && line.endsWith("]") ->
+                    current = NoteMoment.fromKey(line.removePrefix("[").removeSuffix("]"))
+                line.lowercase().startsWith("de:") -> from = line.substringAfter(':').trim().take(40)
+                current != null -> notes.getOrPut(current!!) { mutableListOf() }.add(line.take(MAX_LENGTH))
+            }
+        }
+        return LoveNoteBook(from, notes)
+    }
+
+    /** El momento se decide con lo que ella anoto hoy y con su ciclo. */
+    fun momentFor(data: AppData, today: LocalDate): NoteMoment {
+        val log = data.logFor(today)
+        val inPeriod = predictor.predict(data, today)?.inPeriod == true
+        return when {
+            CareMessages.isLow(log.mood) -> NoteMoment.LOW
+            log.pain >= 2 || log.headache >= 2 -> NoteMoment.PAIN
+            inPeriod -> NoteMoment.PERIOD
+            log.mood in setOf("feliz", "tranquila", "energia") -> NoteMoment.GOOD
+            else -> NoteMoment.ANY
+        }
+    }
+
+    fun seedFor(today: LocalDate): Int = today.year * 400 + today.dayOfYear
+}

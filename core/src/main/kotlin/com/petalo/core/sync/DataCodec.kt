@@ -23,6 +23,10 @@ object DataCodec {
             // Antes el aviso de la regla venía apagado; ahora viene activado de fábrica.
             d = d.copy(version = 2, settings = d.settings.copy(remindPeriod = true))
         }
+        if (d.version < 3) {
+            // Llega "salud de la mujer": los campos nuevos ya traen su valor por defecto.
+            d = d.copy(version = 3)
+        }
         return d
     }
 

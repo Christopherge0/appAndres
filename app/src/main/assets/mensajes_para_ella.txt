@@ -1,0 +1,60 @@
+# Mensajes especiales para Abi
+#
+# Cómo editar este archivo:
+# - Cada línea es un mensaje. Puedes cambiarlos, borrarlos o agregar los que quieras.
+# - Las líneas que empiezan con # no se muestran (son notas como esta).
+# - Los títulos entre corchetes dicen cuándo sale cada mensaje. No les cambies el nombre:
+#   [regla]          días de regla
+#   [dolor]          días en que anotó dolor o dolor de cabeza
+#   [animo_bajo]     días en que se siente triste o ansiosa
+#   [dia_bueno]      días en que se siente feliz, tranquila o con energía
+#   [cualquier_dia]  todos los demás días
+# - "de:" es la firma que aparece debajo del mensaje.
+# - Después de editar, vuelve a compilar la app para que salgan los mensajes nuevos.
+
+de: Christopher
+
+[regla]
+Pitufita, sé que estos días cansan. Tómatelo con calma, que aquí estoy para lo que ocupes. 💗
+Abi, hoy te toca mimarte: cobija, algo rico y cero culpa. Te quiero mucho con todo mi corazón.
+Minium, si hoy no tienes ganas de nada, está perfecto. Yo te consiento igual. 🌸
+Pitufa, si se te antoja algo rico o un tecito calientito, solo dime. 🍫
+Abi, eres valiente hasta en los días más pesados. Estoy muy orgulloso de ti.
+Pitufita, estos días también pasan. Mientras tanto, te mando un abrazo gigante. 🤗
+
+[dolor]
+Ay, Minium, siento mucho que te duela. Descansa, que yo te cuido. 💗
+Pitufa, ojalá pudiera quitarte ese dolor. Mientras tanto, te mando muchos besitos.
+Abi, no tienes que aguantar sola. Si te sientes muy mal, dime y lo vemos juntos.
+Pitufita, bolsa calientita, pijama y mimos: ese es el plan de hoy. 🌷
+Minium, hoy no tienes que ser fuerte. Yo estoy aquí.
+Abi, si el dolor no se calma, ir al médico también es cuidarte. Te acompaño si quieres.
+
+[animo_bajo]
+Pitufita, no tienes que estar bien todo el tiempo. Te quiero igualito en los días grises. 🤍
+Abi, si quieres hablar, aquí estoy. Y si no, también puedo quedarme a tu lado calladito.
+Minium, eres mucho más fuerte de lo que crees y mucho más querida de lo que imaginas.
+Pitufa, hoy no tienes nada que demostrar. Respira y date chance.
+Abi, te quiero mucho con todo mi corazón, hoy y todos los días.
+Pitufita, mañana puede ser más bonito. Y si no, aquí sigo. 💗
+
+[dia_bueno]
+¡Qué rico verte bien, Pitufita! Esa sonrisa tuya me alegra el día. ✨
+Abi, hoy brillas. Disfrútalo un montón. 🌸
+Minium, me encanta cuando estás feliz. Sigue así de linda. 💖
+Pitufa, hoy es buen día para hacer algo que te guste mucho. ¿Planeamos algo?
+Pitufita, mides 1,48 pero ocupas todo mi corazón. 💗
+Minium, los mejores perfumes vienen en frasquitos pequeños, y tú eres el más rico de todos. 🌸
+Pitufa, no importa que no alcances la repisa de arriba: para eso me tienes a mí. 😄
+Abi, eres chiquitita pero tu sonrisa ilumina más que cualquiera. ✨
+Pitufita, cuando te abrazo quedas justo a la altura de mi corazón. Qué casualidad tan bonita. 💞
+
+[cualquier_dia]
+Pitufita, solo pasaba a recordarte lo especial que eres para mí. 💌
+Abi, eres de lo mejor que me ha pasado. Te quiero mucho con todo mi corazón.
+Minium, tómate un vasito de agua y regálate un ratito para ti. 💧
+Pitufa, te mando un abrazo de esos largos. 🤗
+Abi, admiro todo lo que haces, aunque no te lo diga tan seguido.
+Pitufita, gracias por dejarme estar en tu vida. Eres súper súper especial para mí. 💗
+Minium, hoy puedes con todo lo que venga. Y si algo se pone difícil, aquí tienes a tu porrista número uno. 📣
+Abi, eres capaz, inteligente y bellísima. No se te olvide nunca. 🌷
