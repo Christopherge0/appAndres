@@ -141,6 +141,8 @@ data class Settings(
     val wellnessEveryHours: Int = 3,
     /** Espontaneo: horas, tipo y texto al azar dentro del horario. Si es false, horario fijo. */
     val wellnessRandom: Boolean = true,
+    /** Ululette, la gatita, sentada en la esquina de Inicio. */
+    val showMascot: Boolean = true,
 ) {
     fun tracks(module: String): Boolean = module in modules
     val contraceptionNextDate: LocalDate? get() = contraceptionNext?.let(LocalDate::parse)

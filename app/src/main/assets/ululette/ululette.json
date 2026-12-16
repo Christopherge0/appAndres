@@ -1,0 +1,56 @@
+{
+ "frameWidth": 156,
+ "frameHeight": 268,
+ "animations": {
+  "idle_sit": {
+   "frames": 24,
+   "fps": 12,
+   "loop": true
+  },
+  "happy_purr": {
+   "frames": 20,
+   "fps": 12,
+   "loop": true
+  },
+  "knead": {
+   "frames": 16,
+   "fps": 12,
+   "loop": true
+  },
+  "loaf": {
+   "frames": 24,
+   "fps": 8,
+   "loop": true
+  },
+  "slow_blink": {
+   "frames": 24,
+   "fps": 12,
+   "loop": false
+  },
+  "sleep": {
+   "frames": 24,
+   "fps": 8,
+   "loop": true
+  },
+  "head_tilt": {
+   "frames": 18,
+   "fps": 12,
+   "loop": false
+  },
+  "lick": {
+   "frames": 24,
+   "fps": 14,
+   "loop": false
+  },
+  "stretch": {
+   "frames": 21,
+   "fps": 12,
+   "loop": false
+  },
+  "chin_up": {
+   "frames": 18,
+   "fps": 12,
+   "loop": false
+  }
+ }
+}

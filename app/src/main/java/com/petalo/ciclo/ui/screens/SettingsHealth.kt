@@ -274,6 +274,15 @@ fun WellnessSettingsCard(s: Settings, update: SettingsUpdate, onAskNotifications
 }
 
 @Composable
+fun MascotSettingsCard(s: Settings, update: SettingsUpdate) {
+    PetaloCard {
+        SectionTitle(stringResource(R.string.settings_mascot), emoji = "🐱")
+        SwitchLine(stringResource(R.string.settings_mascot_show), s.showMascot) { v -> update { it.copy(showMascot = v) } }
+        Text(stringResource(R.string.settings_mascot_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
 private fun Label(text: String) {
     Text(text, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
     Spacer(Modifier.height(6.dp))

@@ -288,6 +288,9 @@
     <string name="settings_wellness_start">Mi día empieza a las %1$d:00</string>
     <string name="settings_wellness_end">Mi día termina a las %1$d:00</string>
     <string name="settings_wellness_every">Más o menos cada %1$d horas</string>
+    <string name="settings_mascot">Ululette</string>
+    <string name="settings_mascot_show">Mostrar a Ululette en Inicio</string>
+    <string name="settings_mascot_hint">Se sienta en la esquina de abajo y reacciona a cómo te sientes y a lo que anotas. Tócala para que te diga algo.</string>
     <string name="settings_wellness_note">Son consejos generales con fuente, no reemplazan a tu médica.</string>
 
     <string name="love_mailbox_open">Abrir mi buzón 💌</string>

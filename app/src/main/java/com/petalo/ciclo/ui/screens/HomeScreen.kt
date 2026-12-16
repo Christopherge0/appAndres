@@ -51,6 +51,9 @@ import com.petalo.ciclo.ui.components.SectionTitle
 import com.petalo.ciclo.ui.components.SoftButton
 import com.petalo.ciclo.ui.components.popIn
 import com.petalo.ciclo.ui.components.HeartBurst
+import com.petalo.ciclo.ui.components.MascotReservedSpace
+import com.petalo.ciclo.ui.components.UluletteMascot
+import com.petalo.core.content.Mascot
 import com.petalo.ciclo.ui.theme.HotPink
 import com.petalo.ciclo.ui.theme.Bubblegum
 import com.petalo.ciclo.ui.theme.Lilac
@@ -67,6 +70,7 @@ import com.petalo.core.content.TipFactory
 import com.petalo.core.util.Dates
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneOffset
 
 @Composable
@@ -83,11 +87,13 @@ fun HomeScreen(
 
     val s = state ?: return
     var burst by rememberSaveable { mutableStateOf(0) }
+    val scroll = rememberScrollState()
+    val showMascot = s.data.settings.showMascot
     Box(Modifier.fillMaxSize()) {
     Column(
         Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scroll)
             .padding(horizontal = 20.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -116,7 +122,18 @@ fun HomeScreen(
             SoftButton(stringResource(R.string.tab_calendar), onClick = onOpenCalendar)
         }
         Disclaimer()
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(if (showMascot) MascotReservedSpace else 8.dp))
+    }
+    if (showMascot) {
+        val mood = remember(s.data, s.today, s.prediction) {
+            Mascot.moodFor(s.data.logs[s.today.toString()], s.prediction?.inPeriod == true, LocalTime.now().hour)
+        }
+        UluletteMascot(
+            mood = mood,
+            scrolling = scroll.isScrollInProgress,
+            onTapWhenCurious = { onOpenLog(s.today) },
+            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 12.dp, bottom = 8.dp),
+        )
     }
     HeartBurst(
         trigger = burst,
