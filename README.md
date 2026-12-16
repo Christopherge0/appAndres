@@ -1,12 +1,12 @@
 # 🌸 Pétalo
 
-Diario del ciclo menstrual para Android y Galaxy Watch. Es gratis, rosa, animado y privado.
+Diario del ciclo y de la salud de la mujer para Android y relojes Wear OS. Es gratis, rosa, animado y privado.
 
 - **Sin internet:** la app no tiene permiso de internet, así que Android no la deja enviar datos.
 - **Sin cuentas, sin anuncios y sin analíticas.** Todo se guarda en el teléfono.
 - **Opcional:** PIN y huella, respaldo en un archivo que tú eliges, y "Borrar todo".
 
-> Las fechas son estimaciones. Pétalo no sirve como anticonceptivo ni como diagnóstico.
+> Las fechas son estimaciones. Pétalo no diagnostica, no receta y no sirve como anticonceptivo. Da información general con fuentes y avisa cuándo conviene ir al médico.
 
 ## Qué incluye
 
@@ -24,11 +24,38 @@ Diario del ciclo menstrual para Android y Galaxy Watch. Es gratis, rosa, animado
 - **Tu cuerpo 💓** (en Resumen, con Health Connect activo): pasos de hoy, último pulso, oxígeno, sueño y peso que Samsung Health pasa a Health Connect. Si llegan pulso en reposo, variabilidad, respiración o temperatura, también se muestran. Lo que no llega no aparece. Permisos aparte y solo de lectura.
 - **Mensajitos para ti 💌** (Ajustes): frase de ánimo y consejos de su fase vienen activados (uno al día como máximo y los consejos solo al cambiar de fase). Ella puede apagarlos, cambiar la hora y elegir diario, cada 2 días o semanal. También puede encender «Preguntarme cómo me siento» (abre el Diario) y «Apoyo cuando me siento bajita». Si marca triste o ansiosa varios días seguidos, el Diario le sugiere con cariño hablar con alguien de confianza o con un profesional. Con PIN, los avisos del ciclo y del ánimo no se ven con la pantalla bloqueada.
 
+**Salud de la mujer (opcional, por áreas)**
+- En Ajustes > Áreas de salud se encienden solo las que ella quiera. Vienen activas dolor de cabeza y sangrado. El Diario muestra únicamente las áreas encendidas, para que siga siendo fácil.
+- Dolor de cabeza y migraña (nivel, aura, desencadenantes y resumen de 3 meses), sangrado fuera de la regla, dolor pélvico por zonas, flujo vaginal, retención de líquidos e hinchazón, anticonceptivo y medicinas, chequeos (Papanicolaou, mamografía y otros), autoexploración de mama, prueba de ovulación y embarazo (semana, trimestre y señales de alarma).
+- Pestaña **Mi salud**: señales para comentar con el médico (con nivel: urgente, pronto o en tu próxima cita), lecturas cortas y la lista de fuentes.
+- Cada texto médico muestra su fuente con año: OMS, ACOG, NHS, CDC y NICE. Las páginas web llevan «consultado en 2026» y las guías su año de publicación.
+- Si ella marca algo que necesita atención el mismo día (por ejemplo, sangrado muy fuerte o dolor de cabeza con aura de golpe), el Diario lo dice arriba con calma.
+- El informe para el médico incluye las nuevas áreas y las señales con su fuente.
+- Recordatorios de salud aparte (anticonceptivo, chequeos y autoexploración). Nunca se ven con la pantalla bloqueada.
+
+**Mensajes especiales de Christopher 💌**
+- Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, ánimo bajo, días buenos y cualquier día. Son 42.
+- Opcional: un aviso cada pocos días a la hora que ella elija. El aviso nunca se ve con la pantalla bloqueada.
+- Para editarlos, abre `app/src/main/assets/mensajes_para_ella.txt`. Cada línea es un mensaje y va dentro de su sección (`[regla]`, `[dolor]`, `[animo_bajo]`, `[dia_bueno]`, `[cualquier_dia]`). Las líneas que empiezan con `#` son notas y `de:` es la firma. Al subir el cambio, Actions compila la app nueva.
+
 **Galaxy Watch 4 en adelante (Wear OS 3+)**
-- App con el anillo del ciclo y botones rápidos: empezó o terminó la regla, pastilla, ánimo, dolor y flujo.
+- App con el anillo del ciclo y botones rápidos: empezó o terminó la regla, pastilla, ánimo, dolor, dolor de cabeza y flujo.
 - Mosaico (Tile) que se ve al deslizar desde la esfera.
 - Complicación con el día del ciclo para poner dentro de la esfera.
 - Lo que se registra en el reloj se guarda en el teléfono.
+
+## Relojes compatibles
+
+- **Con app de Pétalo:** relojes con Wear OS 3 o más nuevo, como Galaxy Watch 4 en adelante, Pixel Watch y otros Wear OS 3+.
+- **Solo datos por Health Connect:** Garmin, Fitbit, Xiaomi (Mi Fitness), Amazfit (Zepp), Withings, Oura, Whoop, Polar y Coros, si su app oficial comparte con Health Connect. Pétalo lee esos datos en el teléfono.
+- **Sin confirmar:** Huawei. **No compatible:** Apple Watch (no funciona con Android).
+
+## Privacidad y Costa Rica
+
+- Al abrir la app por primera vez se pide el consentimiento informado (Ley 8968 de protección de datos personales). Si ella no acepta, se borra todo.
+- Los datos se quedan en el teléfono y en el reloj. Ella puede exportarlos o borrarlos cuando quiera.
+- Pétalo es una herramienta de información y bienestar, no un dispositivo médico. El reglamento RTCR 505:2022 aplica a equipo biomédico.
+- Si algún día se vende o se publica para más gente, conviene consultarlo con un abogado, con la PRODHAB y con el Ministerio de Salud.
 
 ## Cómo bajar los APK
 
