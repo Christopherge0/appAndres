@@ -51,7 +51,7 @@ class CareMessagesTest {
     @Test fun oldDataTurnsOnPeriodReminder() {
         val old = DataCodec.encode(AppData(version = 1).let { it.copy(settings = it.settings.copy(remindPeriod = false)) })
         val migrated = DataCodec.decode(old)
-        assertEquals(2, migrated.version)
+        assertEquals(AppData.CURRENT_VERSION, migrated.version)
         assertTrue(migrated.settings.remindPeriod)
         assertTrue(migrated.settings.cheerDaily)
     }
