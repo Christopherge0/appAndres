@@ -32,13 +32,13 @@ data class WellnessTip(val kind: WellnessKind, val text: String, val refs: List<
 object Wellness {
     private val texts: Map<WellnessKind, List<String>> = mapOf(
         WellnessKind.WATER to listOf(
-            "Hora de un vasito de agua, princesa. Tu cuerpo te lo agradece. 💧",
+            "Hora de un vasito de agua, Pitufa. Tu cuerpo te lo agradece. 💧",
             "Pausa de hidratación: agua fresquita y seguimos brillando. ✨",
             "¿Ya tomaste agua? Tu botellita te extraña. 💖",
-            "Un traguito de agua y una sonrisa. Así de fácil se cuida una reina. 👑",
+            "Un traguito de agua y una sonrisa. Así de fácil se cuida una Pitufita. 💖",
         ),
         WellnessKind.FOOD to listOf(
-            "Princesa, ¿ya comiste? Ninguna reunión es más importante que tu almuerzo. 🍓",
+            "Minium, ¿ya comiste? Ninguna reunión es más importante que tu almuerzo. 🍓",
             "Hora de comer algo rico y con calma, lejos de la pantalla. 🥗",
             "Una jefa bien comida decide mejor. Date tu ratito para comer. 💕",
             "No te saltes la comida, que tu energía también es parte del negocio. 🌸",
