@@ -5,9 +5,7 @@
 # - Las líneas que empiezan con # no se muestran (son notas como esta).
 # - Los títulos entre corchetes dicen cuándo sale cada mensaje. No les cambies el nombre:
 #   [regla]          días de regla
-#   Pitufa, en estos días pienso en ti más de lo normal. Y eso ya es decir mucho. 💭
-
-[dolor]          días en que anotó dolor o dolor de cabeza
+#   [dolor]          días en que anotó dolor o dolor de cabeza
 #   [animo_bajo]     días en que se siente triste o ansiosa
 #   [dia_bueno]      días en que se siente feliz, tranquila o con energía
 #   [cualquier_dia]  todos los demás días
