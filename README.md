@@ -59,6 +59,11 @@ Diario del ciclo y de la salud de la mujer para Android y relojes Wear OS. Es gr
 
 ## Cómo bajar los APK
 
+Enlaces directos a la última versión (sirven desde el celular):
+
+- Teléfono: https://github.com/Christopherge0/appAndres/releases/download/apk-ultima/petalo-telefono.apk
+- Reloj: https://github.com/Christopherge0/appAndresRelog/releases/download/apk-ultima/petalo-reloj.apk
+
 Cada vez que se sube código, GitHub Actions compila las dos apps.
 
 1. Entra al repositorio en GitHub y abre la pestaña **Actions**.
