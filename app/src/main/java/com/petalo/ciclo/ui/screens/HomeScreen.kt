@@ -93,7 +93,12 @@ fun HomeScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Greeting(s)
-        s.loveNote?.let { LoveNoteCard(it) }
+        var mailboxOpen by rememberSaveable { mutableStateOf(false) }
+        s.loveNote?.let { LoveNoteCard(it, onOpenMailbox = { mailboxOpen = true }) }
+        if (mailboxOpen) {
+            val box = remember(s.data, s.today) { viewModel.mailbox(s.data, s.today) }
+            box?.let { LoveMailboxSheet(it, onDismiss = { mailboxOpen = false }) }
+        }
         if (s.toReview > 0) ReviewChip(s.toReview, onOpenHealth)
         if (s.prediction == null) {
             EmptyHome(onAdd = { pickStart = true })
@@ -292,7 +297,7 @@ fun PastDatePicker(onPicked: (LocalDate) -> Unit, onDismiss: () -> Unit, initial
 
 /** Mensaje especial de su pareja. Solo se ve con la app abierta. */
 @Composable
-private fun LoveNoteCard(note: com.petalo.ciclo.domain.LoveNote) {
+private fun LoveNoteCard(note: com.petalo.ciclo.domain.LoveNote, onOpenMailbox: () -> Unit) {
     PetaloCard(container = MaterialTheme.colorScheme.secondaryContainer) {
         SectionTitle(stringResource(R.string.love_title), emoji = "💌")
         Text(note.text, style = MaterialTheme.typography.bodyLarge)
@@ -305,6 +310,9 @@ private fun LoveNoteCard(note: com.petalo.ciclo.domain.LoveNote) {
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.End,
             )
+        }
+        TextButton(onClick = onOpenMailbox, modifier = Modifier.align(Alignment.End)) {
+            Text(stringResource(R.string.love_mailbox_open))
         }
     }
 }

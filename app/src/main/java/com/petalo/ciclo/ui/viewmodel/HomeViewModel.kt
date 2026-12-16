@@ -50,6 +50,8 @@ class HomeViewModel(private val facade: CycleFacade) : ViewModel() {
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+    fun mailbox(data: AppData, day: LocalDate) = facade.loveMailbox(data, day)
+
     /** Se llama al volver a la app para que "hoy" cambie después de medianoche. */
     fun refreshDay() { today.value = LocalDate.now() }
 

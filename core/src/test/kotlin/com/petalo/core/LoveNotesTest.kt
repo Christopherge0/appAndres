@@ -7,6 +7,7 @@ import com.petalo.core.health.References
 import com.petalo.core.model.AppData
 import com.petalo.core.model.DayLog
 import com.petalo.core.model.Period
+import com.petalo.core.report.RecentDays
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -68,5 +69,29 @@ class LoveNotesTest {
         val action = com.petalo.core.sync.WearProtocol.WatchAction(com.petalo.core.sync.WearProtocol.ActionType.HEADACHE, "2026-12-16", "2")
         val data = action.toCommand().applyTo(AppData())
         assertEquals(2, data.logFor(today).headache)
+    }
+
+    @Test fun historyListsEarlierNotesWithoutRepeatsOrToday() {
+        val book = LoveNotes.parse(sample)
+        val data = AppData()
+        val since = today.minusDays(10)
+        val history = LoveNotes.history(book, data, today, since)
+        val todayNote = LoveNotes.noteFor(book, data, today)
+        assertTrue(history.none { it.text == todayNote })
+        assertEquals(history.size, history.map { it.text }.distinct().size)
+        assertTrue(history.all { !it.date.isBefore(since) && it.date.isBefore(today) })
+        assertTrue(LoveNotes.history(book, data, today, today).isEmpty())
+    }
+
+    @Test fun recentDaysChartWorksFromTheFirstDay() {
+        val data = AppData(logs = mapOf(today.toString() to DayLog(today.toString(), flow = 2, pain = 1, headache = 2)))
+        val days = RecentDays.last(data, today)
+        assertEquals(14, days.size)
+        assertEquals(today, days.last().date)
+        assertTrue(days.last().logged)
+        assertEquals(2, days.last().headache)
+        assertEquals(1, days.count { it.logged })
+        assertEquals(1, RecentDays.daysTracked(data, today))
+        assertEquals(0, RecentDays.daysTracked(AppData(), today))
     }
 }

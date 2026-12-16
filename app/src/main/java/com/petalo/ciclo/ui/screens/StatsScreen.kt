@@ -31,6 +31,7 @@ import com.petalo.ciclo.R
 import com.petalo.ciclo.ui.LockGuard
 import com.petalo.ciclo.ui.components.Bar
 import com.petalo.ciclo.ui.components.BarChart
+import com.petalo.ciclo.ui.components.DaysChart
 import com.petalo.ciclo.ui.components.Disclaimer
 import com.petalo.ciclo.ui.components.GradientButton
 import com.petalo.ciclo.ui.components.PetaloCard
@@ -39,6 +40,7 @@ import com.petalo.ciclo.ui.components.StatTile
 import com.petalo.ciclo.ui.viewmodel.PetaloViewModelFactory
 import com.petalo.ciclo.ui.viewmodel.StatsState
 import com.petalo.ciclo.ui.viewmodel.StatsViewModel
+import com.petalo.core.model.HealthModules
 import com.petalo.core.prediction.Regularity
 import com.petalo.core.report.Count
 import com.petalo.core.util.Dates
@@ -61,8 +63,27 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         SignalsCard(s.signals)
         UrgentSignsCard()
         Tiles(s)
+        RecentDaysCard(s)
         if (s.cycles.isEmpty()) {
-            PetaloCard { Text(stringResource(R.string.stats_empty)) }
+            PetaloCard {
+                SectionTitle(stringResource(R.string.stats_chart), emoji = "📊")
+                val day = s.currentCycleDay
+                if (day == null) {
+                    Text(stringResource(R.string.stats_empty))
+                } else {
+                    BarChart(
+                        bars = listOf(Bar(stringResource(R.string.stats_cycle_now_label), day, muted = true)),
+                        average = s.stats.avgCycle,
+                        description = stringResource(R.string.stats_cycle_now, day),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        stringResource(R.string.stats_cycle_now, day),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         } else {
             PetaloCard {
                 SectionTitle(stringResource(R.string.stats_chart), emoji = "📊")
@@ -77,8 +98,8 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         }
         s.headache?.let { HeadacheCard(it) }
         BodyCard(viewModel, healthOn = s.data.settings.healthConnect)
-        if (s.symptoms.isNotEmpty()) CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms)
-        if (s.moods.isNotEmpty()) CountCard(stringResource(R.string.stats_moods), "💖", s.moods)
+        CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms, stringResource(R.string.stats_symptoms_empty))
+        CountCard(stringResource(R.string.stats_moods), "💖", s.moods, stringResource(R.string.stats_moods_empty))
         if (s.temperatures.isNotEmpty() || s.averageSleep != null) {
             PetaloCard {
                 if (s.averageSleep != null) {
@@ -112,6 +133,38 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         LibraryCard()
         SourcesCard()
         Disclaimer()
+    }
+}
+
+@Composable
+private fun RecentDaysCard(s: StatsState) {
+    PetaloCard {
+        SectionTitle(stringResource(R.string.stats_days_title), emoji = "🗓️")
+        if (s.daysLogged == 0 && s.days.none { it.inPeriod }) {
+            Text(stringResource(R.string.stats_days_empty), style = MaterialTheme.typography.bodyMedium)
+            return@PetaloCard
+        }
+        val showHeadache = s.data.settings.tracks(HealthModules.HEADACHE)
+        DaysChart(
+            days = s.days,
+            showHeadache = showHeadache,
+            description = s.days.filter { it.logged }.joinToString {
+                "${Dates.short(it.date)}: dolor ${it.pain}, cabeza ${it.headache}, flujo ${it.flow}"
+            },
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(R.string.stats_days_legend),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (s.daysLogged < 14) {
+            Text(
+                stringResource(R.string.stats_days_filling, s.daysLogged),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -169,9 +222,13 @@ private fun History(s: StatsState, onToggle: (String) -> Unit) {
 }
 
 @Composable
-private fun CountCard(title: String, emoji: String, counts: List<Count>) {
+private fun CountCard(title: String, emoji: String, counts: List<Count>, emptyText: String) {
     PetaloCard {
         SectionTitle(title, emoji = emoji)
+        if (counts.isEmpty()) {
+            Text(emptyText, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            return@PetaloCard
+        }
         val max = counts.maxOf { it.days }.coerceAtLeast(1)
         counts.forEach {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {

@@ -79,4 +79,30 @@ object LoveNotes {
     }
 
     fun seedFor(today: LocalDate): Int = today.year * 400 + today.dayOfYear
+
+    /** Mensaje que corresponde a un dia concreto, el mismo que se muestra ese dia. */
+    fun noteFor(book: LoveNoteBook, data: AppData, day: LocalDate): String? =
+        book.pick(momentFor(data, day), seedFor(day))
+
+    /**
+     * Mensajes de dias anteriores, del mas reciente al mas antiguo, desde [since].
+     * Se calculan con la misma regla del dia, asi que no hace falta guardarlos.
+     * Un texto repetido aparece una sola vez, con su fecha mas reciente.
+     */
+    fun history(book: LoveNoteBook, data: AppData, today: LocalDate, since: LocalDate, limit: Int = 60): List<PastNote> {
+        val seen = mutableSetOf<String>()
+        noteFor(book, data, today)?.let { seen += it }
+        val result = mutableListOf<PastNote>()
+        var day = today.minusDays(1)
+        var steps = 0
+        while (!day.isBefore(since) && steps < limit) {
+            noteFor(book, data, day)?.let { if (seen.add(it)) result += PastNote(day, it) }
+            day = day.minusDays(1)
+            steps++
+        }
+        return result
+    }
 }
+
+/** Mensaje que ya le salio un dia anterior. */
+data class PastNote(val date: LocalDate, val text: String)

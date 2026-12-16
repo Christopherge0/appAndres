@@ -10,6 +10,8 @@ import com.petalo.ciclo.data.wear.WearSyncManager
 import com.petalo.ciclo.reminders.ReminderScheduler
 import com.petalo.core.editing.CycleCommand
 import com.petalo.core.content.LoveNotes
+import com.petalo.core.content.NoteMoment
+import com.petalo.core.content.PastNote
 import com.petalo.core.health.HealthSignal
 import com.petalo.core.health.HealthSignals
 import com.petalo.core.model.AppData
@@ -32,6 +34,14 @@ import java.time.LocalDate
 
 /** Mensaje especial ya elegido para hoy. */
 data class LoveNote(val text: String, val from: String)
+
+/** Buzon con el mensaje de hoy, los que ya le salieron y todos los del archivo. */
+data class LoveMailbox(
+    val from: String,
+    val today: String?,
+    val past: List<PastNote>,
+    val all: Map<NoteMoment, List<String>>,
+)
 
 /** Resultado de sincronizar con Health Connect. */
 sealed interface HealthSyncResult {
@@ -121,6 +131,22 @@ class CycleFacade(
         val book = loveNotes.book
         val text = book.pick(LoveNotes.momentFor(appData, today), LoveNotes.seedFor(today)) ?: return null
         return LoveNote(text, book.from)
+    }
+
+    /** Los mensajes anteriores cuentan desde el dia en que ella acepto el aviso de privacidad. */
+    fun loveMailbox(appData: AppData, today: LocalDate = LocalDate.now()): LoveMailbox? {
+        if (!appData.settings.loveNotes) return null
+        val book = loveNotes.book
+        if (book.isEmpty) return null
+        val since = appData.settings.privacyAccepted
+            ?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            ?: today
+        return LoveMailbox(
+            from = book.from,
+            today = LoveNotes.noteFor(book, appData, today),
+            past = LoveNotes.history(book, appData, today, since),
+            all = book.notes,
+        )
     }
 
     suspend fun acceptPrivacy() = repository.updateSettings { it.copy(privacyAccepted = LocalDate.now().toString()) }

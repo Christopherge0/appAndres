@@ -90,7 +90,7 @@
     <string name="stats_moods">Ánimo más frecuente (6 meses)</string>
     <string name="stats_temperature">Temperatura registrada</string>
     <string name="stats_sleep">Sueño promedio: %1$.1f horas</string>
-    <string name="stats_empty">Cuando anotes al menos dos reglas, aquí aparecen tus estadísticas bonitas 💗</string>
+    <string name="stats_empty">Cuando anotes tu primera regla, aquí empieza la gráfica de tus ciclos 💗</string>
     <string name="report_button">Informe para el médico</string>
     <string name="report_share_title">Compartir informe</string>
     <string name="report_subject">Informe del ciclo</string>
@@ -281,6 +281,27 @@
     <string name="settings_love_every">Cada %1$d días</string>
     <string name="settings_love_private">Estos mensajes nunca salen en la pantalla bloqueada.</string>
 
+    <string name="love_mailbox_open">Abrir mi buzón 💌</string>
+    <string name="love_mailbox_title">Tu buzón de mensajes</string>
+    <string name="love_mailbox_title_from">Buzón de %1$s</string>
+    <string name="love_mailbox_today">Hoy</string>
+    <string name="love_mailbox_earlier">Los que ya te llegaron</string>
+    <string name="love_mailbox_none_yet">Cada día te llega uno nuevo, y aquí se van guardando para que los leas cuando quieras.</string>
+    <string name="love_mailbox_all">Leer todos sus mensajes</string>
+    <string name="love_mailbox_hide_all">Ocultar todos</string>
+    <string name="love_section_period">Para tus días de regla</string>
+    <string name="love_section_pain">Para cuando algo te duele</string>
+    <string name="love_section_low">Para cuando te sientes bajita</string>
+    <string name="love_section_good">Para tus días bonitos</string>
+    <string name="love_section_any">Para cualquier día</string>
+    <string name="stats_days_title">Tus últimos 14 días</string>
+    <string name="stats_days_filling">Llevas %1$d de 14 días. La gráfica se va llenando con cada día que anotes 💗</string>
+    <string name="stats_days_legend">Gota: regla · Rosa: dolor · Lila: dolor de cabeza</string>
+    <string name="stats_days_empty">Anota tu primer día en el Diario y aquí aparece tu gráfica de una vez 🌸</string>
+    <string name="stats_cycle_now">Tu ciclo actual va en el día %1$d. Cuando empiece tu próxima regla, aquí verás la barra de este ciclo junto a los que vengan.</string>
+    <string name="stats_cycle_now_label">Ahora</string>
+    <string name="stats_symptoms_empty">Cuando anotes síntomas, aquí verás cuáles se repiten más.</string>
+    <string name="stats_moods_empty">Cuando anotes cómo te sientes, aquí verás tus ánimos más seguidos.</string>
     <string name="love_title">Un mensaje para ti</string>
     <string name="love_from">%1$s</string>
     <plurals name="home_review">

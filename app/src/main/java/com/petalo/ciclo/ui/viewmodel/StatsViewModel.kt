@@ -16,6 +16,8 @@ import com.petalo.core.prediction.CycleInfo
 import com.petalo.core.prediction.CycleStats
 import com.petalo.core.report.Count
 import com.petalo.core.report.CycleInsights
+import com.petalo.core.report.DayPoint
+import com.petalo.core.report.RecentDays
 import com.petalo.core.report.TemperaturePoint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -38,6 +40,10 @@ data class StatsState(
     val signals: List<HealthSignal> = emptyList(),
     val headache: HeadacheSummary? = null,
     val pregnancy: PregnancyInfo? = null,
+    val days: List<DayPoint> = emptyList(),
+    val daysLogged: Int = 0,
+    /** Dia del ciclo en curso cuando todavia no hay ciclos completos. */
+    val currentCycleDay: Int? = null,
 )
 
 class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
@@ -61,6 +67,12 @@ class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
             pregnancy = data.settings.pregnancyStartDate
                 ?.takeIf { data.settings.isPregnant(today) }
                 ?.let { Pregnancy.info(it, today) },
+            days = RecentDays.last(data, today),
+            daysLogged = RecentDays.last(data, today).count { it.logged },
+            currentCycleDay = data.sortedPeriods.lastOrNull()
+                ?.startDate
+                ?.takeIf { !it.isAfter(today) }
+                ?.let { (java.time.temporal.ChronoUnit.DAYS.between(it, today) + 1).toInt() },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
