@@ -74,7 +74,7 @@ jobs:
         run: |
           # Mantiene un release fijo (apk-ultima) con la APK más reciente y un enlace que no cambia.
           cp "$(ls app/build/outputs/apk/debug/*.apk | head -n 1)" petalo-telefono.apk
-          notes="Versión del commit ${GITHUB_SHA::7}. Descarga petalo-telefono.apk e instálala."
+          notes="Versión 1.0.${GITHUB_RUN_NUMBER} (commit ${GITHUB_SHA::7}). Descarga petalo-telefono.apk e instálala."
           if gh release view apk-ultima >/dev/null 2>&1; then
             gh release upload apk-ultima petalo-telefono.apk --clobber
             gh release edit apk-ultima --notes "$notes"

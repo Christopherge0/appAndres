@@ -176,9 +176,28 @@ private fun Tiles(s: StatsState) {
         Regularity.UNKNOWN -> stringResource(R.string.regularity_unknown)
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val cycleEstimated = s.stats.usingDefaults || s.stats.cyclesUsed == 0
+        val periodEstimated = s.data.periods.none { it.end != null }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatTile(stringResource(R.string.stats_avg_cycle), stringResource(R.string.days_count, s.stats.avgCycle), Modifier.weight(1f), "🔄")
-            StatTile(stringResource(R.string.stats_avg_period), stringResource(R.string.days_count, s.stats.avgPeriod), Modifier.weight(1f), "🌸")
+            StatTile(
+                stringResource(if (cycleEstimated) R.string.stats_avg_cycle_est else R.string.stats_avg_cycle),
+                stringResource(R.string.days_count, s.stats.avgCycle),
+                Modifier.weight(1f),
+                "🔄",
+            )
+            StatTile(
+                stringResource(if (periodEstimated) R.string.stats_avg_period_est else R.string.stats_avg_period),
+                stringResource(R.string.days_count, s.stats.avgPeriod),
+                Modifier.weight(1f),
+                "🌸",
+            )
+        }
+        if (cycleEstimated || periodEstimated) {
+            Text(
+                stringResource(R.string.stats_estimated_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatTile(stringResource(R.string.stats_regularity), regularity, Modifier.weight(1f), "✨")

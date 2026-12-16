@@ -294,6 +294,9 @@
     <string name="love_section_low">Para cuando te sientes bajita</string>
     <string name="love_section_good">Para tus días bonitos</string>
     <string name="love_section_any">Para cualquier día</string>
+    <string name="stats_avg_cycle_est">Ciclo (estimado)</string>
+    <string name="stats_avg_period_est">Regla (estimada)</string>
+    <string name="stats_estimated_note">Son valores de referencia. Se vuelven tuyos cuando anotes tus reglas 🌸</string>
     <string name="stats_days_title">Tus últimos 14 días</string>
     <string name="stats_days_filling">Llevas %1$d de 14 días. La gráfica se va llenando con cada día que anotes 💗</string>
     <string name="stats_days_legend">Gota: regla · Rosa: dolor · Lila: dolor de cabeza</string>
