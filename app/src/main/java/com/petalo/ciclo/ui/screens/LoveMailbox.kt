@@ -125,6 +125,7 @@ private fun NoteCard(label: String?, text: String, from: String, highlight: Bool
 private fun sectionTitle(moment: NoteMoment): Int = when (moment) {
     NoteMoment.PERIOD -> R.string.love_section_period
     NoteMoment.PAIN -> R.string.love_section_pain
+    NoteMoment.SYMPTOMS -> R.string.love_section_symptoms
     NoteMoment.LOW -> R.string.love_section_low
     NoteMoment.GOOD -> R.string.love_section_good
     NoteMoment.ANY -> R.string.love_section_any

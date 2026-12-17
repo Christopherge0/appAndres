@@ -43,6 +43,7 @@ import com.petalo.ciclo.ui.components.SoftButton
 import com.petalo.ciclo.ui.theme.Petalo
 import com.petalo.ciclo.ui.viewmodel.LogState
 import com.petalo.ciclo.ui.viewmodel.LogViewModel
+import com.petalo.core.model.Option
 import com.petalo.core.model.Catalog
 import com.petalo.core.model.DayLog
 import com.petalo.core.util.Dates
@@ -104,21 +105,16 @@ private fun LogBody(s: LogState, viewModel: LogViewModel) {
         ModuleCards(s, viewModel)
         PetaloCard {
             SectionTitle(stringResource(R.string.section_symptoms), emoji = "🌷")
-            ChipFlow {
-                Catalog.symptomsFor(s.settings.modules).forEach { symptom ->
-                    val on = symptom.id in s.log.symptoms
-                    EmojiChip(
-                        label = symptom.label,
-                        emoji = symptom.emoji,
-                        selected = on,
-                        onClick = {
-                            viewModel.edit {
-                                it.copy(symptoms = if (symptom.id in it.symptoms) it.symptoms - symptom.id else it.symptoms + symptom.id)
-                            }
-                        },
-                    )
-                }
-            }
+            val (autoimmune, general) = Catalog.symptomsFor(s.settings.modules).partition { it.group == Catalog.AUTOIMMUNE }
+            SymptomChips(general, s.log.symptoms, viewModel)
+            Spacer(Modifier.height(12.dp))
+            Text(
+                stringResource(R.string.section_symptoms_autoimmune),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Spacer(Modifier.height(6.dp))
+            SymptomChips(autoimmune, s.log.symptoms, viewModel)
         }
         MoreSection(s.date, s.log, viewModel)
         Text(
@@ -254,6 +250,24 @@ private fun SupportCard(s: LogState) {
             Text(
                 com.petalo.core.content.CareMessages.SAFETY,
                 style = MaterialTheme.typography.bodySmall,
+            )
+        }
+    }
+}
+
+@Composable
+private fun SymptomChips(options: List<Option>, selected: List<String>, viewModel: LogViewModel) {
+    ChipFlow {
+        options.forEach { symptom ->
+            EmojiChip(
+                label = symptom.label,
+                emoji = symptom.emoji,
+                selected = symptom.id in selected,
+                onClick = {
+                    viewModel.edit {
+                        it.copy(symptoms = if (symptom.id in it.symptoms) it.symptoms - symptom.id else it.symptoms + symptom.id)
+                    }
+                },
             )
         }
     }

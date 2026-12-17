@@ -136,6 +136,20 @@ object HealthLibrary {
             listOf(References.NHS_STRESS, References.WHO_STRESS, References.WHO_WORK),
         ),
         Article(
+            "autoinmune", "🦋", "Síntomas autoinmunes: qué anotar y cuándo consultar",
+            "En una enfermedad autoinmune las defensas del cuerpo atacan por error al propio cuerpo. Son más comunes en mujeres. " +
+                "Lo más típico es cansancio que no mejora al descansar, mareo y fiebre baja, y los síntomas suelen ir y venir. " +
+                "Según cuál sea, también puede haber dolor, hinchazón o rigidez de articulaciones (sobre todo al despertar, por más de 30 minutos, " +
+                "en manos y pies de los dos lados), dolor o debilidad muscular, ronchas en mejillas y nariz o con el sol, caída de cabello, " +
+                "ojos o boca secos, llagas en la boca, ganglios inflamados, dedos que se ponen blancos o morados con el frío, " +
+                "hormigueo, problemas de digestión, bajar de peso sin querer, mente nublada y ánimo bajo. " +
+                "A los días en que todo empeora de pronto se les llama brotes; el estrés y el sol pueden detonarlos. " +
+                "Márcalos en el Diario junto a tus síntomas de la regla, aunque parezcan no tener relación: tus gráficas en Mi salud y el informe ayudan mucho a tu médico. " +
+                "Consulta si de pronto te sientes cansada o rígida sin explicación, si los síntomas se repiten o si sientes que viene un brote. " +
+                "Si no te toman en serio, está bien pedir otra opinión. Dolor fuerte en el pecho o falta de aire: ve a emergencias.",
+            listOf(References.OWH_AUTOIMMUNE, References.NHS_LUPUS, References.NHS_RA, References.JHM_AUTOIMMUNE),
+        ),
+        Article(
             "consulta", "🩺", "Cómo aprovechar tu cita",
             "Lleva el informe de Pétalo, anota tus preguntas antes (hay un espacio en Ajustes), y cuenta lo que más te molesta primero. " +
                 "Si sientes que no te escuchan, está bien pedir otra opinión.",

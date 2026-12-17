@@ -34,12 +34,13 @@ Diario del ciclo y de la salud de la mujer para Android y relojes Wear OS. Es gr
 - Recordatorios de salud aparte (anticonceptivo, chequeos y autoexploración). Nunca se ven con la pantalla bloqueada.
 - Recordatorios para cuidarse (opcionales): agua, comida, moverse, respirar, pausas y consejos para el estrés del trabajo, con fuente. Por defecto llegan a horas espontáneas dentro de su horario despierta; también hay horario fijo.
 - Artículo "Estrés del trabajo y de emprender" en Mi salud, con fuentes del NHS y la OMS.
+- Síntomas autoinmunes en la misma tarjeta de síntomas del Diario (cansancio que no mejora al descansar, articulaciones dolorosas, hinchadas o rígidas al despertar, dolor muscular, ronchas con el sol, fiebre baja, caída de cabello, ojos y boca secos, llagas, dedos que cambian de color con el frío, ganglios, hormigueo, mente nublada, pérdida de peso y dolor en el pecho). En Mi salud se ven en una gráfica día por día desde el primer registro, entran en el informe para el médico, hay un artículo con cuándo consultar y un aviso si se repiten. Fuentes: Office on Women's Health (EE. UU.), NHS (lupus y artritis reumatoide) y Johns Hopkins Medicine. No diagnostica.
 - Ululette, la gatita calicó con su bufanda roja, se sienta en la esquina de abajo de todas las pantallas y reacciona a lo que ella anota (ánimo, dolor, regla, sueño). De noche se duerme. Es pequeña, se vuelve casi transparente al desplazar y se puede ocultar en Ajustes. Sus imágenes vienen del proyecto Ululette (`app/src/main/assets/ululette`).
 
 **Mensajes especiales de Christopher 💌**
-- Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, ánimo bajo, días buenos y cualquier día. Son 53.
+- Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, síntomas autoinmunes, ánimo bajo, días buenos y cualquier día. Son 84.
 - Opcional: un aviso cada pocos días a la hora que ella elija. El aviso nunca se ve con la pantalla bloqueada.
-- Para editarlos, abre `app/src/main/assets/mensajes_para_ella.txt`. Cada línea es un mensaje y va dentro de su sección (`[regla]`, `[dolor]`, `[animo_bajo]`, `[dia_bueno]`, `[cualquier_dia]`). Las líneas que empiezan con `#` son notas y `de:` es la firma. Al subir el cambio, Actions compila la app nueva.
+- Para editarlos, abre `app/src/main/assets/mensajes_para_ella.txt`. Cada línea es un mensaje y va dentro de su sección (`[regla]`, `[dolor]`, `[sintomas]`, `[animo_bajo]`, `[dia_bueno]`, `[cualquier_dia]`). Las líneas que empiezan con `#` son notas y `de:` es la firma. Al subir el cambio, Actions compila la app nueva.
 
 **Galaxy Watch 4 en adelante (Wear OS 3+)**
 - App con el anillo del ciclo y botones rápidos: empezó o terminó la regla, pastilla, ánimo, dolor, dolor de cabeza y flujo.

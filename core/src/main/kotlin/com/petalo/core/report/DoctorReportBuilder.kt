@@ -1,5 +1,6 @@
 package com.petalo.core.report
 
+import com.petalo.core.health.AutoimmuneInsights
 import com.petalo.core.health.HeadacheInsights
 import com.petalo.core.health.HealthSignals
 import com.petalo.core.health.SignalLevel
@@ -113,6 +114,14 @@ class DoctorReportBuilder(
             if (headache.auraDays > 0) sb.appendLine("- Con aura: ${headache.auraDays} días")
             sb.appendLine("- Entre 2 días antes y 3 después del inicio de la regla: ${headache.nearPeriodDays} días (${headache.nearPeriodPercent} %)")
             if (headache.topTriggers.isNotEmpty()) sb.appendLine("- Posibles detonantes que anotó: ${headache.topTriggers.joinToString()}")
+        }
+
+        val autoimmune = AutoimmuneInsights.counts(data, from, today)
+        if (autoimmune.isNotEmpty()) {
+            sb.appendLine()
+            sb.appendLine("Síntomas autoinmunes que anotó")
+            sb.appendLine("- Días con al menos uno: ${AutoimmuneInsights.daysWithAny(data, from, today)}")
+            autoimmune.forEach { sb.appendLine("- ${it.label}: ${it.days} ${if (it.days == 1) "día" else "días"}") }
         }
 
         val places = countLabels(logs.flatMap { it.painPlaces }, Catalog.painPlaces)

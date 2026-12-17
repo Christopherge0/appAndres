@@ -4,7 +4,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.petalo.ciclo.domain.BodyState
 import com.petalo.ciclo.domain.CycleFacade
+import com.petalo.core.health.AutoimmuneInsights
 import com.petalo.core.health.HeadacheInsights
+import com.petalo.core.health.SymptomRow
 import com.petalo.core.health.HeadacheSummary
 import com.petalo.core.health.HealthSignal
 import com.petalo.core.health.HealthSignals
@@ -44,6 +46,10 @@ data class StatsState(
     val daysLogged: Int = 0,
     /** Dia del ciclo en curso cuando todavia no hay ciclos completos. */
     val currentCycleDay: Int? = null,
+    /** Síntomas autoinmunes de los últimos 14 días. */
+    val autoimmuneGrid: List<SymptomRow> = emptyList(),
+    val autoimmuneDates: List<LocalDate> = emptyList(),
+    val autoimmuneCounts: List<Count> = emptyList(),
 )
 
 class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
@@ -73,6 +79,9 @@ class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
                 ?.startDate
                 ?.takeIf { !it.isAfter(today) }
                 ?.let { (java.time.temporal.ChronoUnit.DAYS.between(it, today) + 1).toInt() },
+            autoimmuneGrid = AutoimmuneInsights.grid(data, today),
+            autoimmuneDates = (13 downTo 0).map { today.minusDays(it.toLong()) },
+            autoimmuneCounts = AutoimmuneInsights.counts(data, from, today).take(6),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 

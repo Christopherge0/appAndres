@@ -36,28 +36,36 @@ object Wellness {
             "Pausa de hidratación: agua fresquita y seguimos brillando. ✨",
             "¿Ya tomaste agua? Tu botellita te extraña. 💖",
             "Un traguito de agua y una sonrisa. Así de fácil se cuida una Pitufita. 💖",
+            "Minium, agüita fresca para la jefa más chiquita y más trabajadora. 💧",
+            "Abi, tu botella te está mirando feo. Dale un traguito y quedan en paz. 😄",
         ),
         WellnessKind.FOOD to listOf(
             "Minium, ¿ya comiste? Ninguna reunión es más importante que tu almuerzo. 🍓",
             "Hora de comer algo rico y con calma, lejos de la pantalla. 🥗",
             "Una jefa bien comida decide mejor. Date tu ratito para comer. 💕",
             "No te saltes la comida, que tu energía también es parte del negocio. 🌸",
+            "Pitufa, una frutita o algo rico te recarga más que otro café. 🍓",
+            "Abi, comer con calma también es productivo. Tus ideas lo agradecen. 🥪",
         ),
         WellnessKind.MOVE to listOf(
             "Levántate un ratito: estira brazos, cuello y espalda. 🩰",
             "Llevas rato sentada. Camina un poquito, aunque sea a la cocina y de vuelta. 👟",
             "Mini pausa de movimiento: hombros arriba, hombros abajo, y a seguir. ✨",
             "Estírate como gatita al despertar. Tu espalda te lo agradece. 🐱",
+            "Pitufita, ponte de puntitas y estírate hacia el cielo. Ahí ganas unos centímetros extra. 😄",
+            "Minium, una vueltita corta y vuelves con la mente más fresca. 🌸",
         ),
         WellnessKind.BREATHE to listOf(
             "Respira conmigo: inhala lento, sostén un poquito y suelta despacio. Repite unas veces. 🌬️",
             "Un minuto para ti: respira hondo por la nariz y suelta por la boca, sin prisa. 🌷",
             "Antes de la próxima tarea, tres respiraciones lentas. Tú marcas el ritmo. 💗",
+            "Abi, hombros abajo, mandíbula suelta y una respiración bien lenta. Así. 🌬️",
         ),
         WellnessKind.BREAK to listOf(
             "Pausita de cinco minutos: mira por la ventana y descansa los ojos. ☕",
             "Hasta las jefas necesitan recreo. Tómate un ratito sin pantalla. 🌸",
             "Pausa bonita: un tecito, una canción que te guste y de vuelta. 🎀",
+            "Pitufa, cinco minutitos sin celular. El negocio sigue ahí cuando vuelvas. ☕",
         ),
         WellnessKind.STRESS to listOf(
             "Si todo es urgente, nada lo es: elige las tres cosas más importantes de hoy y empieza por una. 👑",
@@ -65,6 +73,8 @@ object Wellness {
             "Decir que no a lo que no cabe es cuidarte a ti y a tu negocio. 💖",
             "Si algo te tiene cargada, cuéntaselo a alguien de confianza. Compartirlo aligera. 🤍",
             "Separa un ratito de hoy solo para ti, sin correos ni pendientes. Te lo mereces. 🌷",
+            "Abi, no tienes que resolver todo hoy. Lo importante primero y lo demás con calma. 💗",
+            "Pitufita, lo estás haciendo mejor de lo que crees. Un paso a la vez. 🌷",
         ),
     )
 

@@ -147,7 +147,7 @@ fun SourcesCard() {
 }
 
 @Composable
-private fun SourceLine(text: String) {
+internal fun SourceLine(text: String) {
     Spacer(Modifier.height(4.dp))
     Text(
         stringResource(R.string.source_label, text),

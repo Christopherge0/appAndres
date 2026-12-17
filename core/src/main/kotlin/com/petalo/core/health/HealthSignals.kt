@@ -31,6 +31,7 @@ class HealthSignals(
     fun urgentFor(log: DayLog): List<HealthSignal> = buildList {
         if ("cada_hora" in log.bleeding && "mareo" in log.symptoms) add(URGENT_BLEEDING)
         if (log.headache >= 3 && log.headacheAura && "mareo" in log.symptoms) add(URGENT_HEADACHE)
+        if ("dolor_pecho" in log.symptoms) add(URGENT_CHEST)
     }
 
     companion object {
@@ -49,10 +50,18 @@ class HealthSignals(
             listOf(References.NHS_MIGRAINE),
         )
 
+        val URGENT_CHEST = HealthSignal(
+            "urgente_pecho", SignalLevel.URGENT, "🚨",
+            "Dolor en el pecho",
+            "Si el dolor en el pecho es fuerte, llegó de golpe o te falta el aire, busca atención de emergencia ya. Si es leve y se repite, cuéntaselo a tu médico pronto.",
+            listOf(References.NHS_LUPUS, References.OWH_AUTOIMMUNE),
+        )
+
         fun defaultRules(): List<HealthRule> = listOf(
             longPeriod, heavyBleeding, cyclesOutOfRange, noPeriod, spotting, strongPain,
             frequentHeadaches, auraWithEstrogen, menstrualMigraine, discharge, urinary,
             bleedingAfterMenopause, lowMood, contraceptionDue, checkupsDue, pregnancyBleeding, tryingLong,
+            autoimmunePattern,
         )
 
         private fun logsSince(data: AppData, from: LocalDate, to: LocalDate) =
@@ -225,6 +234,22 @@ class HealthSignals(
                 "Sangrado después de un año sin regla",
                 "Cualquier sangrado después de 12 meses sin regla, aunque sea poquito, hay que revisarlo. Casi siempre no es grave, pero conviene ir pronto.",
                 listOf(References.NHS_MENOPAUSE, References.NICE_MENOPAUSE),
+            )
+        }
+
+        /**
+         * Síntomas autoinmunes que se repiten en el último mes. La OWH pide anotar los síntomas
+         * aunque parezcan no estar relacionados y llevarlos al médico; Johns Hopkins recomienda
+         * no restarle importancia a un cansancio o una rigidez nuevos.
+         */
+        val autoimmunePattern = HealthRule { data, today ->
+            val days = AutoimmuneInsights.keyDays(data, today.minusDays(30), today)
+            if (days < 6) null else HealthSignal(
+                "autoinmune", SignalLevel.CONSULT, "🦋",
+                "Síntomas que se repiten",
+                "Este mes anotaste $days días con cansancio que no se quita, articulaciones, ronchas o fiebre baja. " +
+                    "Llévale tus gráficas a tu médico aunque parezcan cosas sueltas; si lo ve necesario, puede enviarte a reumatología.",
+                listOf(References.OWH_AUTOIMMUNE, References.JHM_AUTOIMMUNE, References.NHS_RA),
             )
         }
 

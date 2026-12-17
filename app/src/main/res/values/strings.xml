@@ -66,6 +66,7 @@
     <string name="section_mood">Ánimo</string>
     <string name="section_energy">Energía</string>
     <string name="section_symptoms">Síntomas</string>
+    <string name="section_symptoms_autoimmune">🦋 Síntomas autoinmunes</string>
     <string name="section_more">Más</string>
     <string name="pill_taken">Me tomé la pastilla</string>
     <string name="intimacy">Relaciones</string>
@@ -303,6 +304,7 @@
     <string name="love_mailbox_hide_all">Ocultar todos</string>
     <string name="love_section_period">Para tus días de regla</string>
     <string name="love_section_pain">Para cuando algo te duele</string>
+    <string name="love_section_symptoms">Para cuando tu cuerpo anda delicado</string>
     <string name="love_section_low">Para cuando te sientes bajita</string>
     <string name="love_section_good">Para tus días bonitos</string>
     <string name="love_section_any">Para cualquier día</string>
@@ -315,6 +317,10 @@
     <string name="stats_days_empty">Anota tu primer día en el Diario y aquí aparece tu gráfica de una vez 🌸</string>
     <string name="stats_cycle_now">Tu ciclo actual va en el día %1$d. Cuando empiece tu próxima regla, aquí verás la barra de este ciclo junto a los que vengan.</string>
     <string name="stats_cycle_now_label">Ahora</string>
+    <string name="stats_autoimmune_title">Síntomas autoinmunes</string>
+    <string name="stats_autoimmune_empty">Cuando marques un síntoma autoinmune en el Diario, aparece aquí al instante, día por día.</string>
+    <string name="stats_autoimmune_months">En los últimos 6 meses</string>
+    <string name="stats_autoimmune_note">Es tu registro, no un diagnóstico. Si se repiten o sientes que viene un brote, llévale estas gráficas a tu médico.</string>
     <string name="stats_symptoms_empty">Cuando anotes síntomas, aquí verás cuáles se repiten más.</string>
     <string name="stats_moods_empty">Cuando anotes cómo te sientes, aquí verás tus ánimos más seguidos.</string>
     <string name="love_title">Un mensaje para ti</string>

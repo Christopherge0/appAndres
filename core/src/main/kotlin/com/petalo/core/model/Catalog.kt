@@ -7,10 +7,14 @@ data class Option(
     val emoji: String,
     /** Si es de una parte opcional, solo aparece cuando ella la enciende. */
     val module: String? = null,
+    /** Subgrupo dentro de la misma tarjeta (por ejemplo, los síntomas autoinmunes). */
+    val group: String? = null,
 )
 
 /** Catálogo fijo de opciones para el diario. */
 object Catalog {
+    const val AUTOIMMUNE = "autoinmune"
+
     val symptoms: List<Option> = listOf(
         Option("colicos", "Cólicos", "🌀"),
         Option("cabeza", "Dolor de cabeza", "🤕"),
@@ -32,19 +36,37 @@ object Catalog {
         Option("resequedad", "Resequedad vaginal", "🏜️", HealthModules.INTIMATE),
         Option("acne_fuerte", "Acné en mentón o espalda", "🌋", HealthModules.SKIN),
         Option("vello", "Vello nuevo en cara o cuerpo", "🪒", HealthModules.SKIN),
-        Option("caida_cabello", "Caída de cabello", "💇‍♀️", HealthModules.SKIN),
         Option("piel_oscura", "Manchas oscuras en la piel", "🟤", HealthModules.SKIN),
         Option("sofocos", "Sofocos", "🥵", HealthModules.PERI),
         Option("sudores", "Sudores de noche", "💦", HealthModules.PERI),
         Option("palpitaciones", "Palpitaciones", "💓", HealthModules.PERI),
-        Option("niebla", "Mente nublada", "🌫️", HealthModules.PERI),
-        Option("articulaciones", "Dolor de articulaciones", "🦴", HealthModules.PERI),
         Option("escapes", "Escapes de orina", "💧", HealthModules.PERI),
         Option("nauseas_emb", "Náuseas del embarazo", "🤢", HealthModules.PREGNANCY),
         Option("hinchazon_pies", "Pies o manos hinchados", "🦶", HealthModules.PREGNANCY),
         Option("contracciones", "Contracciones", "🌊", HealthModules.PREGNANCY),
         Option("lactancia", "Molestia al dar pecho", "🍼", HealthModules.PREGNANCY),
+        // Síntomas comunes de enfermedades autoinmunes según OWH, NHS y Johns Hopkins.
+        Option("fatiga_ai", "Cansancio que no mejora al descansar", "😩", group = AUTOIMMUNE),
+        Option("articulaciones", "Dolor de articulaciones", "🦴", group = AUTOIMMUNE),
+        Option("articulaciones_hinchadas", "Articulaciones hinchadas o calientes", "🖐️", group = AUTOIMMUNE),
+        Option("rigidez_manana", "Rigidez al despertar (más de 30 min)", "🧊", group = AUTOIMMUNE),
+        Option("dolor_muscular", "Dolor o debilidad muscular", "💪", group = AUTOIMMUNE),
+        Option("erupcion_sol", "Ronchas en mejillas o con el sol", "🦋", group = AUTOIMMUNE),
+        Option("fiebre_baja", "Fiebre baja", "🌡️", group = AUTOIMMUNE),
+        Option("caida_cabello", "Caída de cabello", "💇‍♀️", group = AUTOIMMUNE),
+        Option("ojos_secos", "Ojos secos", "👁️", group = AUTOIMMUNE),
+        Option("boca_seca", "Boca seca", "👄", group = AUTOIMMUNE),
+        Option("llagas_boca", "Llagas en la boca", "🩹", group = AUTOIMMUNE),
+        Option("raynaud", "Dedos blancos o morados con el frío", "🥶", group = AUTOIMMUNE),
+        Option("ganglios", "Ganglios inflamados", "🔘", group = AUTOIMMUNE),
+        Option("hormigueo", "Hormigueo o adormecimiento", "✋", group = AUTOIMMUNE),
+        Option("niebla", "Mente nublada", "🌫️", group = AUTOIMMUNE),
+        Option("bajo_peso", "Bajé de peso sin querer", "⚖️", group = AUTOIMMUNE),
+        Option("dolor_pecho", "Dolor en el pecho", "💔", group = AUTOIMMUNE),
     )
+
+    /** Síntomas comunes en enfermedades autoinmunes, en la misma tarjeta que los de la regla. */
+    val autoimmuneSymptoms: List<Option> get() = symptoms.filter { it.group == AUTOIMMUNE }
 
     val headacheLevels = listOf("Nada", "Leve", "Moderado", "Fuerte")
 

@@ -65,6 +65,10 @@ object References {
     val NHS_STRESS = Reference("nhs_stress", "NHS", "10 stress busters", CONSULTED)
     val WHO_ACTIVITY = Reference("who_activity", "OMS", "Guidelines on physical activity and sedentary behaviour", 2020, accessed = false)
     val WHO_STRESS = Reference("who_stress", "OMS", "Doing what matters in times of stress: an illustrated guide", 2020, accessed = false)
+    val OWH_AUTOIMMUNE = Reference("owh_autoimmune", "Office on Women's Health (EE. UU.)", "Autoimmune diseases", CONSULTED)
+    val JHM_AUTOIMMUNE = Reference("jhm_autoimmune", "Johns Hopkins Medicine", "Autoimmune Disease and Women", CONSULTED)
+    val NHS_LUPUS = Reference("nhs_lupus", "NHS", "Lupus: symptoms", CONSULTED)
+    val NHS_RA = Reference("nhs_ra", "NHS", "Rheumatoid arthritis: symptoms", CONSULTED)
     val WHO_WORK = Reference("who_work", "OMS", "Guidelines on mental health at work", 2022, accessed = false)
 
     val all: List<Reference> = listOf(
@@ -75,6 +79,7 @@ object References {
         NHS_MENOPAUSE, NHS_BREAST, NHS_PMS, NHS_DEPRESSION, NHS_IRON, NHS_PELVIC_FLOOR, NHS_EC, NHS_TRYING,
         NHS_PREG_BLEEDING, NHS_PREG_URGENT, NHS_POSTNATAL, NHS_OEDEMA,
         NHS_WATER, NHS_EATWELL, NHS_BREATHING, NHS_STRESS, WHO_ACTIVITY, WHO_STRESS, WHO_WORK,
+        OWH_AUTOIMMUNE, JHM_AUTOIMMUNE, NHS_LUPUS, NHS_RA,
     )
 
     fun short(refs: List<Reference>): String = refs.joinToString(" · ") { it.short }

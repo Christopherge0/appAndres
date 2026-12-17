@@ -38,9 +38,11 @@ import com.petalo.ciclo.ui.components.GradientButton
 import com.petalo.ciclo.ui.components.PetaloCard
 import com.petalo.ciclo.ui.components.SectionTitle
 import com.petalo.ciclo.ui.components.StatTile
+import com.petalo.ciclo.ui.components.SymptomGrid
 import com.petalo.ciclo.ui.viewmodel.PetaloViewModelFactory
 import com.petalo.ciclo.ui.viewmodel.StatsState
 import com.petalo.ciclo.ui.viewmodel.StatsViewModel
+import com.petalo.core.health.References
 import com.petalo.core.model.HealthModules
 import com.petalo.core.prediction.Regularity
 import com.petalo.core.report.Count
@@ -101,6 +103,7 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         s.headache?.let { HeadacheCard(it) }
         BodyCard(viewModel, healthOn = s.data.settings.healthConnect)
         CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms, stringResource(R.string.stats_symptoms_empty))
+        AutoimmuneCard(s)
         CountCard(stringResource(R.string.stats_moods), "💖", s.moods, stringResource(R.string.stats_moods_empty))
         if (s.temperatures.isNotEmpty() || s.averageSleep != null) {
             PetaloCard {
@@ -266,5 +269,31 @@ private fun CountCard(title: String, emoji: String, counts: List<Count>, emptyTe
                 Text(" ${it.days} d", Modifier.weight(0.15f), style = MaterialTheme.typography.labelMedium)
             }
         }
+    }
+}
+
+@Composable
+private fun AutoimmuneCard(s: StatsState) {
+    PetaloCard {
+        SectionTitle(stringResource(R.string.stats_autoimmune_title), emoji = "🦋")
+        if (s.autoimmuneGrid.isEmpty()) {
+            Text(stringResource(R.string.stats_autoimmune_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            SymptomGrid(
+                rows = s.autoimmuneGrid,
+                dates = s.autoimmuneDates,
+                description = s.autoimmuneGrid.joinToString { "${it.option.label}: ${it.days} días de 14" },
+            )
+            if (s.autoimmuneCounts.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                Text(stringResource(R.string.stats_autoimmune_months), style = MaterialTheme.typography.labelLarge)
+                s.autoimmuneCounts.forEach {
+                    Text("${it.emoji} ${it.label}: ${it.days} ${if (it.days == 1) "día" else "días"}", style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.stats_autoimmune_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SourceLine(References.short(listOf(References.OWH_AUTOIMMUNE, References.NHS_LUPUS, References.NHS_RA)))
     }
 }

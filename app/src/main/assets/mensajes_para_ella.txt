@@ -6,6 +6,7 @@
 # - Los títulos entre corchetes dicen cuándo sale cada mensaje. No les cambies el nombre:
 #   [regla]          días de regla
 #   [dolor]          días en que anotó dolor o dolor de cabeza
+#   [sintomas]       días en que marcó algún síntoma autoinmune (cansancio que no se quita, articulaciones...)
 #   [animo_bajo]     días en que se siente triste o ansiosa (si también anotó dolor fuerte, sale uno de [dolor])
 #   [dia_bueno]      días en que se siente feliz, tranquila o con energía
 #   [cualquier_dia]  todos los demás días
@@ -22,6 +23,10 @@ Pitufa, si se te antoja algo rico o un tecito calientito, solo dime. 🍫
 Abi, eres valiente hasta en los días más pesados. Estoy muy orgulloso de ti.
 Pitufita, estos días también pasan. Mientras tanto, te mando un abrazo gigante. 🤗
 Pitufa, en estos días pienso en ti más de lo normal. Y eso ya es decir mucho. 💭
+Minium, hoy el plan es sencillo: comodidad, algo calientito y cero pendientes que no sean urgentes. 🌷
+Pitufita, tu cuerpo está haciendo mucho estos días. Trátalo bonito, como yo te trato a ti. 💗
+Abi, si hoy andas sensible, no pasa nada. Me gustas en todas tus versiones. 🌸
+Pitufa, te debo un chocolatito. Y si son dos, también. 🍫
 
 [dolor]
 Ay, Minium, siento mucho que te duela. Descansa, que yo te cuido. 💗
@@ -30,6 +35,18 @@ Abi, no tienes que aguantar sola. Si te sientes muy mal, dime y lo vemos juntos.
 Pitufita, bolsa calientita, pijama y mimos: ese es el plan de hoy. 🌷
 Minium, hoy no tienes que ser fuerte. Yo estoy aquí.
 Abi, si el dolor no se calma, ir al médico también es cuidarte. Te acompaño si quieres.
+Pitufa, ojalá el dolor se vaya rapidito. Mientras tanto, te acompaño de lejos con un abrazo grande. 🤗
+Abi, descansar no es perder el día, es cuidarte. Y eso me importa muchísimo.
+Minium, si hoy solo te da para quedarte acostada, eso es suficiente. 💗
+
+[sintomas]
+Pitufa, vi que tu cuerpo anda delicado. Hoy toca ir despacito y sin culpa. 💗
+Abi, anotar cómo te sientes es cuidarte. Estoy orgulloso de que te escuches así. 🌷
+Minium, si estás cansada aunque hayas descansado, no es flojera. Tu cuerpo te está hablando y vale la pena escucharlo. 🤍
+Pitufita, si algo se repite, lo vemos juntos con el médico. No tienes que cargarlo sola.
+Abi, en los días de brote te quiero igualito que en los días de baile. 💗
+Pitufa, hoy mímate: abrigadita, algo rico y lo que te haga sentir bien. 🧸
+Minium, aunque el cuerpo pese, tu luz sigue intacta. ✨
 
 [animo_bajo]
 Pitufita, no tienes que estar bien todo el tiempo. Te quiero igualito en los días grises. 🤍
@@ -44,6 +61,10 @@ Minium, si el día pesa mucho, súbete a mis hombros y lo vemos todo desde arrib
 Pitufa, eres chiquitita, pero tus abrazos arreglan días enteros. Hoy me toca darte uno a ti.
 Abi, ser jefa y emprendedora cansa. Hoy está bien bajar el ritmo: el negocio puede esperar un ratito, tú primero.
 Pitufita, no tienes que cargar con todo sola. Delegar también es de jefas inteligentes. 💗
+Pitufa, aunque hoy no lo veas, haces muchísimas cosas bien. Yo sí las veo. 🤍
+Minium, un día difícil no borra todo lo que vales. Aquí sigo, de tu lado.
+Abi, puedes llorar, quejarte o quedarte callada. Lo que necesites está bien conmigo. 💗
+Pitufita, eres pequeñita pero tu corazón es enorme. Hoy déjame cuidarlo un poquito. 🤗
 
 [dia_bueno]
 ¡Qué rico verte bien, Pitufita! Esa sonrisa tuya me alegra el día. ✨
@@ -57,6 +78,11 @@ Abi, eres chiquitita pero tu sonrisa ilumina más que cualquiera. ✨
 Pitufita, cuando te abrazo quedas justo a la altura de mi corazón. Qué casualidad tan bonita. 💞
 Abi, verte sacar adelante tu negocio me tiene orgullosísimo. Qué jefa tan bonita. 👑
 Minium, la jefa más chiquita y más poderosa del mundo. Hoy se nota. ✨
+Pitufa, hoy andas imparable. Cuidado, que el mundo no está listo para tanta energía en 1,48. ⚡
+Abi, cuando estás feliz hasta el día se pone más bonito. 🌸
+Minium, tu risa es mi canción favorita. Hoy ponla en repetición. 🎶
+Pitufita, eres de bolsillo, pero de las que se llevan a todos lados porque hacen falta. 💖
+Abi, hoy tu negocio tiene a la mejor jefa del mundo trabajando con buena vibra. ✨
 
 [cualquier_dia]
 Pitufita, solo pasaba a recordarte lo especial que eres para mí. 💌
@@ -76,3 +102,11 @@ Abi, admiro mucho cómo llevas tu negocio. Eres valiente por emprender y por lid
 Pitufa, jefa también come, toma agua y descansa. Te lo dice tu fan número uno. 💧
 Pitufita, cada cosa que construyes con tu trabajo me inspira. Estoy muy orgulloso de ti. 🌷
 Minium, entre reuniones, pendientes y clientes, acuérdate de que tú eres lo más importante. 💗
+Pitufa, no sé qué estés haciendo ahorita, pero seguro lo haces con toda tu magia. ✨
+Abi, me haces la vida más bonita sin siquiera darte cuenta. 💗
+Minium, que no se te olvide sonreír un ratito hoy. A mí me pasa cada vez que pienso en ti. 😊
+Pitufita, eres mi lugar favorito para estar. 🏡
+Abi, todo lo que estás construyendo con tu esfuerzo es admirable. Paso a paso, jefa. 🌷
+Pitufa, si hoy el trabajo se pone pesado, acuérdate de que alguien está muy orgulloso de ti.
+Minium, cuídate mucho. Eres demasiado importante para mí. 💗
+Pitufita, te quiero mucho con todo mi corazón. Hoy, mañana y los días que vengan.

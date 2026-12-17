@@ -1,6 +1,7 @@
 package com.petalo.core.content
 
 import com.petalo.core.model.AppData
+import com.petalo.core.model.Catalog
 import com.petalo.core.prediction.CyclePredictor
 import java.time.LocalDate
 
@@ -8,6 +9,7 @@ import java.time.LocalDate
 enum class NoteMoment(val key: String) {
     PERIOD("regla"),
     PAIN("dolor"),
+    SYMPTOMS("sintomas"),
     LOW("animo_bajo"),
     GOOD("dia_bueno"),
     ANY("cualquier_dia"),
@@ -74,6 +76,7 @@ object LoveNotes {
             log.pain >= 3 || log.headache >= 3 -> NoteMoment.PAIN
             CareMessages.isLow(log.mood) -> NoteMoment.LOW
             log.pain >= 2 || log.headache >= 2 -> NoteMoment.PAIN
+            log.symptoms.any { id -> Catalog.autoimmuneSymptoms.any { it.id == id } } -> NoteMoment.SYMPTOMS
             inPeriod -> NoteMoment.PERIOD
             log.mood in setOf("feliz", "tranquila", "energia") -> NoteMoment.GOOD
             else -> NoteMoment.ANY
