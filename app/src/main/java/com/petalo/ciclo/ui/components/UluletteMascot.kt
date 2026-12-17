@@ -24,6 +24,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -85,7 +86,7 @@ private fun loadStrip(context: Context, name: String): ImageBitmap? = runCatchin
 }.getOrNull()
 
 /**
- * Ululette sentada en la esquina de Inicio. Reacciona al estado del día; al tocarla
+ * Ululette sentada en la esquina de abajo de todas las pantallas. Reacciona al estado del día; al tocarla
  * hace un gesto y cambia la frase. Mientras se desplaza la pantalla se vuelve casi
  * transparente para no tapar el contenido.
  */
@@ -206,5 +207,8 @@ fun UluletteMascot(
 /** Alto de la gatita en dp: pequeño para no estorbar en pantallas como la del Galaxy S26 Ultra. */
 const val MASCOT_HEIGHT = 92
 
-/** Espacio que Inicio deja al final para que nada quede detrás de la gatita. */
+/** Espacio que cada pantalla deja al final para que nada quede detrás de la gatita. */
 val MascotReservedSpace = (MASCOT_HEIGHT + 16).dp
+
+/** Margen inferior que las pantallas agregan a su contenido desplazable cuando la gatita está visible. */
+val LocalMascotInset = compositionLocalOf { 0.dp }

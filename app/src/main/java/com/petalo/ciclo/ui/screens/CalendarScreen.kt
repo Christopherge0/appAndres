@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.components.LocalMascotInset
 import com.petalo.ciclo.ui.components.ChipFlow
 import com.petalo.ciclo.ui.components.LegendDot
 import com.petalo.ciclo.ui.components.PetaloCard
@@ -73,6 +74,7 @@ fun CalendarScreen(factory: PetaloViewModelFactory, onOpenDay: (LocalDate) -> Un
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(bottom = LocalMascotInset.current)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

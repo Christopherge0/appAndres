@@ -33,6 +33,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.components.LocalMascotInset
 import com.petalo.ciclo.ui.components.ChipFlow
 import com.petalo.ciclo.ui.components.EmojiChip
 import com.petalo.ciclo.ui.components.LevelSelector
@@ -57,6 +58,7 @@ fun LogScreen(viewModel: LogViewModel) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(bottom = LocalMascotInset.current)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {

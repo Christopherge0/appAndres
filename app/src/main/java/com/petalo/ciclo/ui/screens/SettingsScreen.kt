@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.components.LocalMascotInset
 import com.petalo.ciclo.data.backup.BackupManager
 import com.petalo.ciclo.domain.HealthSyncResult
 import com.petalo.ciclo.ui.LockGuard
@@ -129,6 +130,7 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
             Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .padding(bottom = LocalMascotInset.current)
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -355,7 +357,7 @@ fun SettingsScreen(factory: PetaloViewModelFactory, data: AppData, onPinSet: () 
                 Text(stringResource(R.string.settings_version, version), style = MaterialTheme.typography.labelMedium)
             }
         }
-        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).padding(bottom = LocalMascotInset.current))
     }
 
     if (showPin) {

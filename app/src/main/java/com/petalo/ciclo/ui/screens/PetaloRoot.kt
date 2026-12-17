@@ -1,6 +1,23 @@
 package com.petalo.ciclo.ui.screens
 
+import android.os.SystemClock
 import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.dp
+import com.petalo.ciclo.PetaloApp
+import com.petalo.ciclo.ui.components.LocalMascotInset
+import com.petalo.ciclo.ui.components.MascotReservedSpace
+import com.petalo.ciclo.ui.components.UluletteMascot
+import com.petalo.core.content.Mascot
+import java.time.LocalTime
+import kotlinx.coroutines.delay
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -70,6 +87,26 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
     }
 
     BackHandler(enabled = tab != Tab.HOME) { tab = Tab.HOME }
+
+    // La gatita se vuelve casi transparente mientras cualquier pantalla se desplaza.
+    var scrolling by remember { mutableStateOf(false) }
+    var lastScroll by remember { mutableLongStateOf(0L) }
+    val scrollWatcher = remember {
+        object : NestedScrollConnection {
+            override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+                lastScroll = SystemClock.uptimeMillis()
+                scrolling = true
+                return Offset.Zero
+            }
+        }
+    }
+    LaunchedEffect(lastScroll) {
+        if (scrolling) {
+            delay(700)
+            scrolling = false
+        }
+    }
+    val showMascot = data.settings.showMascot
 
     // Desde una notificación de ánimo: abre el Diario de hoy.
     val openLogRequest by com.petalo.ciclo.ui.DeepLink.openLog.collectAsState()
@@ -145,6 +182,7 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
                 }
             },
         ) { padding ->
+          Box(Modifier.fillMaxSize()) {
             AnimatedContent(
                 targetState = tab,
                 transitionSpec = {
@@ -152,9 +190,10 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
                     (slideInHorizontally(tween(320)) { if (forward) it / 4 else -it / 4 } + fadeIn(tween(320))) togetherWith
                         (slideOutHorizontally(tween(320)) { if (forward) -it / 4 else it / 4 } + fadeOut(tween(200)))
                 },
-                modifier = Modifier.padding(padding),
+                modifier = Modifier.padding(padding).nestedScroll(scrollWatcher),
                 label = "pestanas",
             ) { current ->
+              CompositionLocalProvider(LocalMascotInset provides if (showMascot) MascotReservedSpace else 0.dp) {
                 when (current) {
                     Tab.HOME -> HomeScreen(
                         factory = factory,
@@ -167,7 +206,25 @@ fun PetaloRoot(data: AppData, onPinSet: () -> Unit) {
                     Tab.STATS -> StatsScreen(factory = factory)
                     Tab.SETTINGS -> SettingsScreen(factory = factory, data = data, onPinSet = onPinSet)
                 }
+              }
             }
+            if (showMascot) {
+                val today = LocalDate.now()
+                val mood = remember(data, today) {
+                    val facade = (context.applicationContext as PetaloApp).container.facade
+                    Mascot.moodFor(data.logs[today.toString()], facade.predict(data, today)?.inPeriod == true, LocalTime.now().hour)
+                }
+                UluletteMascot(
+                    mood = mood,
+                    scrolling = scrolling,
+                    onTapWhenCurious = { openLog(today) },
+                    modifier = Modifier
+                        .padding(padding)
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 12.dp, bottom = 8.dp),
+                )
+            }
+          }
         }
     }
 }

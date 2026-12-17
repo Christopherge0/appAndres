@@ -34,7 +34,7 @@ Diario del ciclo y de la salud de la mujer para Android y relojes Wear OS. Es gr
 - Recordatorios de salud aparte (anticonceptivo, chequeos y autoexploración). Nunca se ven con la pantalla bloqueada.
 - Recordatorios para cuidarse (opcionales): agua, comida, moverse, respirar, pausas y consejos para el estrés del trabajo, con fuente. Por defecto llegan a horas espontáneas dentro de su horario despierta; también hay horario fijo.
 - Artículo "Estrés del trabajo y de emprender" en Mi salud, con fuentes del NHS y la OMS.
-- Ululette, la gatita calicó con su bufanda roja, se sienta en la esquina de abajo de Inicio y reacciona a lo que ella anota (ánimo, dolor, regla, sueño). De noche se duerme. Es pequeña, se vuelve casi transparente al desplazar y se puede ocultar en Ajustes. Sus imágenes vienen del proyecto Ululette (`app/src/main/assets/ululette`).
+- Ululette, la gatita calicó con su bufanda roja, se sienta en la esquina de abajo de todas las pantallas y reacciona a lo que ella anota (ánimo, dolor, regla, sueño). De noche se duerme. Es pequeña, se vuelve casi transparente al desplazar y se puede ocultar en Ajustes. Sus imágenes vienen del proyecto Ululette (`app/src/main/assets/ululette`).
 
 **Mensajes especiales de Christopher 💌**
 - Una tarjeta en Inicio con un mensaje que cambia según el día: regla, dolor, ánimo bajo, días buenos y cualquier día. Son 53.

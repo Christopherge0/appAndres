@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.petalo.ciclo.R
+import com.petalo.ciclo.ui.components.LocalMascotInset
 import com.petalo.ciclo.ui.LockGuard
 import com.petalo.ciclo.ui.components.Bar
 import com.petalo.ciclo.ui.components.BarChart
@@ -56,6 +57,7 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
+            .padding(bottom = LocalMascotInset.current)
             .padding(horizontal = 16.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
