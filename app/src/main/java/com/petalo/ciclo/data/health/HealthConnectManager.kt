@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
 import androidx.health.connect.client.permission.HealthPermission
+import androidx.health.connect.client.records.BloodPressureRecord
 import androidx.health.connect.client.records.BodyTemperatureRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
@@ -53,6 +54,7 @@ class HealthConnectManager(private val context: Context) {
         HealthPermission.getReadPermission(BodyTemperatureRecord::class),
         HealthPermission.getReadPermission(SkinTemperatureRecord::class),
         HealthPermission.getReadPermission(WeightRecord::class),
+        HealthPermission.getReadPermission(BloodPressureRecord::class),
         HealthPermission.getReadPermission(SleepSessionRecord::class),
     )
 
@@ -165,6 +167,10 @@ class HealthConnectManager(private val context: Context) {
                 ?.let { (Duration.between(it.startTime, it.endTime).toMinutes() / 6L) / 10f }
         }.getOrNull() else null
 
+        val pressure = if (can(BloodPressureRecord::class)) runCatching {
+            recent(BloodPressureRecord::class, days = 30).maxByOrNull { it.time }
+        }.getOrNull() else null
+
         return BodySummary(
             stepsToday = steps,
             heartRate = heart?.beatsPerMinute,
@@ -177,7 +183,28 @@ class HealthConnectManager(private val context: Context) {
             skinTemperatureDelta = skinDelta,
             weightKg = weight,
             sleepHours = sleep,
+            bpSystolic = pressure?.systolic?.inMillimetersOfMercury?.toInt(),
+            bpDiastolic = pressure?.diastolic?.inMillimetersOfMercury?.toInt(),
+            bpAt = pressure?.time,
         )
+    }
+
+    /**
+     * Última presión de cada día de los últimos [days] días, tomada del reloj o de un tensiómetro
+     * que la guarde en Health Connect. Vacío si no hay permiso.
+     */
+    suspend fun readBloodPressure(days: Long = 30): Map<LocalDate, Pair<Int, Int>> {
+        val permission = HealthPermission.getReadPermission(BloodPressureRecord::class)
+        if (permission !in grantedBodyPermissions()) return emptyMap()
+        val zone = ZoneId.systemDefault()
+        return runCatching {
+            recent(BloodPressureRecord::class, days)
+                .groupBy { it.time.atZone(zone).toLocalDate() }
+                .mapValues { (_, list) ->
+                    val last = list.maxBy { it.time }
+                    last.systolic.inMillimetersOfMercury.toInt() to last.diastolic.inMillimetersOfMercury.toInt()
+                }
+        }.getOrDefault(emptyMap())
     }
 
     private suspend fun <T : Record> recent(type: KClass<T>, days: Long = 7): List<T> {

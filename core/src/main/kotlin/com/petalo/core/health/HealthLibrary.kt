@@ -150,6 +150,23 @@ object HealthLibrary {
             listOf(References.OWH_AUTOIMMUNE, References.NHS_LUPUS, References.NHS_RA, References.JHM_AUTOIMMUNE),
         ),
         Article(
+            "presion", "🩺", "Tu presión arterial",
+            "La presión se anota con dos números: la alta (sistólica) y la baja (diastólica). Los rangos son los mismos para mujeres y hombres. " +
+                "Normal: menos de 120/80. Un poco elevada: la alta entre 120 y 129. Alta: desde 130/80, y desde 140/90 es etapa 2. " +
+                "El NHS considera alta 140/90 en consultorio o 135/85 en casa. Baja: menos de 90/60. " +
+                "La presión alta casi nunca da síntomas, por eso la única forma de saberlo es medirla. " +
+                "Las mujeres empiezan con la presión más baja que los hombres, pero les sube más rápido desde los 20 o 30 años, " +
+                "y es más común que no sepan que la tienen alta. A unas pocas mujeres la pastilla anticonceptiva les sube la presión, " +
+                "y después de la menopausia suele subir. En el embarazo, la preeclampsia suele aparecer después de la semana 20: " +
+                "dolor de cabeza fuerte, vista borrosa o luces, dolor debajo de las costillas, vómito o hinchazón repentina piden atención inmediata. " +
+                "La presión baja puede dar mareo, náuseas, vista borrosa, debilidad o desmayos; si se repite, consúltalo. " +
+                "Más de 180/120 con dolor en el pecho, falta de aire, dolor de espalda, adormecimiento, debilidad, cambios en la vista o dificultad para hablar: ve a emergencias.",
+            listOf(
+                References.CDC_BP, References.NHS_BP_TEST, References.NHS_LOW_BP, References.HSF_WOMEN_BP,
+                References.NHS_PILL, References.MAYO_MENOPAUSE_BP, References.NHS_PREECLAMPSIA,
+            ),
+        ),
+        Article(
             "consulta", "🩺", "Cómo aprovechar tu cita",
             "Lleva el informe de Pétalo, anota tus preguntas antes (hay un espacio en Ajustes), y cuenta lo que más te molesta primero. " +
                 "Si sientes que no te escuchan, está bien pedir otra opinión.",

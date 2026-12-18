@@ -81,6 +81,9 @@ private fun BodyTiles(b: BodySummary) {
         b.skinTemperatureDelta?.let { add(Triple("✨", stringResource(R.string.body_skin), "%+.1f °C".format(it))) }
         b.sleepHours?.let { add(Triple("😴", stringResource(R.string.body_sleep), stringResource(R.string.body_hours, it))) }
         b.weightKg?.let { add(Triple("⚖️", stringResource(R.string.body_weight), "%.1f kg".format(it))) }
+        if (b.bpSystolic != null && b.bpDiastolic != null) {
+            add(Triple("🩺", stringResource(R.string.body_pressure), "${b.bpSystolic}/${b.bpDiastolic}"))
+        }
     }
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         tiles.chunked(2).forEach { row ->

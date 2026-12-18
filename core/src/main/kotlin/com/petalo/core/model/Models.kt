@@ -51,14 +51,23 @@ data class DayLog(
     val breastCheck: Boolean = false,
     /** Prueba de ovulación: null sin prueba, true positiva, false negativa. */
     val ovulationTest: Boolean? = null,
+    /** Presión arterial en mmHg: la alta (sistólica) y la baja (diastólica). */
+    val bpSystolic: Int? = null,
+    val bpDiastolic: Int? = null,
+    /** Pulso tomado junto con la presión, en latidos por minuto. */
+    val bpPulse: Int? = null,
+    /** La presión vino de Health Connect (reloj o tensiómetro), no escrita a mano. */
+    val bpImported: Boolean = false,
 ) {
+    val hasBloodPressure: Boolean get() = bpSystolic != null && bpDiastolic != null
+
     val localDate: LocalDate get() = LocalDate.parse(date)
 
     val isEmpty: Boolean
         get() = flow == 0 && pain == 0 && mood == null && energy == 0 && symptoms.isEmpty() &&
             sleepHours == null && temperature == null && !pillTaken && !intimacy && note.isBlank() &&
             headache == 0 && !headacheAura && headacheTriggers.isEmpty() && painPlaces.isEmpty() &&
-            bleeding.isEmpty() && discharge == null && meds.isEmpty() && !breastCheck && ovulationTest == null
+            bleeding.isEmpty() && discharge == null && meds.isEmpty() && !breastCheck && ovulationTest == null && !hasBloodPressure && bpPulse == null
 }
 
 /** Un chequeo médico que ella quiere recordar (citología, mamografía...). */

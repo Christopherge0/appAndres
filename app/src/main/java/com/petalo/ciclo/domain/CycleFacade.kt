@@ -250,7 +250,30 @@ class CycleFacade(
     suspend fun bodyState(): BodyState {
         if (!health.isAvailable() || !current().settings.healthConnect) return BodyState.Off
         if (health.grantedBodyPermissions().isEmpty()) return BodyState.NeedsPermission
+        importBloodPressure()
         return runCatching { BodyState.Ready(health.readBody()) }.getOrDefault(BodyState.Ready(BodySummary()))
+    }
+
+    /**
+     * Pasa al Diario la presión que el reloj o un tensiómetro dejaron en Health Connect.
+     * No pisa una presión que ella escribió a mano.
+     */
+    suspend fun importBloodPressure(): Int {
+        if (!health.isAvailable() || !current().settings.healthConnect) return 0
+        val readings = runCatching { health.readBloodPressure() }.getOrDefault(emptyMap())
+        var added = 0
+        readings.forEach { (date, value) ->
+            val log = current().logFor(date)
+            if (!log.hasBloodPressure || log.bpImported) {
+                if (log.bpSystolic != value.first || log.bpDiastolic != value.second) {
+                    repository.execute(
+                        CycleCommand.EditLog(date) { it.copy(bpSystolic = value.first, bpDiastolic = value.second, bpImported = true) },
+                    )
+                    added++
+                }
+            }
+        }
+        return added
     }
 
     suspend fun connectedWatches() = wear.connectedWatches()

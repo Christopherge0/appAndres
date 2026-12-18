@@ -39,6 +39,7 @@ import com.petalo.ciclo.ui.components.PetaloCard
 import com.petalo.ciclo.ui.components.SectionTitle
 import com.petalo.ciclo.ui.components.StatTile
 import com.petalo.ciclo.ui.components.SymptomGrid
+import com.petalo.ciclo.ui.components.PressureChart
 import com.petalo.ciclo.ui.viewmodel.PetaloViewModelFactory
 import com.petalo.ciclo.ui.viewmodel.StatsState
 import com.petalo.ciclo.ui.viewmodel.StatsViewModel
@@ -104,6 +105,7 @@ fun StatsScreen(factory: PetaloViewModelFactory) {
         BodyCard(viewModel, healthOn = s.data.settings.healthConnect)
         CountCard(stringResource(R.string.stats_symptoms), "🌷", s.symptoms, stringResource(R.string.stats_symptoms_empty))
         AutoimmuneCard(s)
+        PressureCard(s)
         CountCard(stringResource(R.string.stats_moods), "💖", s.moods, stringResource(R.string.stats_moods_empty))
         if (s.temperatures.isNotEmpty() || s.averageSleep != null) {
             PetaloCard {
@@ -295,5 +297,36 @@ private fun AutoimmuneCard(s: StatsState) {
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.stats_autoimmune_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         SourceLine(References.short(listOf(References.OWH_AUTOIMMUNE, References.NHS_LUPUS, References.NHS_RA)))
+    }
+}
+
+@Composable
+private fun PressureCard(s: StatsState) {
+    PetaloCard {
+        SectionTitle(stringResource(R.string.stats_pressure_title), emoji = "🩺")
+        val summary = s.pressureSummary
+        if (s.pressure.isEmpty() || summary == null) {
+            Text(stringResource(R.string.stats_pressure_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        } else {
+            PressureChart(
+                points = s.pressure,
+                description = s.pressure.joinToString { "${Dates.short(it.date)}: ${it.systolic}/${it.diastolic}" },
+            )
+            Spacer(Modifier.height(6.dp))
+            Text(stringResource(R.string.stats_pressure_legend), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(8.dp))
+            val last = s.pressure.last()
+            Text(
+                stringResource(R.string.stats_pressure_last, last.systolic, last.diastolic, last.category.emoji, last.category.label),
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            Text(
+                stringResource(R.string.stats_pressure_avg, summary.avgSystolic, summary.avgDiastolic, summary.readings),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.stats_pressure_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        SourceLine(References.short(listOf(References.CDC_BP, References.NHS_BP_TEST, References.NHS_LOW_BP)))
     }
 }

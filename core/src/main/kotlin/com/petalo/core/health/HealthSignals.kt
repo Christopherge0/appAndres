@@ -32,6 +32,7 @@ class HealthSignals(
         if ("cada_hora" in log.bleeding && "mareo" in log.symptoms) add(URGENT_BLEEDING)
         if (log.headache >= 3 && log.headacheAura && "mareo" in log.symptoms) add(URGENT_HEADACHE)
         if ("dolor_pecho" in log.symptoms) add(URGENT_CHEST)
+        if (BloodPressure.category(log) == BpCategory.SEVERE) add(URGENT_BP)
     }
 
     companion object {
@@ -57,11 +58,18 @@ class HealthSignals(
             listOf(References.NHS_LUPUS, References.OWH_AUTOIMMUNE),
         )
 
+        val URGENT_BP = HealthSignal(
+            "urgente_presion", SignalLevel.URGENT, "🚨",
+            "Presión muy alta",
+            "Anotaste una presión de más de 180/120. Si tienes dolor en el pecho, falta de aire, dolor de espalda, adormecimiento, debilidad, cambios en la vista o dificultad para hablar, ve a emergencias ya. Si no tienes ninguno de esos, llama hoy a tu médico.",
+            listOf(References.CDC_BP),
+        )
+
         fun defaultRules(): List<HealthRule> = listOf(
             longPeriod, heavyBleeding, cyclesOutOfRange, noPeriod, spotting, strongPain,
             frequentHeadaches, auraWithEstrogen, menstrualMigraine, discharge, urinary,
             bleedingAfterMenopause, lowMood, contraceptionDue, checkupsDue, pregnancyBleeding, tryingLong,
-            autoimmunePattern,
+            autoimmunePattern, pregnancyPressure, highPressure, lowPressure,
         )
 
         private fun logsSince(data: AppData, from: LocalDate, to: LocalDate) =
@@ -250,6 +258,50 @@ class HealthSignals(
                 "Este mes anotaste $days días con cansancio que no se quita, articulaciones, ronchas o fiebre baja. " +
                     "Llévale tus gráficas a tu médico aunque parezcan cosas sueltas; si lo ve necesario, puede enviarte a reumatología.",
                 listOf(References.OWH_AUTOIMMUNE, References.JHM_AUTOIMMUNE, References.NHS_RA),
+            )
+        }
+
+        /**
+         * Presión de 140/90 o más en el embarazo o en las semanas después del parto. La presión
+         * alta sola no confirma una preeclampsia, pero el NHS pide atención inmediata si viene
+         * con sus síntomas.
+         */
+        val pregnancyPressure = HealthRule { data, today ->
+            if (!data.settings.isPregnant(today)) return@HealthRule null
+            val high = BloodPressure.points(data, today.minusDays(7), today)
+                .any { it.systolic >= 140 || it.diastolic >= 90 }
+            if (!high) null else HealthSignal(
+                "presion_embarazo", SignalLevel.URGENT, "🤰",
+                "Presión alta en el embarazo",
+                "Esta semana anotaste una presión de 140/90 o más. Cuéntaselo hoy a quien lleva tu control prenatal. " +
+                    "Si además tienes dolor de cabeza fuerte, vista borrosa o luces, dolor debajo de las costillas, vómito " +
+                    "o hinchazón repentina de cara, manos o pies, busca atención médica de inmediato.",
+                listOf(References.NHS_PREECLAMPSIA, References.CDC_BP),
+            )
+        }
+
+        /** Varias lecturas altas en el mes: una sola no basta, pero varias valen la pena (CDC, NHS). */
+        val highPressure = HealthRule { data, today ->
+            val high = BloodPressure.points(data, today.minusDays(30), today).count { it.systolic >= 130 || it.diastolic >= 80 }
+            if (high < 3) null else HealthSignal(
+                "presion_alta", SignalLevel.CONSULT, "🩺",
+                "Presión alta varias veces",
+                "Este mes anotaste $high lecturas de 130/80 o más. La presión alta casi nunca da síntomas, " +
+                    "así que vale la pena revisarla con tu médico y llevarle tus registros.",
+                listOf(References.CDC_BP, References.NHS_BP_TEST, References.HSF_WOMEN_BP),
+            )
+        }
+
+        /** Presión baja con mareo que se repite (NHS). */
+        val lowPressure = HealthRule { data, today ->
+            val days = logsSince(data, today.minusDays(30), today).count { log ->
+                BloodPressure.category(log) == BpCategory.LOW && "mareo" in log.symptoms
+            }
+            if (days < 2) null else HealthSignal(
+                "presion_baja", SignalLevel.CONSULT, "🔽",
+                "Presión baja con mareo",
+                "Anotaste $days días con presión de menos de 90/60 y mareo. Si te sigue pasando, o te desmayas, el NHS recomienda consultarlo con tu médico.",
+                listOf(References.NHS_LOW_BP),
             )
         }
 

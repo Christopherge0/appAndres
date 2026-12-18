@@ -44,6 +44,7 @@ import com.petalo.ciclo.ui.theme.Petalo
 import com.petalo.ciclo.ui.viewmodel.LogState
 import com.petalo.ciclo.ui.viewmodel.LogViewModel
 import com.petalo.core.model.Option
+import com.petalo.core.health.BloodPressure
 import com.petalo.core.model.Catalog
 import com.petalo.core.model.DayLog
 import com.petalo.core.util.Dates
@@ -206,6 +207,8 @@ private fun MoreSection(date: LocalDate, log: DayLog, viewModel: LogViewModel) {
             )
         }
         Spacer(Modifier.height(8.dp))
+        PressureFields(date, log, viewModel)
+        Spacer(Modifier.height(8.dp))
         OutlinedTextField(
             value = note,
             onValueChange = { note = it },
@@ -270,5 +273,75 @@ private fun SymptomChips(options: List<Option>, selected: List<String>, viewMode
                 },
             )
         }
+    }
+}
+
+/** Presión alta, baja y pulso. Se guarda cuando las dos cifras son válidas. */
+@Composable
+private fun PressureFields(date: LocalDate, log: DayLog, viewModel: LogViewModel) {
+    var sys by remember(date, log.bpImported) { mutableStateOf(log.bpSystolic?.toString().orEmpty()) }
+    var dia by remember(date, log.bpImported) { mutableStateOf(log.bpDiastolic?.toString().orEmpty()) }
+    var pulse by remember(date) { mutableStateOf(log.bpPulse?.toString().orEmpty()) }
+    LaunchedEffect(sys, dia, pulse) {
+        delay(600)
+        val s = sys.toIntOrNull()
+        val d = dia.toIntOrNull()
+        val p = pulse.toIntOrNull()?.takeIf { it in BloodPressure.PULSE_RANGE }
+        val both = BloodPressure.isValid(s, d)
+        val cleared = sys.isBlank() && dia.isBlank()
+        if (both || cleared) {
+            viewModel.edit { current ->
+                val changed = current.bpSystolic != (if (both) s else null) || current.bpDiastolic != (if (both) d else null)
+                current.copy(
+                    bpSystolic = if (both) s else null,
+                    bpDiastolic = if (both) d else null,
+                    bpPulse = p,
+                    bpImported = if (changed) false else current.bpImported,
+                )
+            }
+        } else if (log.bpPulse != p) {
+            viewModel.edit { it.copy(bpPulse = p) }
+        }
+    }
+    Text(stringResource(R.string.bp_title), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+    Spacer(Modifier.height(4.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = sys,
+            onValueChange = { v -> sys = v.filter { it.isDigit() }.take(3) },
+            label = { Text(stringResource(R.string.bp_systolic)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = dia,
+            onValueChange = { v -> dia = v.filter { it.isDigit() }.take(3) },
+            label = { Text(stringResource(R.string.bp_diastolic)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+        OutlinedTextField(
+            value = pulse,
+            onValueChange = { v -> pulse = v.filter { it.isDigit() }.take(3) },
+            label = { Text(stringResource(R.string.bp_pulse)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.weight(1f),
+        )
+    }
+    val category = BloodPressure.category(log)
+    if (category != null) {
+        val source = if (log.bpImported) stringResource(R.string.bp_from_health) else ""
+        Text(
+            stringResource(R.string.bp_category, category.emoji, category.label) + source,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    } else if (sys.isNotBlank() && dia.isNotBlank()) {
+        Text(stringResource(R.string.bp_invalid), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+    } else {
+        Text(stringResource(R.string.bp_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }

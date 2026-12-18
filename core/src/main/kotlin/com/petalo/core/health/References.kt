@@ -69,6 +69,13 @@ object References {
     val JHM_AUTOIMMUNE = Reference("jhm_autoimmune", "Johns Hopkins Medicine", "Autoimmune Disease and Women", CONSULTED)
     val NHS_LUPUS = Reference("nhs_lupus", "NHS", "Lupus: symptoms", CONSULTED)
     val NHS_RA = Reference("nhs_ra", "NHS", "Rheumatoid arthritis: symptoms", CONSULTED)
+    val CDC_BP = Reference("cdc_bp", "CDC", "About High Blood Pressure", CONSULTED)
+    val NHS_BP_TEST = Reference("nhs_bp_test", "NHS", "Blood pressure test", CONSULTED)
+    val NHS_LOW_BP = Reference("nhs_low_bp", "NHS", "Low blood pressure (hypotension)", CONSULTED)
+    val NHS_PREECLAMPSIA = Reference("nhs_preeclampsia", "NHS", "Pre-eclampsia: symptoms", CONSULTED)
+    val NHS_PILL = Reference("nhs_pill", "NHS", "Combined pill: side effects", CONSULTED)
+    val HSF_WOMEN_BP = Reference("hsf_women_bp", "Heart and Stroke Foundation (Canadá)", "High blood pressure in women", CONSULTED)
+    val MAYO_MENOPAUSE_BP = Reference("mayo_menopause_bp", "Mayo Clinic", "Is there a connection between menopause and high blood pressure?", CONSULTED)
     val WHO_WORK = Reference("who_work", "OMS", "Guidelines on mental health at work", 2022, accessed = false)
 
     val all: List<Reference> = listOf(
@@ -80,6 +87,7 @@ object References {
         NHS_PREG_BLEEDING, NHS_PREG_URGENT, NHS_POSTNATAL, NHS_OEDEMA,
         NHS_WATER, NHS_EATWELL, NHS_BREATHING, NHS_STRESS, WHO_ACTIVITY, WHO_STRESS, WHO_WORK,
         OWH_AUTOIMMUNE, JHM_AUTOIMMUNE, NHS_LUPUS, NHS_RA,
+        CDC_BP, NHS_BP_TEST, NHS_LOW_BP, NHS_PREECLAMPSIA, NHS_PILL, HSF_WOMEN_BP, MAYO_MENOPAUSE_BP,
     )
 
     fun short(refs: List<Reference>): String = refs.joinToString(" · ") { it.short }

@@ -66,6 +66,14 @@
     <string name="section_mood">Ánimo</string>
     <string name="section_energy">Energía</string>
     <string name="section_symptoms">Síntomas</string>
+    <string name="bp_title">🩺 Presión arterial</string>
+    <string name="bp_systolic">Alta</string>
+    <string name="bp_diastolic">Baja</string>
+    <string name="bp_pulse">Pulso</string>
+    <string name="bp_hint">Escribe la alta y la baja como salen en tu tensiómetro, por ejemplo 115 y 75.</string>
+    <string name="bp_invalid">Revisa los números: la alta va primero y es mayor que la baja.</string>
+    <string name="bp_category">%1$s %2$s</string>
+    <string name="bp_from_health"> (del reloj o Health Connect)</string>
     <string name="section_symptoms_autoimmune">🦋 Síntomas autoinmunes</string>
     <string name="section_more">Más</string>
     <string name="pill_taken">Me tomé la pastilla</string>
@@ -202,6 +210,7 @@
     <string name="body_temp">Temperatura</string>
     <string name="body_skin">Piel vs. lo normal</string>
     <string name="body_sleep">Anoche dormiste</string>
+    <string name="body_pressure">Presión</string>
     <string name="body_weight">Peso</string>
     <string name="body_bpm">%1$d lpm</string>
     <string name="body_ms">%1$d ms</string>
@@ -317,6 +326,12 @@
     <string name="stats_days_empty">Anota tu primer día en el Diario y aquí aparece tu gráfica de una vez 🌸</string>
     <string name="stats_cycle_now">Tu ciclo actual va en el día %1$d. Cuando empiece tu próxima regla, aquí verás la barra de este ciclo junto a los que vengan.</string>
     <string name="stats_cycle_now_label">Ahora</string>
+    <string name="stats_pressure_title">Presión arterial</string>
+    <string name="stats_pressure_empty">Cuando anotes tu presión en el Diario (en Más), aquí verás tu gráfica desde la primera lectura.</string>
+    <string name="stats_pressure_legend">Línea de arriba: la alta. Línea de abajo: la baja. Las punteadas marcan 120 y 80.</string>
+    <string name="stats_pressure_last">Última: %1$d/%2$d %3$s %4$s</string>
+    <string name="stats_pressure_avg">Promedio de 6 meses: %1$d/%2$d con %3$d lecturas</string>
+    <string name="stats_pressure_note">Rangos iguales para mujeres y hombres. Una sola lectura no es un diagnóstico: si sale alta varias veces, coméntaselo a tu médico.</string>
     <string name="stats_autoimmune_title">Síntomas autoinmunes</string>
     <string name="stats_autoimmune_empty">Cuando marques un síntoma autoinmune en el Diario, aparece aquí al instante, día por día.</string>
     <string name="stats_autoimmune_months">En los últimos 6 meses</string>

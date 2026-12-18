@@ -19,10 +19,13 @@ data class BodySummary(
     val skinTemperatureDelta: Double? = null,
     val weightKg: Double? = null,
     val sleepHours: Float? = null,
+    val bpSystolic: Int? = null,
+    val bpDiastolic: Int? = null,
+    val bpAt: Instant? = null,
 ) {
     val isEmpty: Boolean
         get() = listOf(
             stepsToday, heartRate, restingHeartRate, hrvMillis, oxygenPercent,
-            respiratoryRate, bodyTemperature, skinTemperatureDelta, weightKg, sleepHours,
+            respiratoryRate, bodyTemperature, skinTemperatureDelta, weightKg, sleepHours, bpSystolic,
         ).all { it == null }
 }

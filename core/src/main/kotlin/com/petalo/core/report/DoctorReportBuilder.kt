@@ -1,6 +1,8 @@
 package com.petalo.core.report
 
 import com.petalo.core.health.AutoimmuneInsights
+import com.petalo.core.health.BloodPressure
+import com.petalo.core.health.BpCategory
 import com.petalo.core.health.HeadacheInsights
 import com.petalo.core.health.HealthSignals
 import com.petalo.core.health.SignalLevel
@@ -114,6 +116,23 @@ class DoctorReportBuilder(
             if (headache.auraDays > 0) sb.appendLine("- Con aura: ${headache.auraDays} días")
             sb.appendLine("- Entre 2 días antes y 3 después del inicio de la regla: ${headache.nearPeriodDays} días (${headache.nearPeriodPercent} %)")
             if (headache.topTriggers.isNotEmpty()) sb.appendLine("- Posibles detonantes que anotó: ${headache.topTriggers.joinToString()}")
+        }
+
+        BloodPressure.summary(data, from, today)?.let { bp ->
+            sb.appendLine()
+            sb.appendLine("Presión arterial anotada")
+            sb.appendLine("- Lecturas: ${bp.readings}")
+            sb.appendLine("- Promedio: ${bp.avgSystolic}/${bp.avgDiastolic} mmHg")
+            sb.appendLine("- Rango: alta ${bp.minSystolic} a ${bp.maxSystolic}, baja ${bp.minDiastolic} a ${bp.maxDiastolic}")
+            bp.avgPulse?.let { sb.appendLine("- Pulso promedio: $it por minuto") }
+            BpCategory.entries.filter { it in bp.byCategory }.forEach { c ->
+                val n = bp.byCategory.getValue(c)
+                sb.appendLine("- ${c.label}: $n ${if (n == 1) "lectura" else "lecturas"}")
+            }
+            BloodPressure.points(data, from, today).takeLast(10).forEach { p ->
+                val pulse = p.pulse?.let { ", pulso $it" } ?: ""
+                sb.appendLine("  ${Dates.short(p.date)}: ${p.systolic}/${p.diastolic}$pulse")
+            }
         }
 
         val autoimmune = AutoimmuneInsights.counts(data, from, today)

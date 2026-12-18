@@ -5,6 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.petalo.ciclo.domain.BodyState
 import com.petalo.ciclo.domain.CycleFacade
 import com.petalo.core.health.AutoimmuneInsights
+import com.petalo.core.health.BloodPressure
+import com.petalo.core.health.BpPoint
+import com.petalo.core.health.BpSummary
 import com.petalo.core.health.HeadacheInsights
 import com.petalo.core.health.SymptomRow
 import com.petalo.core.health.HeadacheSummary
@@ -50,6 +53,9 @@ data class StatsState(
     val autoimmuneGrid: List<SymptomRow> = emptyList(),
     val autoimmuneDates: List<LocalDate> = emptyList(),
     val autoimmuneCounts: List<Count> = emptyList(),
+    /** Últimas lecturas de presión (hasta 14) y resumen de 6 meses. */
+    val pressure: List<BpPoint> = emptyList(),
+    val pressureSummary: BpSummary? = null,
 )
 
 class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
@@ -82,6 +88,8 @@ class StatsViewModel(private val facade: CycleFacade) : ViewModel() {
             autoimmuneGrid = AutoimmuneInsights.grid(data, today),
             autoimmuneDates = (13 downTo 0).map { today.minusDays(it.toLong()) },
             autoimmuneCounts = AutoimmuneInsights.counts(data, from, today).take(6),
+            pressure = BloodPressure.points(data, from, today).takeLast(14),
+            pressureSummary = BloodPressure.summary(data, from, today),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
